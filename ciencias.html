@@ -1,0 +1,898 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Isla Ciencias</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+:root{
+  --bg:#EEF3FF; --card:#FFFFFF; --ink:#18213D; --muted:#5A6688; --line:#D7E0F4;
+  --blue:#3355E0; --coral:#FF6A47; --sun:#FFC53A; --good:#1FA463; --bad:#E0475A;
+  --c1:#2E9E3A; --c2:#2E9E3A; --c3:#2477D6; --c4:#2477D6; --c5:#8E3FD6; --c6:#8E3FD6; --c7:#D98A00; --storm:#6B3FD6; --hero1:#3B2AA8; --hero2:#2F8CF0;
+  --sky:#DCEBFF; --sea:#3D8BE0; --earth:#B98A5A; --grass:#5DBB63; --mount:#8E7A68; --cloud:#FFFFFF; --org:#F3C9B8; --orgline:#C98B73;
+  --display:"Lilita One","Arial Black",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1530; --card:#19224A; --ink:#EEF2FF; --muted:#A3AED0; --line:#2C3870;
+  --blue:#839BFF; --coral:#FF8D70; --sun:#FFD35E; --good:#4CD38E; --bad:#FF7B8B;
+  --c1:#5CD66A; --c2:#5CD66A; --c3:#6BB2FF; --c4:#6BB2FF; --c5:#C08CFF; --c6:#C08CFF; --c7:#FFC23D; --storm:#A98BFF; --hero1:#24186E; --hero2:#1C5AA8;
+  --sky:#1C2B5A; --sea:#2F6FC0; --earth:#7A5A3A; --grass:#3E8F45; --mount:#5E5246; --cloud:#C9D4F2; --org:#7A4A3E; --orgline:#B07A66;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1530; --card:#19224A; --ink:#EEF2FF; --muted:#A3AED0; --line:#2C3870;
+  --blue:#839BFF; --coral:#FF8D70; --sun:#FFD35E; --good:#4CD38E; --bad:#FF7B8B;
+  --c1:#5CD66A; --c2:#5CD66A; --c3:#6BB2FF; --c4:#6BB2FF; --c5:#C08CFF; --c6:#C08CFF; --c7:#FFC23D; --storm:#A98BFF; --hero1:#24186E; --hero2:#1C5AA8;
+  --sky:#1C2B5A; --sea:#2F6FC0; --earth:#7A5A3A; --grass:#3E8F45; --mount:#5E5246; --cloud:#C9D4F2; --org:#7A4A3E; --orgline:#B07A66;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);font-weight:400!important;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,7vw,44px);font-weight:800}
+h1 span{color:var(--c3)}
+h2{font-size:25px;font-weight:700}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+b.hl{color:var(--mc,var(--blue))}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:var(--blue)}
+
+header{display:flex;flex-direction:column;gap:10px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:22px;padding:16px 16px 18px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)}
+header .home{color:#fff;opacity:.9}
+header h1{color:#fff;letter-spacing:.5px;text-transform:uppercase;font-weight:400}
+header h1 span{color:#FFD23F}
+header p.muted{color:rgba(255,255,255,.85)}
+header .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.rar{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--mc);border-radius:6px;padding:1px 7px;margin-bottom:2px}
+.zone{font-size:13px;font-weight:800;color:var(--mc)}
+.spirit{flex:none;display:block}
+.spirit:not(.locked){animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.coll{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.collgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.collgrid div{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;color:var(--muted);line-height:1.2}
+.collgrid svg{width:100%;max-width:48px;height:auto}
+.guide{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--mc) 10%,transparent);border-radius:14px;padding:8px 12px}
+.guide p{font-size:15px}
+@media (prefers-reduced-motion:reduce){.spirit{animation:none!important}}
+.xpbar{display:flex;align-items:center;gap:10px}
+.xpbar .lvl{flex:none;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#FFD23F,#F29F05);color:#3A2400;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);line-height:1}
+.xpbar .lvl small{font-family:var(--body);font-size:10px;font-weight:800;text-transform:uppercase}
+.xpbar .lvl b{font-size:24px;font-weight:400}
+.xpbar .progress{flex:1;height:14px}
+.xpbar .progress i{background:linear-gradient(90deg,#2F8CF0,#8E3FD6)}
+.home{font-weight:800;text-decoration:none;font-size:15px}
+.headrow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.headrow p{flex:1;min-width:200px}
+.btn{border:0;border-radius:999px;padding:12px 20px;min-height:48px;font-weight:800;background:var(--blue);color:#fff}
+.btn.small{padding:7px 14px;min-height:38px;font-size:14px}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.coral{background:var(--coral)}
+.btn.good{background:var(--good)}
+.btn.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn.mc{background:var(--mc)}
+.btn:disabled{opacity:.45;cursor:default}
+
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+.timer .clock{font-family:var(--display);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;min-width:84px}
+.timer .lbl{flex:1;min-width:150px;font-size:14px;color:var(--muted)}
+.timer.break{border-color:var(--good)}
+.timer.break .clock{color:var(--good)}
+
+nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);border-radius:18px;padding:6px;border:2px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav.tabs button{border:0;background:transparent;border-radius:13px;padding:10px 4px;min-height:52px;font-weight:800;font-size:15px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button small{font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+nav.tabs button[aria-selected="true"]{background:var(--storm);color:#fff}
+nav.tabs .badge{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;margin-left:2px}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* Mapa de misiones */
+.topic{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 -6px}
+.mcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:0;border-left:8px solid var(--mc);border-radius:18px;padding:14px 16px;min-height:76px}
+.mcard .num{flex:none;width:46px;height:46px;border-radius:12px;transform:rotate(-4deg);background:var(--mc);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:24px}
+.mcard .mt{flex:1;min-width:0}
+.mcard .mt h3{font-size:19px}
+.mcard .mt p{font-size:14px;color:var(--muted)}
+.mcard .st{flex:none;font-size:13px;font-weight:800;color:var(--muted);text-align:center;min-width:56px}
+.mcard .st.done{color:var(--good)}
+.progressall{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--coral);width:0;transition:width .3s}
+
+/* Vista de misión */
+.mhead{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:20px;padding:16px;border-top:8px solid var(--mc)}
+.mhead .kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mc)}
+.sec{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.pill{align-self:flex-start;background:var(--mc);color:#fff;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+.note{font-size:15px;background:color-mix(in srgb,var(--sun) 24%,transparent);border-radius:12px;padding:10px 12px}
+.trick{font-size:15px;background:color-mix(in srgb,var(--mc) 14%,transparent);border-radius:12px;padding:10px 12px}
+
+.states{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.state{border:2px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.state .emo{font-size:40px;line-height:1.1}
+.state b{font-family:var(--display);font-size:18px;color:var(--mc)}
+.state span{font-size:13px;color:var(--muted);line-height:1.35}
+
+.ladder{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:4px;text-align:center}
+.ladder .box{border:2px solid var(--line);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center}
+.ladder .box .emo{font-size:30px;line-height:1.1}
+.ladder .box b{font-size:14px}
+.ladder .arr{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800}
+.ladder .arr .hot{color:var(--c2)}
+.ladder .arr .cold{color:var(--c1)}
+
+.flow{display:flex;flex-direction:column;gap:6px}
+.flow .fstep{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.flow .fstep .emo{font-size:30px;flex:none;width:40px;text-align:center}
+.flow .down{text-align:center;color:var(--mc);font-weight:800;line-height:1}
+
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tile{border:2px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.tile .emo{font-size:30px}
+.tile b{font-family:var(--display);font-size:18px;color:var(--mc)}
+.tile span{font-size:14px;color:var(--muted);line-height:1.35}
+
+.chiplist{display:flex;flex-wrap:wrap;gap:6px}
+.chiplist span{border:2px solid var(--mc);border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+.checks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--good);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+
+/* Ciclo del agua */
+.svgbox{width:100%;border-radius:16px;overflow:hidden;background:var(--sky)}
+.svgbox svg{display:block;width:100%;height:auto}
+.hot circle.nb{cursor:pointer}
+.stagebtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stagebtn{border:2px solid var(--line);background:transparent;border-radius:14px;padding:10px 8px;min-height:48px;font-weight:800;font-size:15px;text-align:left;display:flex;gap:8px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.stagebtn i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--mc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.stagebtn[aria-pressed="true"]{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.infobox{border-left:6px solid var(--mc);background:color-mix(in srgb,var(--mc) 10%,transparent);border-radius:12px;padding:10px 12px;min-height:72px}
+
+/* Sistema digestivo */
+.body2{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:12px;align-items:start}
+.body2 svg{width:100%;height:auto;display:block}
+.org{fill:var(--org);stroke:var(--orgline);stroke-width:2;transition:fill .2s,stroke .2s}
+.orgl{fill:none;stroke:var(--org);stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.org.on{fill:var(--mc);stroke:var(--mc)}
+.orgl.on{stroke:var(--mc)}
+.org.help{fill:color-mix(in srgb,var(--sun) 55%,var(--org))}
+.station{display:flex;flex-direction:column;gap:6px}
+.station .lap{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.station h3{color:var(--mc)}
+.station .row{justify-content:flex-start}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.team .tile b{color:var(--c2)}
+
+/* Ejemplo resuelto */
+.wq{font-weight:800;font-size:18px}
+.wsteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.wsteps li{display:flex;gap:10px;align-items:flex-start;animation:pop .35s ease}
+.wsteps li i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--mc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.wsteps li.final{font-weight:800}
+.wsteps li.final i{background:var(--good)}
+
+/* Preguntas */
+.qcard{background:var(--card);border-radius:20px;padding:18px 16px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--mc,var(--blue))}
+.qcard .count{font-size:13px;color:var(--muted);font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.qcard .qt{font-size:19px;font-weight:800;line-height:1.35}
+.qcard .qt .blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--mc);height:1em;vertical-align:baseline}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:3px solid var(--line);background:transparent;border-radius:16px;padding:12px 14px;min-height:54px;font-size:17px;font-weight:800;text-align:left}
+.opt.sel{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfrow .opt{text-align:center}
+.typein{display:flex;gap:8px}
+.typein input{flex:1;min-width:0;font:inherit;font-size:19px;font-weight:800;padding:10px 14px;min-height:54px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink)}
+.ordline{display:flex;flex-direction:column;gap:6px}
+.ordslot{display:flex;align-items:center;gap:10px;border:2px dashed var(--line);border-radius:14px;padding:8px 12px;min-height:48px;font-weight:800}
+.ordslot i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:15px}
+.ordslot.fill{border-style:solid;border-color:var(--mc)}
+.ordslot.fill i{background:var(--mc);color:#fff}
+.ordslot.ok{border-color:var(--good)} .ordslot.ok i{background:var(--good)}
+.ordslot.no{border-color:var(--bad)} .ordslot.no i{background:var(--bad)}
+.ordpool{display:flex;flex-wrap:wrap;gap:8px}
+.ordpool button{border:3px solid var(--mc);background:transparent;border-radius:999px;padding:10px 16px;min-height:48px;font-weight:800}
+.fb{border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fb.ok{background:color-mix(in srgb,var(--good) 16%,transparent)}
+.fb.no{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fb .ft{font-family:var(--display);font-size:22px;font-weight:800}
+.fb.ok .ft{color:var(--good)} .fb.no .ft{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.endcard{background:var(--card);border-radius:20px;padding:24px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;border-top:8px solid var(--mc,var(--blue))}
+.endcard .medal{font-size:64px;line-height:1}
+.endcard .row{justify-content:center}
+.review{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%}
+.ritem{border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.ritem.ok{border-color:color-mix(in srgb,var(--good) 60%,var(--line))}
+.ritem.no{border-color:color-mix(in srgb,var(--bad) 60%,var(--line))}
+.ritem .rq{font-weight:800}
+.ritem .ra.ok{color:var(--good);font-weight:800}
+.ritem .ra.no{color:var(--bad);font-weight:800}
+.empty{background:var(--card);border-radius:20px;padding:24px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.jump{animation:jump .5s ease}
+@keyframes jump{0%{transform:translateY(0)}40%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.jump,.wsteps li{animation:none}.progress i,.org,.orgl{transition:none}}
+@media (max-width:420px){.states .state span{font-size:12px}.body2{grid-template-columns:110px 1fr}}
+
+.opts.cols3{display:grid;grid-template-columns:repeat(3,1fr)}
+.opts.cols3 .opt{text-align:center;font-size:28px;font-family:var(--display);padding:8px}
+.opts.cols2{display:grid;grid-template-columns:repeat(2,1fr)}
+.qimg{display:flex;justify-content:center}
+.qimg svg{max-width:240px;width:100%;height:auto}
+.bignum{font-family:var(--display);font-size:clamp(26px,8vw,36px);text-align:center;letter-spacing:1px;background:var(--bg);border-radius:14px;padding:10px;font-variant-numeric:tabular-nums}
+.cmpbox{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.cmpbox div{background:var(--bg);border-radius:14px;padding:10px 6px;font-weight:800;font-size:17px;line-height:1.3}
+.cmpbox span{font-family:var(--display);font-size:30px;color:var(--mc)}
+.ptable{width:100%;border-collapse:collapse;font-size:16px}
+.ptable td{padding:7px 10px;border-bottom:2px solid var(--line)}
+.ptable td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.proc{font-family:ui-monospace,Menlo,monospace;background:var(--bg);border-radius:10px;padding:8px 10px;white-space:pre;overflow-x:auto;font-size:15px;line-height:1.4;margin:4px 0}
+.steps{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.weak{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border-left:8px solid var(--mc)}
+.weak .wh{display:flex;gap:12px;align-items:center}
+.cycle{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:800;font-size:14px}
+.cycle span{background:var(--bg);border-radius:999px;padding:4px 10px}
+.cycle span.on{background:var(--storm);color:#fff}
+.vtable{width:100%;border-collapse:collapse;font-size:15px}
+.vtable th,.vtable td{border:2px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.vtable th{background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.rosa svg{max-width:260px;margin:0 auto;display:block;width:100%;height:auto}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="./">← Todas las materias</a>
+    <h1>Isla <span>Ciencias</span></h1>
+    <div class="headrow"><p class="muted">Saberes y pensamiento científico · 1er período. Aterriza en las 7 zonas, gana XP y después juega la partida final.</p>
+    <button class="btn ghost small" id="resetAll">Reiniciar todo</button></div>
+  </header>
+
+  <div class="timer" id="timer">
+    <div class="clock" id="clock">10:00</div>
+    <div class="lbl" id="timerLbl">Partida de estudio de 10 minutos. Al terminar, 3 de descanso.</div>
+    <button class="btn" id="timerBtn">Empezar partida</button>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="misiones" aria-selected="true">Mapa<small>zonas</small></button>
+    <button role="tab" data-tab="simulacro" aria-selected="false">Simulacro<small>partida final</small></button>
+    <button role="tab" data-tab="repaso" aria-selected="false"><span>Repaso<span class="badge" id="badge" hidden>0</span></span><small>reaparecer</small></button>
+  </nav>
+
+  <section id="tab-misiones" class="stack"></section>
+  <section id="tab-simulacro" class="stack" hidden></section>
+  <section id="tab-repaso" class="stack" hidden></section>
+</div>
+<script>
+const D=(function(){
+const MISSIONS = [
+{ id:'m1', zone:'Lago Congelado', rar:'Poco común', topic:'Estados del agua, ciclo del agua y desalinizar', c:'--c1', title:'Los tres estados del agua', short:'Sólido, líquido y gaseoso',
+  explain:`<p>El agua es como una jugadora que cambia de skin: se ve distinta, pero <b>siempre es agua</b>. Tiene tres "skins", que se llaman estados:</p>`,
+  vis:'estados',
+  after:`<p class="note">La materia de la Tierra existe en tres estados: <b>líquido, sólido y gaseoso</b>, y la <b>temperatura</b> los cambia. ¡Eso lo verás en la Misión 2!</p>`,
+  ex:{q:'¿Cómo podrías llevar agua en una coladera sin que se escape?', steps:[
+    'El agua líquida se sale por los hoyitos, porque toma la forma de lo que la contiene.',
+    '¿Qué estado del agua tiene forma propia y se puede agarrar? El <b>sólido</b>.',
+    'Respuesta: <b>congelándola en cubos de hielo</b>. ¡Así no se escapa!']},
+  qs:[
+    {id:'m1a',t:'mc',q:'Mientras juegas, tu vaso de agua tiene cubos de hielo. ¿En qué estado está el hielo?',o:['Sólido','Líquido','Gaseoso'],a:0,why:'El hielo tiene forma propia y lo puedes agarrar: es agua en estado sólido.'},
+    {id:'m1b',t:'tf',q:'El vapor que sale de una olla con sopa caliente es agua en estado gaseoso.',a:true,why:'El vapor es agua que se volvió gas y sube por el aire.'},
+    {id:'m1c',t:'mc',q:'¿Cuál de estos es agua en estado gaseoso?',o:['El agua de la alberca','Un cubo de hielo','El vapor de la regadera caliente'],a:2,why:'El vapor es gas. El agua de la alberca es líquida y el hielo es sólido.'},
+    {id:'m1d',t:'mc',q:'¿En cuántos estados existe la materia en la Tierra?',o:['Dos','Tres','Cinco'],a:1,why:'Son tres: sólido, líquido y gaseoso.'}
+  ]},
+{ id:'m2', zone:'Fogata Cambiante', rar:'Poco común', topic:'Cambios en la materia por la temperatura', c:'--c2', title:'Calor y frío cambian la materia', short:'Derretir, congelar, evaporar',
+  explain:`<p>La temperatura es como la tormenta del juego: cuando cambia, todo cambia. Con <b style="color:var(--c2)">calor</b> lo sólido se <b>derrite</b> y se vuelve líquido, y si sigue el calor, el líquido se vuelve <b>vapor</b>. Con <b style="color:var(--c1)">frío</b> pasa al revés: el vapor se vuelve líquido y el líquido se <b>congela</b>.</p>`,
+  vis:'temp',
+  after:`<p class="note">No solo el agua cambia de estado. La <b>cera</b> de una vela, la <b>mantequilla</b> o un <b>chocolate</b> también se derriten con el calor y se ponen duros con el frío.</p>`,
+  ex:{q:'¿Qué le pasa a la cera de una vela cuando la enciendes?', steps:[
+    'Antes de encenderla, la cera es <b>sólida</b>.',
+    'La llama da <b>calor</b>.',
+    'Con calor, lo sólido se derrite: la cera cerca de la llama se vuelve <b>líquida</b>.',
+    'Respuesta: <b>se derrite</b>. Y cuando la apagas, se enfría y vuelve a ser sólida.']},
+  qs:[
+    {id:'m2a',t:'mc',q:'Dejas tu paleta de hielo junto a la ventana con sol mientras terminas una partida. ¿Qué le pasa?',o:['Se derrite y se vuelve líquida','Se pone más dura','Se convierte en vapor de inmediato'],a:0,why:'El calor del sol hace que lo sólido se derrita y se vuelva líquido.'},
+    {id:'m2b',t:'tf',q:'El frío puede convertir el agua líquida en hielo.',a:true,why:'Con frío, el líquido se congela y se vuelve sólido.'},
+    {id:'m2c',t:'mc',q:'Si calentamos mucho el agua líquida, se convierte en…',o:['Hielo','Vapor','Sal'],a:1,why:'Con mucho calor, el agua líquida se vuelve vapor (gas).'},
+    {id:'m2d',t:'tf',q:'Solo el agua cambia de estado; las demás cosas nunca cambian.',a:false,why:'La cera, la mantequilla y el chocolate también cambian con la temperatura.'}
+  ]},
+{ id:'m3', zone:'Cumbre Nublada', rar:'Rara', topic:'Estados del agua, ciclo del agua y desalinizar', c:'--c3', title:'El ciclo del agua', short:'Un circuito que nunca termina',
+  explain:`<p>El agua de la Tierra juega partidas sin fin: termina una ronda y empieza otra. Se llama <b>ciclo del agua</b> y <b>toda la vida en la Tierra depende de él</b>. Toca cada número para ver qué pasa.</p>`,
+  vis:'ciclo',
+  after:`<p class="note"><b>¿Para qué nos sirve el agua?</b> Ayuda a que crezcan las plantas y nos den frutas, cuida a los animales (la fauna) y nos mantiene vivos.</p>`,
+  ex:{q:'Mientras juegas, tu vaso con agua fría se llena de gotitas por fuera. ¿A qué etapa del ciclo del agua se parece?', steps:[
+    'En el aire hay vapor de agua que no se ve.',
+    'Cuando ese vapor toca el vaso frío, <b>se enfría</b>.',
+    'Al enfriarse se vuelve gotitas, igual que cuando se forman las nubes.',
+    'Respuesta: <b>condensación</b>.']},
+  qs:[
+    {id:'m3a',t:'order',q:'Ordena las etapas del ciclo del agua, empezando cuando el sol calienta el mar.',items:['Evaporación','Condensación','Precipitación','Infiltración'],why:'El agua se evapora, se condensa en nubes, cae como precipitación y se infiltra en la tierra. ¡Y vuelve a empezar!'},
+    {id:'m3b',t:'mc',q:'El vapor sube, se enfría y forma nubes. ¿Qué etapa es?',o:['Evaporación','Condensación','Infiltración'],a:1,why:'Cuando el vapor se enfría y se vuelve gotitas que forman nubes, es condensación.'},
+    {id:'m3c',t:'mc',q:'Aterrizas en un bosque y ves que el agua de la lluvia se mete en la tierra. ¿Qué etapa es?',o:['Precipitación','Evaporación','Infiltración'],a:2,why:'Cuando el agua entra en la tierra, es infiltración.'},
+    {id:'m3d',t:'mc',q:'¿De dónde sale la mayor parte del vapor de agua?',o:['De los océanos','De las montañas','De las nubes'],a:0,why:'Los océanos producen la mayor parte del vapor de agua.'},
+    {id:'m3e',t:'tf',q:'La lluvia es una forma de precipitación.',a:true,why:'La precipitación es cuando las nubes liberan el agua, por ejemplo como lluvia.'}
+  ]},
+{ id:'m4', zone:'Playa Salada', rar:'Rara', topic:'Estados del agua, ciclo del agua y desalinizar', c:'--c4', title:'Desalinizar el agua', short:'Quitarle la sal al mar',
+  explain:`<p>El agua del mar es salada y no la podemos tomar. <b>Desalinizar</b> es <b>quitar la sal del agua del mar</b> (o de las aguas salobres) para hacerla <b>potable</b>, es decir, que se pueda tomar, o útil para otras cosas.</p><p>¿Cómo se hace? <b>Imitando lo que hace la naturaleza</b> en el ciclo del agua:</p>`,
+  vis:'desal',
+  ex:{q:'Tu escuadrón aterriza en una isla donde solo hay agua de mar. ¿Qué pueden hacer para tener agua para tomar?', steps:[
+    'El agua de mar tiene sal: no se puede tomar así.',
+    'Necesitan quitarle la sal: <b>desalinizarla</b>.',
+    'Imitan a la naturaleza: calientan el agua, el vapor sube <b>sin la sal</b>, lo enfrían y se vuelve gotitas.',
+    'Respuesta: <b>desalinizar el agua de mar</b> para obtener agua potable.']},
+  qs:[
+    {id:'m4a',t:'mc',q:'¿Qué significa desalinizar?',o:['Ponerle más sal al agua','Quitarle la sal al agua del mar para poder usarla o tomarla','Congelar el agua del mar'],a:1,why:'Desalinizar es quitar la sal del agua del mar o de aguas salobres para hacerla potable o útil.'},
+    {id:'m4b',t:'tf',q:'Para desalinizar el agua podemos imitar lo que pasa en el ciclo del agua.',a:true,why:'Así es: se evapora el agua, la sal se queda, y el vapor se enfría para volver a ser agua.'},
+    {id:'m4c',t:'mc',q:'Cuando calentamos agua de mar y se evapora, ¿qué pasa con la sal?',o:['Sube con el vapor','Se queda abajo','Se vuelve nube'],a:1,why:'El vapor sube sin la sal; la sal se queda abajo.'},
+    {id:'m4d',t:'type',q:'Al agua que sí podemos tomar se le llama agua ___.',accept:['potable'],show:'potable',why:'Agua potable es el agua que se puede tomar sin enfermarnos.'}
+  ]},
+{ id:'m5', zone:'Base Digestiva', rar:'Épica', topic:'El sistema digestivo, órganos y enfermedades', c:'--c5', title:'¿Qué es el sistema digestivo?', short:'Sus 4 grandes funciones',
+  explain:`<p>El <b>sistema digestivo</b> es un <b>equipo de órganos</b> que procesa lo que comes y bebes. Lo descompone en <b>nutrientes</b> que tu cuerpo usa como <b>energía</b> (¡para moverte y jugar!), para <b>crecer</b> y para <b>reparar sus tejidos</b>.</p><p>Tiene <b>4 grandes funciones</b>:</p>`,
+  vis:'funciones',
+  after:`<p class="trick"><b>Truco para el orden:</b> I‑D‑A‑E → como un juego nuevo: <b>I</b>nstala, <b>D</b>escarga, <b>A</b>bre y <b>E</b>ntra.</p>`,
+  ex:{q:'Te comes un plátano antes de jugar con tu escuadrón. ¿Qué funciones del sistema digestivo pasan?', steps:[
+    '<b>Ingestión:</b> lo muerdes y entra a tu boca.',
+    '<b>Digestión:</b> la saliva y los jugos lo rompen en pedacitos y nutrientes.',
+    '<b>Absorción:</b> los nutrientes pasan a la sangre y te dan energía.',
+    '<b>Eliminación:</b> lo que tu cuerpo no necesita sale al final.']},
+  qs:[
+    {id:'m5a',t:'mc',q:'El sistema digestivo sirve para…',o:['Bombear la sangre','Procesar los alimentos y convertirlos en nutrientes','Respirar'],a:1,why:'Procesa lo que comes y bebes para sacar nutrientes: energía, crecer y reparar tejidos.'},
+    {id:'m5b',t:'order',q:'Ordena las 4 funciones del sistema digestivo.',items:['Ingestión','Digestión','Absorción','Eliminación'],why:'Primero comes (ingestión), se rompe la comida (digestión), los nutrientes pasan a la sangre (absorción) y sale lo que no sirve (eliminación).'},
+    {id:'m5c',t:'mc',q:'Muerdes una manzana en el recreo. ¿Qué función es?',o:['Ingestión','Absorción','Eliminación'],a:0,why:'Meter la comida a la boca es la ingestión.'},
+    {id:'m5d',t:'mc',q:'Los nutrientes pasan a la sangre para llegar a todo el cuerpo. ¿Qué función es?',o:['Digestión','Absorción','Ingestión'],a:1,why:'Cuando los nutrientes pasan a la sangre, es la absorción.'},
+    {id:'m5e',t:'tf',q:'A la eliminación también se le llama egestión.',a:true,why:'Sí: eliminación o egestión es cuando el cuerpo saca lo que no necesita.'}
+  ]},
+{ id:'m6', zone:'Túneles del Viaje', rar:'Épica', topic:'El sistema digestivo, órganos y enfermedades', c:'--c6', title:'El viaje de la comida', short:'La ruta de la comida por tus órganos',
+  explain:`<p>La comida recorre una <b>ruta por el mapa</b> de tu cuerpo: en cada zona un órgano hace su parte y la pasa a la siguiente. Usa los botones para avanzar.</p>`,
+  vis:'viaje',
+  after:`<p class="trick"><b>Truco:</b> bolo → quimo → quilo. Qui<b>M</b>o se forma en el estó<b>M</b>ago. Qui<b>L</b>o se forma en el intestino de<b>L</b>gado.</p>`,
+  ex:{q:'¿Dónde se forma el quimo y cómo?', steps:[
+    'En la boca, al masticar con saliva, se forma el <b>bolo alimenticio</b>.',
+    'El bolo baja por la faringe y el <b>esófago</b>.',
+    'Llega al <b>estómago</b> y se mezcla con los <b>jugos gástricos</b>.',
+    'Respuesta: esa masa es el <b>quimo</b>, y se forma en el estómago.']},
+  qs:[
+    {id:'m6a',t:'mc',q:'¿Dónde se forma el bolo alimenticio?',o:['En el estómago','En la boca','En el intestino grueso'],a:1,why:'El bolo se forma en la boca, al masticar y mezclar la comida con saliva.'},
+    {id:'m6b',t:'order',q:'Ordena el recorrido de la comida.',items:['Boca','Esófago','Estómago','Intestino delgado','Intestino grueso','Ano'],why:'Boca → esófago → estómago → intestino delgado → intestino grueso → ano.'},
+    {id:'m6c',t:'mc',q:'¿Qué es el quimo?',o:['El tubo que lleva la comida al estómago','La masa que se forma en el estómago con los jugos gástricos','Un jugo del hígado'],a:1,why:'El quimo es la mezcla de comida con jugos gástricos en el estómago.'},
+    {id:'m6d',t:'mc',q:'¿Qué órgano produce la bilis, que ayuda a digerir las grasas?',o:['El hígado','El páncreas','El esófago'],a:0,why:'El hígado produce la bilis.'},
+    {id:'m6e',t:'mc',q:'¿Qué hace la vesícula biliar?',o:['Tritura la comida','Guarda la bilis hasta que se necesita','Absorbe el agua'],a:1,why:'La vesícula biliar es el almacén de la bilis.'},
+    {id:'m6f',t:'mc',q:'¿Qué órgano absorbe los nutrientes y los lleva a la sangre?',o:['El intestino delgado','El estómago','La boca'],a:0,why:'En el intestino delgado los nutrientes se absorben y pasan a la sangre.'},
+    {id:'m6g',t:'tf',q:'El intestino grueso absorbe el agua y algunas sustancias más.',a:true,why:'Sí, y lo que no sirve se expulsa por el ano.'},
+    {id:'m6h',t:'mc',q:'¿Por qué es importante masticar bien la comida?',o:['Para que la digestión empiece bien en la boca y no nos ahoguemos','Para que la comida se enfríe','No es importante'],a:0,why:'La digestión inicia en la boca con la masticación; masticar bien también evita atragantarnos.'}
+  ]},
+{ id:'m7', zone:'Fuerte Defensa', rar:'Legendaria', topic:'El sistema digestivo, órganos y enfermedades', c:'--c7', title:'Enfermedades y cómo prevenirlas', short:'Los rivales de tu panza y tus escudos',
+  explain:`<p>Si comemos alimentos <b>en mal estado, contaminados o sin desinfectar</b>, nos podemos enfermar. Estas son algunas enfermedades del sistema digestivo:</p>`,
+  vis:'enf',
+  ex:{q:'¿Cuál es una enfermedad del sistema digestivo: la salmonelosis, la gripa o un esguince de tobillo?', steps:[
+    'Pregúntate: <b>¿afecta la panza?</b>',
+    'La gripa da mocos y tos. El esguince es una lesión del tobillo.',
+    'La salmonelosis viene de comida contaminada y afecta el sistema digestivo.',
+    'Respuesta: <b>la salmonelosis</b>.']},
+  qs:[
+    {id:'m7a',t:'mc',q:'¿Cuál es una enfermedad del sistema digestivo?',o:['Fractura de brazo','Amebiasis','Gripa'],a:1,why:'La amebiasis afecta el sistema digestivo. La fractura es de un hueso y la gripa da mocos y tos.'},
+    {id:'m7b',t:'tf',q:'Lavar y desinfectar las frutas y verduras nos ayuda a no enfermarnos.',a:true,why:'Los alimentos sin desinfectar pueden estar contaminados y enfermarnos.'},
+    {id:'m7c',t:'mc',q:'Tu escuadrón se va de campamento. ¿Qué ayuda a cuidar su sistema digestivo?',o:['Saltarse el desayuno','Comer muchas grasas trans','Mantenerse hidratados todo el día'],a:2,why:'Tomar agua durante todo el día ayuda a prevenir enfermedades digestivas.'},
+    {id:'m7d',t:'tf',q:'Comer a deshoras y saltarse comidas es bueno para el sistema digestivo.',a:false,why:'Lo sano es no comer a deshoras y no saltarse ninguna comida.'},
+    {id:'m7e',t:'type',q:'Escribe el nombre de una enfermedad del sistema digestivo.',accept:['diarrea','deshidratacion','colitis','gastritis','salmonelosis','amebiasis','disenteria'],show:'diarrea, deshidratación, colitis, gastritis, salmonelosis, amebiasis o disentería',why:'Cualquiera de estas cuenta: diarrea, deshidratación, colitis, gastritis, salmonelosis, amebiasis o disentería.'}
+  ]}
+];
+const SPIRITS={
+ m1:{n:'Escarcha',el:'hielo',col:'#7FD3FF',col2:'#3A9BE0',sym:'❄️',tip:'Escarcha te recuerda: el hielo es agua sólida, el agua que tomas es líquida y el vapor es gas.'},
+ m2:{n:'Chispa',el:'fuego',col:'#FFB347',col2:'#F2622E',sym:'🔥',tip:'Chispa te recuerda: con calor lo sólido se derrite; con frío lo líquido se congela.'},
+ m3:{n:'Nimbo',el:'nubes',col:'#CFE3FF',col2:'#7C9BE8',sym:'☁️',tip:'Nimbo te recuerda el orden: evaporación, condensación, precipitación, infiltración.'},
+ m4:{n:'Marea',el:'mar',col:'#5FE0D0',col2:'#1C9C9A',sym:'🌊',tip:'Marea te recuerda: desalinizar es quitarle la sal al agua del mar para poder tomarla.'},
+ m5:{n:'Voltio',el:'energía',col:'#FFE45C',col2:'#E0A800',sym:'⚡',tip:'Voltio te recuerda: ingestión, digestión, absorción y eliminación.'},
+ m6:{n:'Raíz',el:'tierra',col:'#B7E36B',col2:'#5E9E2E',sym:'🌿',tip:'Raíz te recuerda: bolo en la boca, quimo en el estómago, quilo en el intestino delgado.'},
+ m7:{n:'Aura',el:'protección',col:'#D9A6FF',col2:'#8E3FD6',sym:'🛡️',tip:'Aura te recuerda: alimentos limpios y desinfectados, agua, ejercicio y comida a sus horas.',leg:true}
+};
+const VIS = {
+ estados(){ return {html:`<div class="states">
+   <div class="state"><div class="emo">🧊</div><b>Sólido</b><span>Hielo. Tiene forma propia: lo puedes agarrar.</span></div>
+   <div class="state"><div class="emo">💧</div><b>Líquido</b><span>El agua que tomas. Toma la forma del vaso o la botella.</span></div>
+   <div class="state"><div class="emo">♨️</div><b>Gaseoso</b><span>Vapor. Sube por el aire, como el de la sopa.</span></div></div>`}; },
+ temp(){ return {html:`<div class="ladder" aria-label="Con calor: sólido a líquido a gaseoso. Con frío: al revés.">
+   <div class="box"><span class="emo">🧊</span><b>Sólido</b></div>
+   <div class="arr"><span class="hot">🔥 →</span><span class="cold">← ❄️</span></div>
+   <div class="box"><span class="emo">💧</span><b>Líquido</b></div>
+   <div class="arr"><span class="hot">🔥 →</span><span class="cold">← ❄️</span></div>
+   <div class="box"><span class="emo">♨️</span><b>Gaseoso</b></div></div>
+   <p class="small muted" style="text-align:center"><b style="color:var(--c2)">🔥 Calor</b> hacia la derecha · <b style="color:var(--c1)">❄️ Frío</b> hacia la izquierda</p>`}; },
+ ciclo(){
+  const ST=[
+   ['Evaporación','El <b>sol</b> calienta el agua del mar, de los ríos y lagos, y sube como <b>vapor</b>. Los océanos producen la mayor parte del vapor.'],
+   ['Condensación','Arriba hace frío: el vapor <b>se enfría</b>, se vuelve gotitas y forma las <b>nubes</b>.'],
+   ['Precipitación','Las nubes sueltan el agua en forma de <b>lluvia</b> u otras formas de precipitación.'],
+   ['Infiltración','El agua de la lluvia <b>se mete en la tierra</b>, corre por debajo y regresa a ríos y mares. ¡Y el ciclo vuelve a empezar!']];
+  const html=`<div class="svgbox"><svg viewBox="0 0 340 230" role="img" aria-label="Dibujo del ciclo del agua con 4 etapas numeradas">
+   <defs><marker id="ah" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="var(--ink)"/></marker></defs>
+   <rect width="340" height="230" fill="var(--sky)"/>
+   <circle cx="300" cy="38" r="20" fill="var(--sun)"/>
+   <g fill="var(--cloud)" stroke="var(--line)" stroke-width="1.5"><circle cx="120" cy="48" r="18"/><circle cx="142" cy="40" r="22"/><circle cx="166" cy="50" r="16"/><rect x="104" y="48" width="78" height="18" rx="9"/></g>
+   <g stroke="var(--sea)" stroke-width="3" stroke-linecap="round"><line x1="112" y1="76" x2="104" y2="94"/><line x1="130" y1="78" x2="122" y2="96"/><line x1="148" y1="76" x2="140" y2="94"/><line x1="166" y1="78" x2="158" y2="96"/><line x1="121" y1="102" x2="113" y2="120"/><line x1="148" y1="104" x2="140" y2="122"/></g>
+   <polygon points="0,188 72,96 160,188" fill="var(--mount)"/>
+   <polygon points="58,114 72,96 86,114 78,110 72,116 66,110" fill="var(--cloud)"/>
+   <rect x="0" y="182" width="215" height="48" fill="var(--earth)"/>
+   <rect x="0" y="178" width="215" height="8" fill="var(--grass)"/>
+   <path d="M205 176 Q230 168 340 168 L340 230 L205 230 Z" fill="var(--sea)"/>
+   <g fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 4" opacity=".7"><path d="M30 196 Q90 206 150 204 Q190 202 214 194" marker-end="url(#ah)"/></g>
+   <g fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round" opacity=".75">
+    <path d="M250 160 q-6 -10 0 -20 q6 -10 0 -20 q-6 -10 0 -20" marker-end="url(#ah)"/>
+    <path d="M275 160 q-6 -10 0 -20 q6 -10 0 -20 q-6 -10 0 -20" marker-end="url(#ah)"/>
+    <path d="M300 160 q-6 -10 0 -20 q6 -10 0 -20 q-6 -10 0 -20" marker-end="url(#ah)"/>
+    <path d="M262 82 Q230 40 190 46" marker-end="url(#ah)"/></g>
+   <g class="hot" font-family="Baloo 2, sans-serif" font-weight="800" font-size="16" text-anchor="middle">
+    <g data-s="0"><circle class="nb" cx="318" cy="118" r="15" fill="var(--mc)"/><text x="318" y="124" fill="#fff" pointer-events="none">1</text></g>
+    <g data-s="1"><circle class="nb" cx="200" cy="24" r="15" fill="var(--mc)"/><text x="200" y="30" fill="#fff" pointer-events="none">2</text></g>
+    <g data-s="2"><circle class="nb" cx="86" cy="80" r="15" fill="var(--mc)"/><text x="86" y="86" fill="#fff" pointer-events="none">3</text></g>
+    <g data-s="3"><circle class="nb" cx="96" cy="214" r="15" fill="var(--mc)"/><text x="96" y="220" fill="#fff" pointer-events="none">4</text></g>
+   </g></svg></div>
+   <div class="stagebtns">${ST.map((s,i)=>`<button class="stagebtn" data-s="${i}" aria-pressed="false"><i>${i+1}</i>${s[0]}</button>`).join('')}</div>
+   <div class="infobox" id="cinfo" aria-live="polite"><b>Toca un número</b> en el dibujo o un botón para ver cada etapa.</div>`;
+  return {html, wire(el){
+   const show=i=>{ el.querySelectorAll('.stagebtn').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==i));
+     el.querySelector('#cinfo').innerHTML=`<b>${i+1}. ${ST[i][0]}</b><br>${ST[i][1]}`; };
+   el.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>show(+b.dataset.s)));
+  }};
+ },
+ desal(){ return {html:`<div class="flow">
+   <div class="fstep"><span class="emo">🌊</span><span><b>Agua de mar</b>: tiene sal.</span></div><div class="down">↓</div>
+   <div class="fstep"><span class="emo">🔥</span><span>Se <b>calienta</b>.</span></div><div class="down">↓</div>
+   <div class="fstep"><span class="emo">♨️</span><span>El <b>vapor sube sin la sal</b>. La sal 🧂 se queda abajo.</span></div><div class="down">↓</div>
+   <div class="fstep"><span class="emo">❄️</span><span>El vapor <b>se enfría</b> y se vuelve gotitas.</span></div><div class="down">↓</div>
+   <div class="fstep"><span class="emo">🚰</span><span><b>Agua sin sal</b>, lista para usarse.</span></div></div>`}; },
+ funciones(){ return {html:`<div class="tiles">
+   <div class="tile"><span class="emo">🍎</span><b>1. Ingestión</b><span>Meter la comida a la boca.</span></div>
+   <div class="tile"><span class="emo">⚙️</span><b>2. Digestión</b><span>Romper la comida en pedacitos y nutrientes.</span></div>
+   <div class="tile"><span class="emo">🩸</span><b>3. Absorción</b><span>Los nutrientes pasan a la sangre.</span></div>
+   <div class="tile"><span class="emo">🚽</span><b>4. Eliminación</b><span>También se llama <b>egestión</b>: sale lo que el cuerpo no necesita.</span></div></div>`}; },
+ viaje(){
+  const S=[
+   {org:['boca'],n:'Boca',t:'¡Aterrizaje! Los dientes <b>trituran</b> la comida y la saliva la junta. Así se forma el <b>bolo alimenticio</b>.'},
+   {org:['esofago'],n:'Esófago',t:'El bolo pasa por la faringe y el <b>esófago</b>, un tubo que lo <b>transporta</b> hasta el estómago.'},
+   {org:['estomago'],n:'Estómago',t:'Mezcla la comida con <b>jugos gástricos</b> (son ácidos) para deshacerla más. Esa masa se llama <b>quimo</b>.'},
+   {org:['delgado','higado','vesicula','pancreas'],n:'Intestino delgado',t:'Con los jugos del <b>páncreas</b>, del <b>hígado</b> y del propio intestino se forma el <b>quilo</b>. Aquí los <b>nutrientes se absorben</b> y pasan a la sangre para llegar a todo el cuerpo.'},
+   {org:['grueso'],n:'Intestino grueso',t:'Absorbe algunas sustancias más y el <b>agua</b>. Ahí también está el <b>apéndice</b>, pegadito.'},
+   {org:['recto'],n:'Recto y ano',t:'¡Fin de la ruta! Lo que el cuerpo no necesita se transforma con ayuda de bacterias y sale por el <b>ano</b>.'}];
+  const html=`<div class="body2">
+   <svg viewBox="0 0 200 300" role="img" aria-label="Esquema del sistema digestivo">
+    <ellipse data-o="boca" class="org" cx="100" cy="24" rx="24" ry="11"/>
+    <path data-o="esofago" class="orgl" d="M100 36 L100 104" stroke-width="10"/>
+    <path data-o="higado" class="org help" d="M38 110 C50 94 96 96 98 114 C99 130 66 138 40 130 Z"/>
+    <ellipse data-o="vesicula" class="org help" cx="76" cy="138" rx="9" ry="6"/>
+    <path data-o="estomago" class="org" d="M100 104 C140 98 158 132 138 156 C122 174 92 170 94 150 C96 136 108 128 100 104 Z"/>
+    <ellipse data-o="pancreas" class="org help" cx="118" cy="178" rx="30" ry="7"/>
+    <path data-o="grueso" class="orgl" d="M56 266 L56 200 Q56 192 64 192 L144 192 Q152 192 152 200 L152 262 Q152 276 126 278 L106 279" stroke-width="13"/>
+    <path data-o="delgado" class="orgl" d="M110 206 q-32 0 -32 9 q0 9 32 9 q30 0 30 9 q0 9 -30 9 q-32 0 -32 9 q0 9 32 9 q24 0 24 8" stroke-width="7"/>
+    <path data-o="grueso" class="orgl" d="M56 266 q-4 12 4 16" stroke-width="5"/>
+    <path data-o="recto" class="orgl" d="M104 279 L104 294" stroke-width="11"/>
+   </svg>
+   <div class="station" id="station" aria-live="polite"></div></div>
+   <h3 style="margin-top:6px">El escuadrón de apoyo</h3>
+   <p class="small muted">No pasa comida por ellos, pero mandan jugos para ayudar. En el dibujo están en amarillo.</p>
+   <div class="team">
+    <div class="tile"><b>Hígado</b><span>Produce <b>bilis</b>, que ayuda a digerir las <b>grasas</b>.</span></div>
+    <div class="tile"><b>Vesícula biliar</b><span>Es como el <b>inventario de la bilis</b>: la guarda hasta que se necesita.</span></div>
+    <div class="tile"><b>Páncreas</b><span>Genera jugos con <b>enzimas</b> que ayudan a digerir <b>proteínas, carbohidratos y grasas</b>.</span></div>
+   </div>`;
+  return {html, wire(el){
+   let i=0; const st=el.querySelector('#station');
+   const draw=()=>{
+    el.querySelectorAll('[data-o]').forEach(p=>p.classList.toggle('on', S[i].org[0]===p.dataset.o));
+    st.innerHTML=`<span class="lap">Zona ${i+1} de ${S.length}</span><h3>${S[i].n}</h3><p>${S[i].t}</p>
+     <div class="row"><button class="btn ghost small" id="vprev" ${i===0?'disabled':''}>← Atrás</button><button class="btn mc small" id="vnext">${i===S.length-1?'Otra vez 🔁':'Siguiente →'}</button></div>`;
+    st.querySelector('#vprev').onclick=()=>{ if(i>0){i--;draw();} };
+    st.querySelector('#vnext').onclick=()=>{ i=(i+1)%S.length; draw(); };
+   };
+   el.querySelectorAll('[data-o]').forEach(p=>{ p.style.cursor='pointer'; p.addEventListener('click',()=>{ const k=S.findIndex(s=>s.org[0]===p.dataset.o); if(k>=0){i=k;draw();} }); });
+   draw();
+  }};
+ },
+ enf(){ return {html:`<div class="chiplist"><span>Diarrea</span><span>Deshidratación</span><span>Colitis</span><span>Gastritis</span><span>Salmonelosis</span><span>Amebiasis</span><span>Disentería</span></div>
+   <p class="note">Ojo: si la enfermedad no es de la panza, no es del sistema digestivo. La gripa, por ejemplo, da mocos y tos.</p>
+   <h3>Tus escudos 🛡️</h3>
+   <ul class="checks">
+    <li>Lavar y desinfectar los alimentos antes de comerlos.</li>
+    <li>Mantenerte hidratada durante todo el día.</li>
+    <li>Hacer ejercicio de forma regular.</li>
+    <li>Tener una dieta balanceada y rica en fibra.</li>
+    <li>Evitar las grasas trans.</li>
+    <li>No comer a deshoras y no saltarte ninguna comida.</li>
+    <li>Comer despacio y masticar bien.</li>
+   </ul>`}; }
+};
+/* Simulacro de Ciencias: 10 lugares, cada uno con varias versiones. Nunca repite la del simulacro anterior. */
+const SIM = [
+ {m:'m1',pool:[
+  {id:'s1a',t:'tf',q:'El hielo, el agua líquida y el vapor son la misma sustancia en estados diferentes.',a:true,why:'Los tres son agua: sólida, líquida y gaseosa.'},
+  {id:'s1b',t:'mc',q:'El agua que tomas de tu botella mientras juegas está en estado…',o:['Sólido','Líquido','Gaseoso'],a:1,why:'El agua que bebemos es líquida: toma la forma de la botella.'},
+  {id:'s1c',t:'tf',q:'El agua solo puede estar en dos estados: sólido y líquido.',a:false,why:'Son tres estados: sólido, líquido y gaseoso (el vapor).'},
+  {id:'s1d',t:'mc',q:'¿Cuál de estos tiene forma propia y se puede agarrar?',o:['El vapor de la sopa','Un cubo de hielo','El agua de un vaso'],a:1,why:'El hielo es sólido: tiene forma propia.'},
+  {id:'s1e',t:'type',q:'Al agua en estado gaseoso se le llama ___.',accept:['vapor','vapor de agua'],show:'vapor',why:'El vapor es el agua en estado gaseoso.'}]},
+ {m:'m2',pool:[
+  {id:'s2a',t:'mc',q:'Una barra de chocolate se quedó en la mochila al sol. ¿Qué le pasó?',o:['Se derritió por el calor','Se congeló','Se volvió vapor'],a:0,why:'El calor derrite lo sólido.'},
+  {id:'s2b',t:'tf',q:'El agua se congela cuando recibe mucho calor.',a:false,why:'El agua se congela con el frío; el calor la derrite o la evapora.'},
+  {id:'s2c',t:'mc',q:'Metes agua líquida al congelador. Después de unas horas…',o:['Se vuelve hielo por el frío','Se vuelve vapor','Se queda igual'],a:0,why:'Con frío, el líquido se congela y se vuelve sólido.'},
+  {id:'s2d',t:'mc',q:'¿Qué hace que la materia cambie de estado?',o:['El color','La temperatura','El tamaño del vaso'],a:1,why:'La temperatura (calor o frío) cambia el estado de la materia.'},
+  {id:'s2e',t:'tf',q:'La cera de una vela se derrite con el calor de la llama.',a:true,why:'Con calor, la cera sólida se vuelve líquida.'}]},
+ {m:'m3',pool:[
+  {id:'s3a',t:'mc',q:'Las nubes sueltan el agua en forma de lluvia. ¿Qué etapa del ciclo es?',o:['Condensación','Precipitación','Evaporación'],a:1,why:'Cuando las nubes liberan el agua es la precipitación.'},
+  {id:'s3b',t:'mc',q:'¿En qué etapa del ciclo del agua se forman las nubes?',o:['Condensación','Infiltración','Precipitación'],a:0,why:'El vapor se enfría y se condensa formando nubes.'},
+  {id:'s3c',t:'mc',q:'El sol calienta el agua del mar y sube como vapor. ¿Qué etapa es?',o:['Infiltración','Evaporación','Precipitación'],a:1,why:'Cuando el agua sube como vapor por el calor es la evaporación.'},
+  {id:'s3d',t:'order',q:'Ordena el ciclo del agua empezando por la evaporación.',items:['Evaporación','Condensación','Precipitación','Infiltración'],why:'Evaporación → condensación → precipitación → infiltración.'},
+  {id:'s3e',t:'type',q:'Cuando el agua de lluvia se mete en la tierra, la etapa se llama ___.',accept:['infiltracion'],show:'infiltración',why:'El agua que entra en la tierra es la infiltración.'}]},
+ {m:'m3',pool:[
+  {id:'s4a',t:'tf',q:'Toda la vida en la Tierra depende del ciclo del agua.',a:true,why:'Sin el ciclo del agua no habría lluvia ni agua para plantas, animales y personas.'},
+  {id:'s4b',t:'type',q:'¿Qué calienta el agua del mar para que se evapore? El ___.',accept:['sol'],show:'sol',why:'El calor del sol evapora el agua.'},
+  {id:'s4c',t:'mc',q:'¿Qué produce la mayor parte del vapor de agua de la Tierra?',o:['Los océanos','Los volcanes','Los árboles'],a:0,why:'Los océanos producen la mayor parte del vapor de agua.'},
+  {id:'s4d',t:'mc',q:'¿Cuál es un beneficio del agua?',o:['Ayuda a que crezcan las plantas','Hace que la comida se eche a perder','Ninguno'],a:0,why:'El agua ayuda a las plantas, a los animales y a nosotros.'}]},
+ {m:'m4',pool:[
+  {id:'s5a',t:'mc',q:'Una ciudad junto al mar no tiene agua dulce. ¿Qué le serviría?',o:['Echarle más sal al mar','Desalinizar el agua del mar','Congelar el mar'],a:1,why:'Desalinizar quita la sal del agua de mar para hacerla potable.'},
+  {id:'s5b',t:'tf',q:'El agua salada del mar se puede tomar así, sin problema.',a:false,why:'No se puede tomar: por eso hay que desalinizarla.'},
+  {id:'s5c',t:'mc',q:'Quitarle la sal al agua del mar para poder usarla se llama…',o:['Condensar','Desalinizar','Evaporar'],a:1,why:'Eso es desalinizar.'},
+  {id:'s5d',t:'tf',q:'Al desalinizar imitamos lo que hace la naturaleza en el ciclo del agua.',a:true,why:'El agua se evapora sin la sal y luego se enfría para volver a ser líquida.'},
+  {id:'s5e',t:'type',q:'El agua que sí se puede tomar se llama agua ___.',accept:['potable'],show:'potable',why:'Agua potable es la que se puede tomar.'}]},
+ {m:'m5',pool:[
+  {id:'s6a',t:'mc',q:'¿Cuál NO es una función del sistema digestivo?',o:['Absorción','Respiración','Ingestión'],a:1,why:'La respiración no es del sistema digestivo. Sus funciones son ingestión, digestión, absorción y eliminación.'},
+  {id:'s6b',t:'type',q:'¿Cómo se llama la función en la que el cuerpo saca lo que no necesita?',accept:['eliminacion','egestion'],show:'eliminación (o egestión)',why:'Es la eliminación, también llamada egestión.'},
+  {id:'s6c',t:'order',q:'Ordena las funciones del sistema digestivo.',items:['Ingestión','Digestión','Absorción','Eliminación'],why:'Ingestión → digestión → absorción → eliminación.'},
+  {id:'s6d',t:'mc',q:'Los nutrientes de la comida nos sirven para…',o:['Tener energía, crecer y reparar el cuerpo','Cambiar de color','Nada'],a:0,why:'El sistema digestivo saca nutrientes para energía, crecimiento y reparar tejidos.'},
+  {id:'s6e',t:'mc',q:'Cuando los nutrientes pasan a la sangre, la función se llama…',o:['Ingestión','Absorción','Eliminación'],a:1,why:'Es la absorción.'}]},
+ {m:'m6',pool:[
+  {id:'s7a',t:'mc',q:'La comida masticada y mezclada con saliva se llama…',o:['Quilo','Bolo alimenticio','Quimo'],a:1,why:'En la boca se forma el bolo alimenticio.'},
+  {id:'s7b',t:'mc',q:'En el intestino, con los jugos del páncreas y del hígado, se forma el…',o:['Quilo','Bolo','Vapor'],a:0,why:'En el intestino delgado se forma el quilo. Truco: quiLo, deLgado.'},
+  {id:'s7c',t:'tf',q:'El quimo se forma en la boca.',a:false,why:'En la boca se forma el bolo. El quimo se forma en el estómago con los jugos gástricos.'},
+  {id:'s7d',t:'type',q:'La masa que se forma en el estómago con los jugos gástricos se llama ___.',accept:['quimo'],show:'quimo',why:'Es el quimo. Truco: quiMo, estóMago.'}]},
+ {m:'m6',pool:[
+  {id:'s8a',t:'mc',q:'¿Qué órgano guarda la bilis hasta que se necesita?',o:['El páncreas','La vesícula biliar','El esófago'],a:1,why:'La vesícula biliar es el almacén de la bilis.'},
+  {id:'s8b',t:'mc',q:'El tubo que lleva la comida de la boca al estómago es el…',o:['Esófago','Intestino grueso','Hígado'],a:0,why:'El esófago transporta la comida al estómago.'},
+  {id:'s8c',t:'mc',q:'¿Qué órgano produce la bilis?',o:['El hígado','La boca','El intestino grueso'],a:0,why:'El hígado produce la bilis, que ayuda a digerir las grasas.'},
+  {id:'s8d',t:'mc',q:'¿En qué órgano se absorben los nutrientes y pasan a la sangre?',o:['Estómago','Intestino delgado','Esófago'],a:1,why:'En el intestino delgado.'},
+  {id:'s8e',t:'order',q:'Ordena el recorrido de la comida.',items:['Boca','Esófago','Estómago','Intestino delgado','Intestino grueso','Ano'],why:'Boca → esófago → estómago → intestino delgado → intestino grueso → ano.'},
+  {id:'s8f',t:'tf',q:'El intestino grueso absorbe agua.',a:true,why:'El intestino grueso absorbe algunas sustancias más y el agua.'}]},
+ {m:'m7',pool:[
+  {id:'s9a',t:'mc',q:'¿Qué enfermedad te puede dar por comer alimentos contaminados?',o:['Esguince','Gripa','Salmonelosis'],a:2,why:'La salmonelosis es una enfermedad del sistema digestivo por alimentos contaminados.'},
+  {id:'s9b',t:'type',q:'Escribe una enfermedad del sistema digestivo.',accept:['diarrea','deshidratacion','colitis','gastritis','salmonelosis','amebiasis','disenteria'],show:'diarrea, deshidratación, colitis, gastritis, salmonelosis, amebiasis o disentería',why:'Cualquiera de esas enfermedades cuenta.'},
+  {id:'s9c',t:'mc',q:'¿Cuál es una enfermedad del sistema digestivo?',o:['Gastritis','Tos','Fractura'],a:0,why:'La gastritis afecta al sistema digestivo.'},
+  {id:'s9d',t:'tf',q:'Comer alimentos sin desinfectar nos puede enfermar del estómago.',a:true,why:'Pueden estar contaminados y causar enfermedades como diarrea o amebiasis.'}]},
+ {m:'m7',pool:[
+  {id:'s10a',t:'mc',q:'¿Qué acción ayuda a prevenir enfermedades del sistema digestivo?',o:['Comer a deshoras','Tener una dieta balanceada y rica en fibra','Saltarse la comida'],a:1,why:'Una dieta balanceada y rica en fibra cuida tu sistema digestivo.'},
+  {id:'s10b',t:'tf',q:'Hacer ejercicio de forma regular ayuda a cuidar el sistema digestivo.',a:true,why:'El ejercicio regular es una de las formas de prevenir enfermedades digestivas.'},
+  {id:'s10c',t:'mc',q:'¿Qué conviene evitar para cuidar tu sistema digestivo?',o:['Tomar agua','Las grasas trans','Las frutas lavadas'],a:1,why:'Hay que evitar las grasas trans.'},
+  {id:'s10d',t:'tf',q:'Mantenerse hidratado durante todo el día ayuda a prevenir enfermedades digestivas.',a:true,why:'Tomar agua todo el día cuida tu sistema digestivo.'}]}
+];
+const D={KEY:'guia-ciencias-p1',MISSIONS,SPIRITS,SIM,VIS};
+
+return D;})();
+</script>
+<script>
+/* ================= MOTOR COMÚN DE LAS GUÍAS ================= */
+const {MISSIONS,SPIRITS,SIM,KEY}=D; const VIS=D.VIS||{}; const GEN=D.GEN||{};
+const MBY=Object.fromEntries(MISSIONS.map(m=>[m.id,m]));
+const XPQ=100, XPL=1000;
+
+/* ---------- Estado guardado ---------- */
+let S;
+function freshState(){ return {done:{},weak:{},xp:0,lastSim:[],sims:0,best:null,lastScore:null,lastFail:{}}; }
+S=freshState();
+try{ const v=JSON.parse(localStorage.getItem(KEY)||'null'); if(v&&typeof v==='object') S=Object.assign(freshState(),v); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} updBadge(); }
+const lvl=()=>Math.floor(S.xp/XPL)+1;
+const weakList=()=>MISSIONS.filter(m=>S.weak[m.id]);
+function updBadge(){ const b=document.getElementById('badge'); const n=weakList().length; b.textContent=n; b.hidden=!n; }
+function markFail(q){ S.weak[q.m]=true; const a=S.lastFail[q.m]||[]; if(q.id&&!q.id.startsWith('gen:')&&!a.includes(q.id)) a.push(q.id); S.lastFail[q.m]=a.slice(-6); }
+
+/* ---------- Utilidades ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+function typeOk(q,ans){ const n=norm(ans), words=n.split(' ').filter(Boolean);
+  return q.accept.some(k=>{ const kk=norm(k); if(kk.includes(' ')) return n.includes(kk)||lev(n,kk)<=2; const tol=kk.length>=9?2:kk.length>=5?1:0; return words.some(w=>w===kk||(tol&&lev(w,kk)<=tol)); }); }
+const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const money=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function answerText(q){ if(q.t==='mc') return q.o[q.a]; if(q.t==='tf') return q.a?'Verdadero':'Falso'; if(q.t==='type') return q.show; if(q.t==='order') return q.items.join(' → '); if(q.t==='num') return q.money?money(q.a):fmtN(q.a); }
+function escapeHtml(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+let genN=0;
+function realize(q,m){ const r=q.gen?Object.assign({},GEN[q.gen](),{id:'gen:'+q.gen+':'+(genN++)}):Object.assign({},q); r.m=m; return r; }
+function topicPool(m){ const arr=MBY[m].qs.slice(); SIM.filter(s=>s.m===m).forEach(s=>arr.push(...s.pool)); return arr; }
+function pickN(pool,n,exclude){
+  let p=pool.filter(q=>q.gen||!exclude.includes(q.id));
+  const hasGen=p.some(q=>q.gen); if(!hasGen&&p.length<n) p=pool;
+  const statics=shuffle(p.filter(q=>!q.gen)), gens=p.filter(q=>q.gen), out=[];
+  while(out.length<n&&(statics.length||gens.length)){
+    if(gens.length&&(!statics.length||Math.random()<0.5)) out.push(pick(gens)); else out.push(statics.pop());
+  }
+  return out;
+}
+
+/* ---------- Espíritus ---------- */
+function spiritSVG(id,locked,size){
+  const s=SPIRITS[id], g='g'+id+(locked?'l':'')+Math.random().toString(36).slice(2,6);
+  const c1=locked?'#9AA3B8':s.col, c2=locked?'#6B7389':s.col2; size=size||64;
+  return `<svg viewBox="0 0 100 110" width="${size}" height="${size*1.1}" aria-hidden="true" class="spirit${locked?' locked':''}">
+   <defs><radialGradient id="${g}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+   ${locked?'':`<circle cx="50" cy="56" r="44" fill="${c1}" opacity=".25"/>`}
+   <path d="M50 8 C58 22 80 34 80 62 C80 82 66 96 50 96 C34 96 20 82 20 62 C20 46 30 40 36 30 C38 38 42 42 46 42 C44 30 46 18 50 8 Z" fill="url(#${g})" stroke="${c2}" stroke-width="2"/>
+   ${locked?`<text x="50" y="76" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="sans-serif">?</text>`:`
+   <ellipse cx="40" cy="64" rx="6" ry="8" fill="#1B1640"/><ellipse cx="60" cy="64" rx="6" ry="8" fill="#1B1640"/>
+   <circle cx="42" cy="61" r="2.2" fill="#fff"/><circle cx="62" cy="61" r="2.2" fill="#fff"/>
+   <path d="M44 77 Q50 82 56 77" stroke="#1B1640" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+   <circle cx="33" cy="74" r="4" fill="#FF7FA8" opacity=".55"/><circle cx="67" cy="74" r="4" fill="#FF7FA8" opacity=".55"/>
+   <text x="80" y="26" font-size="18" text-anchor="middle">${s.sym}</text>
+   ${s.leg?'<text x="20" y="24" font-size="16" text-anchor="middle">✨</text>':''}`}
+  </svg>`;
+}
+const unlocked=id=>{const d=S.done[id];return d&&d.r>=Math.ceil(d.n*0.7);};
+
+/* ---------- Motor de preguntas ----------
+   mode 'practice': retro inmediata. 'sim': sin retro hasta el final. 'repaso': retro inmediata. */
+function runQuiz(el, qs, opts){
+  let i=0, right=0; const results=[];
+  function render(){
+    if(i>=qs.length){ opts.onDone(right,results); return; }
+    const q=qs[i]; const col=opts.color||(MBY[q.m]?MBY[q.m].c:'--blue');
+    el.style.setProperty('--mc',`var(${opts.mixed?MBY[q.m].c:col})`);
+    let body='';
+    if(q.t==='mc'){ const order=q.keep?q.o.map((t,k)=>k):shuffle(q.o.map((t,k)=>k)); const cls=q.cols?` cols${q.cols}`:''; body=`<div class="opts${cls}">${order.map(k=>`<button class="opt" data-k="${k}">${q.o[k]}</button>`).join('')}</div>`; }
+    else if(q.t==='tf'){ body=`<div class="tfrow"><button class="opt" data-k="1">Verdadero</button><button class="opt" data-k="0">Falso</button></div>`; }
+    else if(q.t==='type'){ body=`<form class="typein"><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí" aria-label="Tu respuesta"><button class="btn mc">Revisar</button></form>`; }
+    else if(q.t==='num'){ body=`<form class="typein">${q.money?'<span style="font-family:var(--display);font-size:28px;align-self:center">$</span>':''}<input inputmode="numeric" autocomplete="off" placeholder="Escribe el número" aria-label="Tu respuesta"><button class="btn mc">Revisar</button></form>`; }
+    else if(q.t==='order'){ body=`<div class="ordline">${q.items.map((_,k)=>`<div class="ordslot" data-k="${k}"><i>${k+1}</i><span></span></div>`).join('')}</div>
+      <p class="small muted">Toca en orden.</p><div class="ordpool">${shuffle(q.items).map(t=>`<button data-t="${escapeHtml(t)}">${t}</button>`).join('')}</div>
+      <div class="row"><button class="btn ghost small" id="oclr">Borrar</button></div>`; }
+    const qtext=q.q.replace('___','<span class="blank"></span>');
+    el.innerHTML=`<div class="qcard"><div class="count">${opts.label||'Pregunta'} ${i+1} de ${qs.length}</div>
+      ${q.t==='tf'?'<p class="small muted" style="margin-bottom:-8px">¿Verdadero o falso?</p>':''}
+      <p class="qt">${qtext}</p>${q.img?`<div class="qimgwrap">${q.img}</div>`:''}${body}<div id="fbx"></div></div>`;
+    const done=(ok,given)=>{
+      results.push({q,ok,given}); if(ok) right++;
+      if(opts.mode!=='sim'){ if(ok) S.xp+=XPQ; else markFail(q); save(); }
+      const fbx=el.querySelector('#fbx');
+      if(opts.mode!=='sim'){
+        fbx.innerHTML=`<div class="fb ${ok?'ok':'no'}"><span class="ft ${ok?'jump':''}">${ok?'¡Correcto! +'+XPQ+' XP':'¡Casi! Reaparece y sigue 💪'}</span>
+          ${ok?(q.t==='type'?`<span>Se escribe: <b>${q.show}</b></span>`:''):`<span>La respuesta es: <b>${answerText(q)}</b></span>`}
+          <div>${q.why}</div></div>`;
+      }
+      fbx.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="btn mc" id="nx">${i===qs.length-1?(opts.mode==='sim'?'Ver resultados':'Terminar'):'Siguiente →'}</button></div>`);
+      const nx=fbx.querySelector('#nx'); nx.onclick=()=>{i++;render();window.scrollTo({top:Math.max(0,el.offsetTop-80),behavior:'smooth'});}; try{nx.focus({preventScroll:true})}catch(e){}
+    };
+    if(q.t==='mc'||q.t==='tf'){
+      el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+        if(el.dataset.lock) return; el.dataset.lock='1';
+        const k=+b.dataset.k, correct=q.t==='mc'?q.a:(q.a?1:0), ok=k===correct;
+        if(opts.mode!=='sim'){ el.querySelectorAll('.opt').forEach(x=>{ if(+x.dataset.k===correct) x.classList.add('ok'); }); if(!ok) b.classList.add('no'); }
+        else b.classList.add('sel');
+        done(ok, b.textContent);
+      }));
+    } else if(q.t==='type'||q.t==='num'){
+      const f=el.querySelector('form'), inp=f.querySelector('input');
+      f.addEventListener('submit',e=>{ e.preventDefault(); if(el.dataset.lock||!inp.value.trim()) return;
+        let ok; if(q.t==='num'){ const v=inp.value.replace(/[^0-9]/g,''); if(!v) return; ok=+v===q.a; } else ok=typeOk(q,inp.value);
+        el.dataset.lock='1'; inp.disabled=true; f.querySelector('button').disabled=true; done(ok, inp.value.trim()); });
+      setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},60);
+    } else if(q.t==='order'){
+      let seq=[]; const slots=el.querySelectorAll('.ordslot');
+      const paint=()=>{ slots.forEach((s,k)=>{ s.querySelector('span').textContent=seq[k]||''; s.classList.toggle('fill',!!seq[k]); });
+        el.querySelectorAll('.ordpool button').forEach(b=>b.hidden=seq.includes(b.dataset.t)); };
+      el.querySelectorAll('.ordpool button').forEach(b=>b.addEventListener('click',()=>{
+        if(el.dataset.lock) return; seq.push(b.dataset.t); paint();
+        if(seq.length===q.items.length){ el.dataset.lock='1'; const ok=seq.every((t,k)=>t===q.items[k]);
+          el.querySelector('#oclr').disabled=true;
+          if(opts.mode!=='sim') slots.forEach((s,k)=>s.classList.add(seq[k]===q.items[k]?'ok':'no'));
+          done(ok, seq.join(' → ')); }
+      }));
+      el.querySelector('#oclr').onclick=()=>{ if(el.dataset.lock) return; seq=[]; paint(); };
+    }
+    delete el.dataset.lock;
+  }
+  render();
+}
+
+/* ---------- Mapa de zonas ---------- */
+const tabM=document.getElementById('tab-misiones');
+function renderMap(){
+  tabM.style.removeProperty('--mc');
+  const total=MISSIONS.length, doneN=MISSIONS.filter(m=>S.done[m.id]).length, nU=MISSIONS.filter(m=>unlocked(m.id)).length;
+  let html=`<div class="progressall"><div class="xpbar"><div class="lvl"><small>Nivel</small><b>${lvl()}</b></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:15px"><span>${S.xp} XP</span><span>${doneN} de ${total} zonas</span></div>
+    <div class="progress"><i style="width:${(S.xp%XPL)/XPL*100}%"></i></div></div></div>
+    <p class="small muted">${doneN===total?'¡Conquistaste toda la isla! Ahora juega el <b>Simulacro</b>. 👑':'Cada respuesta correcta da '+XPQ+' XP. Cada zona tiene: explicación, una jugada resuelta y práctica.'}</p></div>`;
+  html+=`<div class="coll"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Tus espíritus</span><span>${nU} de ${total}</span></div>
+    <div class="collgrid" style="grid-template-columns:repeat(${total},1fr)">${MISSIONS.map(m=>`<div>${spiritSVG(m.id,!unlocked(m.id),48)}${unlocked(m.id)?SPIRITS[m.id].n:'???'}</div>`).join('')}</div>
+    <p class="small muted">Gana una zona (con 7 de cada 10 aciertos o más) para desbloquear a su espíritu. ${nU===total?'¡Los tienes todos! 👑':'El de la última zona es legendario. ✨'}</p></div>`;
+  let lastTopic='';
+  MISSIONS.forEach((m,k)=>{
+    if(m.topic!==lastTopic){ html+=`<p class="topic">${m.topic}</p>`; lastTopic=m.topic; }
+    const d=S.done[m.id];
+    html+=`<button class="mcard" data-m="${m.id}" style="--mc:var(${m.c})"><span class="num">${k+1}</span><span class="mt"><span class="rar">${m.rar}</span><h3>${m.title}</h3><p class="zone">📍 ${m.zone}</p></span>
+      <span class="st ${d?'done':''}">${d?`⭐ ${d.r}/${d.n}`:'Aterrizar'}</span></button>`;
+  });
+  tabM.innerHTML=html;
+  tabM.querySelectorAll('.mcard').forEach(b=>b.addEventListener('click',()=>openMission(b.dataset.m)));
+}
+function openMission(id, fromRepaso){
+  if(fromRepaso){ document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab==='misiones')); ['misiones','simulacro','repaso'].forEach(t=>document.getElementById('tab-'+t).hidden=t!=='misiones'); }
+  const k=MISSIONS.findIndex(m=>m.id===id), m=MISSIONS[k], v=typeof m.vis==='string'&&VIS[m.vis]?VIS[m.vis]():{html:m.vis||''};
+  const sp=SPIRITS[m.id];
+  tabM.style.setProperty('--mc',`var(${m.c})`);
+  tabM.innerHTML=`<div class="row"><button class="btn ghost small" id="back">← Mapa</button></div>
+   <div class="mhead"><span class="kicker">📍 ${m.zone} · Zona ${k+1} de ${MISSIONS.length} · ${m.rar}</span><h2>${m.title}</h2><p class="muted small">${m.topic}</p>
+     <div class="guide">${spiritSVG(m.id,false,56)}<p><b>${sp.n}</b>, espíritu ${sp.leg?'legendario ':''}de ${sp.el}, es tu guía en esta zona. ${unlocked(m.id)?'¡Ya es parte de tu colección!':'Gana la partida para desbloquearlo.'}</p></div></div>
+   <div class="sec"><span class="pill">1 · Explora</span>${m.explain}<div id="vis">${v.html}</div>${m.after||''}</div>
+   <div class="sec"><span class="pill">2 · Mira la jugada</span><p class="wq">${m.ex.q}</p><ol class="wsteps" id="ws"></ol>
+     <div class="row"><button class="btn mc" id="wsn">Ver el primer paso</button></div></div>
+   <div class="sec"><span class="pill">3 · ¡A jugar!</span><p>Contesta ${m.qs.length} preguntas. Después de cada una te digo si está bien y por qué. Cada acierto: +${XPQ} XP.${m.qs.some(q=>q.gen)?' Los números cambian cada vez que juegas.':''}</p>
+     <div class="row"><button class="btn mc" id="go">Empezar partida</button></div></div>
+   <div id="quizM"></div>`;
+  window.scrollTo(0,0);
+  if(v.wire) v.wire(tabM.querySelector('#vis'));
+  tabM.querySelector('#back').onclick=renderMap;
+  let w=0; const ws=tabM.querySelector('#ws'), wsn=tabM.querySelector('#wsn');
+  wsn.onclick=()=>{ if(w>=m.ex.steps.length) return; const last=w===m.ex.steps.length-1;
+    ws.insertAdjacentHTML('beforeend',`<li class="${last?'final':''}"><i>${last?'✓':w+1}</i><span>${m.ex.steps[w]}</span></li>`); w++;
+    if(w>=m.ex.steps.length) wsn.hidden=true; else wsn.textContent='Siguiente paso'; };
+  tabM.querySelector('#go').onclick=function(){
+    this.closest('.sec').hidden=true;
+    const qz=tabM.querySelector('#quizM');
+    const qs=shuffle(m.qs).map(q=>realize(q,m.id));
+    runQuiz(qz, qs, {mode:'practice', color:m.c, onDone:(r)=>{
+      const was=unlocked(m.id); const prev=S.done[m.id]; if(!prev||r>=prev.r) S.done[m.id]={r,n:qs.length}; save();
+      const newly=!was&&unlocked(m.id);
+      const perfect=r===qs.length, good=r>=Math.ceil(qs.length*0.7); const nextM=MISSIONS[k+1];
+      qz.innerHTML=`<div class="endcard"><div class="medal">${perfect?'👑':good?'🥈':'💪'}</div><h2>${perfect?'¡VICTORIA!':good?'¡Top 3!':'¡Buena partida!'}</h2>
+        <p>Acertaste <b>${r} de ${qs.length}</b> · <b>+${r*XPQ} XP</b> · Nivel ${lvl()}</p>
+        ${newly?`<div class="guide" style="text-align:left">${spiritSVG(m.id,false,72)}<p><b>¡Desbloqueaste a ${sp.n}!</b><br>${sp.tip}</p></div>`:(unlocked(m.id)?'':`<p class="small muted">Necesitas ${Math.ceil(qs.length*0.7)} aciertos para desbloquear a ${sp.n}.</p>`)}
+        <p class="muted">${perfect?'Conquistaste esta zona. ¡Aterriza en la siguiente!':good?'Vas muy bien. Lo que fallaste quedó en Repaso.':'Vuelve a leer la explicación y juega otra vez. ¡Cada partida te hace mejor!'}</p>
+        <div class="row"><button class="btn ghost" id="rep">Jugar otra vez</button>${nextM?`<button class="btn mc" id="nxt">Siguiente zona →</button>`:`<button class="btn mc" id="sim">Ir al simulacro →</button>`}</div></div>`;
+      qz.querySelector('#rep').onclick=()=>openMission(m.id);
+      const nb=qz.querySelector('#nxt'); if(nb) nb.onclick=()=>openMission(nextM.id);
+      const sb=qz.querySelector('#sim'); if(sb) sb.onclick=()=>goTab('simulacro');
+    }});
+    qz.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+}
+
+/* ---------- Ciclo simulacro → repaso → simulacro ---------- */
+function cycleHTML(step){ return `<div class="cycle"><span class="${step==='sim'?'on':''}">1 Simulacro</span>→<span class="${step==='rep'?'on':''}">2 Repaso de lo que fallaste</span>→<span class="${step==='again'?'on':''}">3 Otro simulacro</span>→<span>¡10 de 10! 👑</span></div>`; }
+
+/* ---------- Simulacro ---------- */
+const tabS=document.getElementById('tab-simulacro');
+function renderSimIntro(){
+  tabS.style.removeProperty('--mc');
+  const w=weakList().length;
+  tabS.innerHTML=`<div class="endcard" style="--mc:var(--storm)"><div class="medal">⚡</div><h2>Partida final</h2>
+   <p>${SIM.length} preguntas de todos los temas, como en tu examen.</p>
+   <p class="muted">Aquí no te digo si vas bien hasta el final. Cada simulacro trae preguntas distintas${D.genNote?', y '+D.genNote:''}.</p>
+   ${S.sims?`<p class="small"><b>Simulacros jugados:</b> ${S.sims} · <b>Último:</b> ${S.lastScore}/${SIM.length} · <b>Mejor:</b> ${S.best}/${SIM.length}</p>`:''}
+   ${w?`<p class="note">Tienes <b>${w} tema${w===1?'':'s'}</b> en Repaso. Lo mejor es repasarlo${w===1?'':'s'} antes de volver a jugar.</p>`:''}
+   <div class="row">${w?'<button class="btn coral" id="torep">Ir a Repaso</button>':''}<button class="btn" id="simgo" style="background:var(--storm)">¡A jugar!</button></div>
+   ${cycleHTML(S.sims&&!w?'again':'sim')}</div>`;
+  tabS.querySelector('#simgo').onclick=startSim;
+  const tr=tabS.querySelector('#torep'); if(tr) tr.onclick=()=>goTab('repaso');
+}
+function buildSim(){
+  const last=new Set(S.lastSim);
+  const qs=SIM.map(s=>{ let cand=s.pool.filter(q=>q.gen||!last.has(q.id)); if(!cand.length) cand=s.pool; return realize(pick(cand),s.m); });
+  S.lastSim=qs.filter(q=>!q.id.startsWith('gen:')).map(q=>q.id); save();
+  return shuffle(qs);
+}
+function startSim(){
+  const qs=buildSim(); const box=document.createElement('div'); tabS.innerHTML=''; tabS.appendChild(box);
+  runQuiz(box, qs, {mode:'sim', color:'--storm', onDone:(r,res)=>{
+    const n=qs.length; res.forEach(x=>{ if(!x.ok) markFail(x.q); });
+    S.sims++; S.lastScore=r; S.best=Math.max(S.best||0,r); save();
+    const failedTopics=[...new Set(res.filter(x=>!x.ok).map(x=>x.q.m))];
+    const msg=r===n?'¡Victoria magistral! Estás lista para el examen. 👑':r>=n-2?'¡Excelente! Repasa lo que fallaste y vuelve por el 10.':r>=n*0.6?'¡Vas bien! Ve a Repaso a estudiar lo que fallaste.':'Ve a Repaso: estudia los temas que fallaste y vuelve a intentar. ¡Tú puedes!';
+    tabS.style.setProperty('--mc','var(--storm)');
+    tabS.innerHTML=`<div class="endcard"><div class="medal">${r===n?'👑':r>=n-2?'🏆':r>=n*0.6?'🥈':'💪'}</div><h2>${r===n?'¡VICTORIA! ':''}${r} de ${n}</h2><p>${msg}</p>
+      ${failedTopics.length?`<p class="note" style="text-align:left">Temas para repasar: <b>${failedTopics.map(t=>MBY[t].title).join(', ')}</b>.<br>En Repaso estudias el tema con preguntas nuevas, no las mismas.</p>`:''}
+      <div class="row">${failedTopics.length?'<button class="btn coral" id="torep">Ir a Repaso →</button>':''}<button class="btn ${failedTopics.length?'ghost':''}" id="again" ${failedTopics.length?'':'style="background:var(--storm)"'}>Otro simulacro</button></div>
+      ${r===n?'':cycleHTML('rep')}
+      <div class="review">${res.map((x,k)=>`<div class="ritem ${x.ok?'ok':'no'}"><span class="rq">${k+1}. ${x.q.q.replace('___','____')}</span>
+        <span class="ra ${x.ok?'ok':'no'}">${x.ok?'✓ Correcto':'✗ Tu respuesta: '+escapeHtml(x.given)}</span>
+        ${x.ok?'':`<span>Respuesta correcta: <b>${answerText(x.q)}</b></span><div class="muted">${x.q.why}</div>`}</div>`).join('')}</div></div>`;
+    tabS.querySelector('#again').onclick=startSim;
+    const tr=tabS.querySelector('#torep'); if(tr) tr.onclick=()=>goTab('repaso');
+    window.scrollTo(0,0);
+  }});
+}
+
+/* ---------- Repaso por tema ---------- */
+const tabR=document.getElementById('tab-repaso');
+function renderRepaso(){
+  tabR.style.removeProperty('--mc');
+  const list=weakList();
+  if(!list.length){
+    tabR.innerHTML=`<div class="empty"><div style="font-size:48px">🎯</div><h2>Nada que repasar</h2>
+      <p class="muted">Cuando falles algo en una zona o en el simulacro, el <b>tema</b> aparece aquí. Lo estudias con preguntas nuevas y vuelves al simulacro.</p>
+      ${S.sims&&S.lastScore<SIM.length?'<p><b>¡Ya repasaste todo!</b> Es momento de otro simulacro.</p><button class="btn" id="tosim" style="background:var(--storm)">Hacer otro simulacro →</button>':''}
+      ${cycleHTML(S.sims&&S.lastScore<SIM.length?'again':'')}</div>`;
+    const ts=tabR.querySelector('#tosim'); if(ts) ts.onclick=()=>{goTab('simulacro');};
+    return;
+  }
+  tabR.innerHTML=`<p class="muted">Estos son los temas donde fallaste. Para sacar un tema de la lista: lee el recordatorio y contesta bien las <b>4 preguntas nuevas</b> sobre él.</p>
+    ${cycleHTML('rep')}
+    ${list.map(m=>{ const sp=SPIRITS[m.id]; return `<div class="weak" style="--mc:var(${m.c})"><div class="wh">${spiritSVG(m.id,false,52)}<div><span class="rar">${m.zone}</span><h3>${m.title}</h3></div></div>
+      <p class="trick">${sp.tip}</p>
+      <div class="row"><button class="btn ghost small" data-ex="${m.id}">Ver explicación</button><button class="btn mc" data-go="${m.id}">Repasar tema</button></div></div>`; }).join('')}
+    <div id="rq"></div>`;
+  tabR.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>openMission(b.dataset.ex,true));
+  tabR.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>repasarTema(b.dataset.go));
+}
+function repasarTema(mid){
+  const m=MBY[mid]; const qs=pickN(topicPool(mid),4,S.lastFail[mid]||[]).map(q=>realize(q,mid));
+  tabR.innerHTML=`<div class="row"><button class="btn ghost small" id="rback">← Repaso</button></div><div id="rq"></div>`;
+  tabR.querySelector('#rback').onclick=renderRepaso;
+  const box=tabR.querySelector('#rq'); window.scrollTo(0,0);
+  runQuiz(box, qs, {mode:'repaso', color:m.c, label:'Repaso', onDone:(r)=>{
+    const all=r===qs.length;
+    if(all){ delete S.weak[mid]; S.lastFail[mid]=[]; } save();
+    const left=weakList().length;
+    box.innerHTML=`<div class="endcard" style="--mc:var(${m.c})"><div class="medal">${all?'🌟':'💪'}</div><h2>${r} de ${qs.length}</h2>
+      <p>${all?`¡Dominaste <b>${m.title}</b>! Salió de tu lista.`:'Todavía no. Lee otra vez la explicación y vuelve a intentarlo: las preguntas cambian.'}</p>
+      ${all&&!left?'<p><b>¡Repasaste todos tus temas!</b> Ahora, otro simulacro.</p>':''}
+      <div class="row">${all?'':`<button class="btn ghost" id="rex">Ver explicación</button><button class="btn mc" id="rre">Intentar otra vez</button>`}
+      ${all&&!left?'<button class="btn" id="tosim" style="background:var(--storm)">Hacer otro simulacro →</button>':`<button class="btn ${all?'mc':'ghost'}" id="rr">Volver a Repaso</button>`}</div></div>`;
+    const g=(id,f)=>{const b=box.querySelector(id); if(b) b.onclick=f;};
+    g('#rex',()=>openMission(mid,true)); g('#rre',()=>repasarTema(mid)); g('#rr',renderRepaso); g('#tosim',()=>goTab('simulacro'));
+  }});
+}
+
+/* ---------- Pestañas ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['misiones','simulacro','repaso'].forEach(t=>document.getElementById('tab-'+t).hidden=t!==b.dataset.tab);
+  if(b.dataset.tab==='misiones') renderMap();
+  if(b.dataset.tab==='simulacro') renderSimIntro();
+  if(b.dataset.tab==='repaso') renderRepaso();
+}));
+function goTab(t){ document.querySelector(`nav.tabs button[data-tab="${t}"]`).click(); window.scrollTo(0,0); }
+
+/* ---------- Temporizador ---------- */
+const TM={left:600,running:false,brk:false,id:null};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function beep(){ try{ const A=window.AudioContext||window.webkitAudioContext; const c=new A(), o=c.createOscillator(), g=c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value=880; g.gain.value=.15; o.start(); o.stop(c.currentTime+.4);}catch(e){} }
+function drawTimer(){
+  document.getElementById('clock').textContent=fmt(TM.left);
+  document.getElementById('timer').classList.toggle('break',TM.brk);
+  document.getElementById('timerLbl').textContent=TM.brk?'¡Descanso en el lobby! Toma agua, estírate y haz tu baile de victoria.':(TM.running?'Concéntrate solo en esta partida. ¡Tú puedes!':'Partida de estudio de 10 minutos. Al terminar, 3 de descanso.');
+  document.getElementById('timerBtn').textContent=TM.running?'Pausar':(TM.brk?'Empezar descanso':(TM.left<600?'Seguir':'Empezar partida'));
+}
+document.getElementById('timerBtn').onclick=()=>{
+  if(TM.running){ clearInterval(TM.id); TM.running=false; drawTimer(); return; }
+  TM.running=true;
+  TM.id=setInterval(()=>{ TM.left--;
+    if(TM.left<=0){ clearInterval(TM.id); TM.running=false; beep();
+      if(TM.brk){ TM.brk=false; TM.left=600; } else { TM.brk=true; TM.left=180; } }
+    drawTimer(); },1000);
+  drawTimer();
+};
+
+/* ---------- Reiniciar ---------- */
+const rb=document.getElementById('resetAll'); let rbT=null;
+rb.onclick=()=>{
+  if(!rb.dataset.c){ rb.dataset.c='1'; rb.textContent='¿Seguro? Toca otra vez'; rb.classList.add('danger'); rbT=setTimeout(()=>{delete rb.dataset.c; rb.textContent='Reiniciar todo'; rb.classList.remove('danger');},4000); return; }
+  clearTimeout(rbT); delete rb.dataset.c; rb.textContent='Reiniciar todo'; rb.classList.remove('danger');
+  S=freshState(); save();
+  clearInterval(TM.id); TM.running=false; TM.brk=false; TM.left=600; drawTimer();
+  goTab('misiones');
+};
+
+renderMap(); updBadge(); drawTimer();
+
+</script>
+</body>
+</html>

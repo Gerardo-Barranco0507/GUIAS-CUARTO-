@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Isla Ética</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+:root{
+  --bg:#EEF3FF; --card:#FFFFFF; --ink:#18213D; --muted:#5A6688; --line:#D7E0F4;
+  --blue:#3355E0; --coral:#FF6A47; --sun:#FFC53A; --good:#1FA463; --bad:#E0475A;
+  --c1:#2E9E3A; --c2:#2E9E3A; --c3:#2477D6; --c4:#2477D6; --c5:#8E3FD6; --c6:#8E3FD6; --c7:#D98A00; --storm:#6B3FD6; --hero1:#3B2AA8; --hero2:#2F8CF0;
+  --sky:#DCEBFF; --sea:#3D8BE0; --earth:#B98A5A; --grass:#5DBB63; --mount:#8E7A68; --cloud:#FFFFFF; --org:#F3C9B8; --orgline:#C98B73;
+  --display:"Lilita One","Arial Black",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1530; --card:#19224A; --ink:#EEF2FF; --muted:#A3AED0; --line:#2C3870;
+  --blue:#839BFF; --coral:#FF8D70; --sun:#FFD35E; --good:#4CD38E; --bad:#FF7B8B;
+  --c1:#5CD66A; --c2:#5CD66A; --c3:#6BB2FF; --c4:#6BB2FF; --c5:#C08CFF; --c6:#C08CFF; --c7:#FFC23D; --storm:#A98BFF; --hero1:#24186E; --hero2:#1C5AA8;
+  --sky:#1C2B5A; --sea:#2F6FC0; --earth:#7A5A3A; --grass:#3E8F45; --mount:#5E5246; --cloud:#C9D4F2; --org:#7A4A3E; --orgline:#B07A66;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1530; --card:#19224A; --ink:#EEF2FF; --muted:#A3AED0; --line:#2C3870;
+  --blue:#839BFF; --coral:#FF8D70; --sun:#FFD35E; --good:#4CD38E; --bad:#FF7B8B;
+  --c1:#5CD66A; --c2:#5CD66A; --c3:#6BB2FF; --c4:#6BB2FF; --c5:#C08CFF; --c6:#C08CFF; --c7:#FFC23D; --storm:#A98BFF; --hero1:#24186E; --hero2:#1C5AA8;
+  --sky:#1C2B5A; --sea:#2F6FC0; --earth:#7A5A3A; --grass:#3E8F45; --mount:#5E5246; --cloud:#C9D4F2; --org:#7A4A3E; --orgline:#B07A66;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);font-weight:400!important;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,7vw,44px);font-weight:800}
+h1 span{color:var(--c3)}
+h2{font-size:25px;font-weight:700}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+b.hl{color:var(--mc,var(--blue))}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:var(--blue)}
+
+header{display:flex;flex-direction:column;gap:10px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:22px;padding:16px 16px 18px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)}
+header .home{color:#fff;opacity:.9}
+header h1{color:#fff;letter-spacing:.5px;text-transform:uppercase;font-weight:400}
+header h1 span{color:#FFD23F}
+header p.muted{color:rgba(255,255,255,.85)}
+header .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.rar{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--mc);border-radius:6px;padding:1px 7px;margin-bottom:2px}
+.zone{font-size:13px;font-weight:800;color:var(--mc)}
+.spirit{flex:none;display:block}
+.spirit:not(.locked){animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.coll{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.collgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.collgrid div{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;color:var(--muted);line-height:1.2}
+.collgrid svg{width:100%;max-width:48px;height:auto}
+.guide{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--mc) 10%,transparent);border-radius:14px;padding:8px 12px}
+.guide p{font-size:15px}
+@media (prefers-reduced-motion:reduce){.spirit{animation:none!important}}
+.xpbar{display:flex;align-items:center;gap:10px}
+.xpbar .lvl{flex:none;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#FFD23F,#F29F05);color:#3A2400;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);line-height:1}
+.xpbar .lvl small{font-family:var(--body);font-size:10px;font-weight:800;text-transform:uppercase}
+.xpbar .lvl b{font-size:24px;font-weight:400}
+.xpbar .progress{flex:1;height:14px}
+.xpbar .progress i{background:linear-gradient(90deg,#2F8CF0,#8E3FD6)}
+.home{font-weight:800;text-decoration:none;font-size:15px}
+.headrow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.headrow p{flex:1;min-width:200px}
+.btn{border:0;border-radius:999px;padding:12px 20px;min-height:48px;font-weight:800;background:var(--blue);color:#fff}
+.btn.small{padding:7px 14px;min-height:38px;font-size:14px}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.coral{background:var(--coral)}
+.btn.good{background:var(--good)}
+.btn.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn.mc{background:var(--mc)}
+.btn:disabled{opacity:.45;cursor:default}
+
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+.timer .clock{font-family:var(--display);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;min-width:84px}
+.timer .lbl{flex:1;min-width:150px;font-size:14px;color:var(--muted)}
+.timer.break{border-color:var(--good)}
+.timer.break .clock{color:var(--good)}
+
+nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);border-radius:18px;padding:6px;border:2px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav.tabs button{border:0;background:transparent;border-radius:13px;padding:10px 4px;min-height:52px;font-weight:800;font-size:15px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button small{font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+nav.tabs button[aria-selected="true"]{background:var(--storm);color:#fff}
+nav.tabs .badge{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;margin-left:2px}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* Mapa de misiones */
+.topic{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 -6px}
+.mcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:0;border-left:8px solid var(--mc);border-radius:18px;padding:14px 16px;min-height:76px}
+.mcard .num{flex:none;width:46px;height:46px;border-radius:12px;transform:rotate(-4deg);background:var(--mc);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:24px}
+.mcard .mt{flex:1;min-width:0}
+.mcard .mt h3{font-size:19px}
+.mcard .mt p{font-size:14px;color:var(--muted)}
+.mcard .st{flex:none;font-size:13px;font-weight:800;color:var(--muted);text-align:center;min-width:56px}
+.mcard .st.done{color:var(--good)}
+.progressall{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--coral);width:0;transition:width .3s}
+
+/* Vista de misión */
+.mhead{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:20px;padding:16px;border-top:8px solid var(--mc)}
+.mhead .kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mc)}
+.sec{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.pill{align-self:flex-start;background:var(--mc);color:#fff;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+.note{font-size:15px;background:color-mix(in srgb,var(--sun) 24%,transparent);border-radius:12px;padding:10px 12px}
+.trick{font-size:15px;background:color-mix(in srgb,var(--mc) 14%,transparent);border-radius:12px;padding:10px 12px}
+
+.states{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.state{border:2px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.state .emo{font-size:40px;line-height:1.1}
+.state b{font-family:var(--display);font-size:18px;color:var(--mc)}
+.state span{font-size:13px;color:var(--muted);line-height:1.35}
+
+.ladder{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:4px;text-align:center}
+.ladder .box{border:2px solid var(--line);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center}
+.ladder .box .emo{font-size:30px;line-height:1.1}
+.ladder .box b{font-size:14px}
+.ladder .arr{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800}
+.ladder .arr .hot{color:var(--c2)}
+.ladder .arr .cold{color:var(--c1)}
+
+.flow{display:flex;flex-direction:column;gap:6px}
+.flow .fstep{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.flow .fstep .emo{font-size:30px;flex:none;width:40px;text-align:center}
+.flow .down{text-align:center;color:var(--mc);font-weight:800;line-height:1}
+
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tile{border:2px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.tile .emo{font-size:30px}
+.tile b{font-family:var(--display);font-size:18px;color:var(--mc)}
+.tile span{font-size:14px;color:var(--muted);line-height:1.35}
+
+.chiplist{display:flex;flex-wrap:wrap;gap:6px}
+.chiplist span{border:2px solid var(--mc);border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+.checks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--good);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+
+/* Ciclo del agua */
+.svgbox{width:100%;border-radius:16px;overflow:hidden;background:var(--sky)}
+.svgbox svg{display:block;width:100%;height:auto}
+.hot circle.nb{cursor:pointer}
+.stagebtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stagebtn{border:2px solid var(--line);background:transparent;border-radius:14px;padding:10px 8px;min-height:48px;font-weight:800;font-size:15px;text-align:left;display:flex;gap:8px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.stagebtn i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--mc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.stagebtn[aria-pressed="true"]{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.infobox{border-left:6px solid var(--mc);background:color-mix(in srgb,var(--mc) 10%,transparent);border-radius:12px;padding:10px 12px;min-height:72px}
+
+/* Sistema digestivo */
+.body2{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:12px;align-items:start}
+.body2 svg{width:100%;height:auto;display:block}
+.org{fill:var(--org);stroke:var(--orgline);stroke-width:2;transition:fill .2s,stroke .2s}
+.orgl{fill:none;stroke:var(--org);stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.org.on{fill:var(--mc);stroke:var(--mc)}
+.orgl.on{stroke:var(--mc)}
+.org.help{fill:color-mix(in srgb,var(--sun) 55%,var(--org))}
+.station{display:flex;flex-direction:column;gap:6px}
+.station .lap{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.station h3{color:var(--mc)}
+.station .row{justify-content:flex-start}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.team .tile b{color:var(--c2)}
+
+/* Ejemplo resuelto */
+.wq{font-weight:800;font-size:18px}
+.wsteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.wsteps li{display:flex;gap:10px;align-items:flex-start;animation:pop .35s ease}
+.wsteps li i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--mc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.wsteps li.final{font-weight:800}
+.wsteps li.final i{background:var(--good)}
+
+/* Preguntas */
+.qcard{background:var(--card);border-radius:20px;padding:18px 16px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--mc,var(--blue))}
+.qcard .count{font-size:13px;color:var(--muted);font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.qcard .qt{font-size:19px;font-weight:800;line-height:1.35}
+.qcard .qt .blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--mc);height:1em;vertical-align:baseline}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:3px solid var(--line);background:transparent;border-radius:16px;padding:12px 14px;min-height:54px;font-size:17px;font-weight:800;text-align:left}
+.opt.sel{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfrow .opt{text-align:center}
+.typein{display:flex;gap:8px}
+.typein input{flex:1;min-width:0;font:inherit;font-size:19px;font-weight:800;padding:10px 14px;min-height:54px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink)}
+.ordline{display:flex;flex-direction:column;gap:6px}
+.ordslot{display:flex;align-items:center;gap:10px;border:2px dashed var(--line);border-radius:14px;padding:8px 12px;min-height:48px;font-weight:800}
+.ordslot i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:15px}
+.ordslot.fill{border-style:solid;border-color:var(--mc)}
+.ordslot.fill i{background:var(--mc);color:#fff}
+.ordslot.ok{border-color:var(--good)} .ordslot.ok i{background:var(--good)}
+.ordslot.no{border-color:var(--bad)} .ordslot.no i{background:var(--bad)}
+.ordpool{display:flex;flex-wrap:wrap;gap:8px}
+.ordpool button{border:3px solid var(--mc);background:transparent;border-radius:999px;padding:10px 16px;min-height:48px;font-weight:800}
+.fb{border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fb.ok{background:color-mix(in srgb,var(--good) 16%,transparent)}
+.fb.no{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fb .ft{font-family:var(--display);font-size:22px;font-weight:800}
+.fb.ok .ft{color:var(--good)} .fb.no .ft{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.endcard{background:var(--card);border-radius:20px;padding:24px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;border-top:8px solid var(--mc,var(--blue))}
+.endcard .medal{font-size:64px;line-height:1}
+.endcard .row{justify-content:center}
+.review{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%}
+.ritem{border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.ritem.ok{border-color:color-mix(in srgb,var(--good) 60%,var(--line))}
+.ritem.no{border-color:color-mix(in srgb,var(--bad) 60%,var(--line))}
+.ritem .rq{font-weight:800}
+.ritem .ra.ok{color:var(--good);font-weight:800}
+.ritem .ra.no{color:var(--bad);font-weight:800}
+.empty{background:var(--card);border-radius:20px;padding:24px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.jump{animation:jump .5s ease}
+@keyframes jump{0%{transform:translateY(0)}40%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.jump,.wsteps li{animation:none}.progress i,.org,.orgl{transition:none}}
+@media (max-width:420px){.states .state span{font-size:12px}.body2{grid-template-columns:110px 1fr}}
+
+.opts.cols3{display:grid;grid-template-columns:repeat(3,1fr)}
+.opts.cols3 .opt{text-align:center;font-size:28px;font-family:var(--display);padding:8px}
+.opts.cols2{display:grid;grid-template-columns:repeat(2,1fr)}
+.qimg{display:flex;justify-content:center}
+.qimg svg{max-width:240px;width:100%;height:auto}
+.bignum{font-family:var(--display);font-size:clamp(26px,8vw,36px);text-align:center;letter-spacing:1px;background:var(--bg);border-radius:14px;padding:10px;font-variant-numeric:tabular-nums}
+.cmpbox{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.cmpbox div{background:var(--bg);border-radius:14px;padding:10px 6px;font-weight:800;font-size:17px;line-height:1.3}
+.cmpbox span{font-family:var(--display);font-size:30px;color:var(--mc)}
+.ptable{width:100%;border-collapse:collapse;font-size:16px}
+.ptable td{padding:7px 10px;border-bottom:2px solid var(--line)}
+.ptable td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.proc{font-family:ui-monospace,Menlo,monospace;background:var(--bg);border-radius:10px;padding:8px 10px;white-space:pre;overflow-x:auto;font-size:15px;line-height:1.4;margin:4px 0}
+.steps{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.weak{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border-left:8px solid var(--mc)}
+.weak .wh{display:flex;gap:12px;align-items:center}
+.cycle{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:800;font-size:14px}
+.cycle span{background:var(--bg);border-radius:999px;padding:4px 10px}
+.cycle span.on{background:var(--storm);color:#fff}
+.vtable{width:100%;border-collapse:collapse;font-size:15px}
+.vtable th,.vtable td{border:2px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.vtable th{background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.rosa svg{max-width:260px;margin:0 auto;display:block;width:100%;height:auto}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="./">← Todas las materias</a>
+    <h1>Isla <span>Ética</span></h1>
+    <div class="headrow"><p class="muted">Ética, naturaleza y sociedades · 1er período. Aterriza en las 6 zonas, gana XP y después juega la partida final.</p>
+    <button class="btn ghost small" id="resetAll">Reiniciar todo</button></div>
+  </header>
+
+  <div class="timer" id="timer">
+    <div class="clock" id="clock">10:00</div>
+    <div class="lbl" id="timerLbl">Partida de estudio de 10 minutos. Al terminar, 3 de descanso.</div>
+    <button class="btn" id="timerBtn">Empezar partida</button>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="misiones" aria-selected="true">Mapa<small>zonas</small></button>
+    <button role="tab" data-tab="simulacro" aria-selected="false">Simulacro<small>partida final</small></button>
+    <button role="tab" data-tab="repaso" aria-selected="false"><span>Repaso<span class="badge" id="badge" hidden>0</span></span><small>reaparecer</small></button>
+  </nav>
+
+  <section id="tab-misiones" class="stack"></section>
+  <section id="tab-simulacro" class="stack" hidden></section>
+  <section id="tab-repaso" class="stack" hidden></section>
+</div>
+<script>
+const D=(function(){
+const T1='Sustentabilidad y prácticas sustentables', T2='El trueque y el comercio justo', T3='Mapas, rosa de los vientos, coordenadas y líneas imaginarias', T4='Regiones naturales y climas en México';
+const MISSIONS=[
+{id:'e1',zone:'Bosque Verde',rar:'Poco común',c:'--c1',topic:T1,title:'¿Qué es la sustentabilidad?',short:'',
+ explain:`<p>La <b>sustentabilidad</b> es la capacidad de <b>satisfacer las necesidades del presente sin comprometer</b> la capacidad de las <b>futuras generaciones</b> para satisfacer las suyas.</p><p>Es como jugar en equipo con los jugadores del futuro: usas lo que necesitas, pero dejas suficiente para ellos. Hay tres tipos:</p>`,
+ vis:'sust',
+ after:`<p class="trick"><b>No los confundas:</b> Bio<b>diversidad</b> = variedad de <b>especies</b> (animales y plantas). Bio<b>culturalidad</b> = naturaleza + <b>cultura</b> de los pueblos indígenas.</p>`,
+ ex:{q:'Una fábrica corta todos los árboles de un bosque para ganar dinero rápido. ¿Es sustentable?',steps:['Sustentable es usar lo que necesitamos <b>sin dejar sin nada</b> a los del futuro.','Si corta <b>todos</b> los árboles, el bosque se acaba y los del futuro ya no lo tendrán.','Gana dinero, pero agota los recursos naturales: no cumple con la sustentabilidad económica.','Respuesta: <b>no es sustentable</b>.']},
+ qs:[
+  {id:'e1a',t:'mc',q:'La sustentabilidad es…',o:['Usar todo lo que queramos hoy','Satisfacer las necesidades de hoy sin quitarles a las futuras generaciones la posibilidad de satisfacer las suyas','Guardar todo y no usar nada'],a:1,why:'Es cuidar el presente sin comprometer el futuro.'},
+  {id:'e1b',t:'mc',q:'Usar los recursos naturales de manera consciente y responsable es sustentabilidad…',o:['Ambiental','Económica','Social'],a:0,why:'La sustentabilidad ambiental cuida los recursos naturales.'},
+  {id:'e1c',t:'mc',q:'Generar riqueza y crecer en dinero sin agotar los recursos naturales es sustentabilidad…',o:['Social','Económica','Ambiental'],a:1,why:'Esa es la sustentabilidad económica.'},
+  {id:'e1d',t:'mc',q:'Buscar la unidad, el bienestar y la equidad de las comunidades es sustentabilidad…',o:['Económica','Ambiental','Social'],a:2,why:'Esa es la sustentabilidad social.'},
+  {id:'e1e',t:'mc',q:'La variedad de especies animales y vegetales en su medio ambiente se llama…',o:['Biodiversidad','Bioculturalidad','Sustentabilidad'],a:0,why:'Biodiversidad = variedad de especies.'}
+ ]},
+{id:'e2',zone:'Base Recicla',rar:'Poco común',c:'--c2',topic:T1,title:'Prácticas sustentables',short:'',
+ explain:`<p>Las <b>prácticas sustentables</b> son acciones que hacemos para cuidar el planeta y que los recursos alcancen para todos, hoy y en el futuro. Se pueden hacer <b>en casa</b>, en la escuela y en la comunidad.</p><p>Conservar los <b>ecosistemas</b> es importante para que el planeta siga siendo habitable y la humanidad pueda existir.</p>`,
+ vis:'pract',
+ ex:{q:'En tu casa quieren hacer una práctica sustentable. ¿Qué pueden hacer?',steps:['Piensa en una acción que cuide la naturaleza o los recursos.','Por ejemplo: plantar un árbol, o separar y reutilizar las botellas de plástico.','Respuesta: <b>plantar un árbol</b> (¡o reciclar botellas!).']},
+ qs:[
+  {id:'e2a',t:'mc',q:'¿Cuál es una práctica sustentable que puedes hacer en casa?',o:['Tirar las botellas a la calle','Plantar un árbol','Dejar la llave del agua abierta'],a:1,why:'Plantar un árbol cuida el medio ambiente.'},
+  {id:'e2b',t:'mc',q:'¿Cuál es una acción humana que afecta negativamente al ecosistema?',o:['Tirar basura en las áreas verdes','Reciclar','Cuidar las plantas'],a:0,why:'Tirar basura en áreas verdes daña el ecosistema.'},
+  {id:'e2c',t:'tf',q:'Conservar los ecosistemas ayuda a que el planeta siga siendo habitable.',a:true,why:'Sin ecosistemas sanos, la vida de la humanidad estaría en riesgo.'},
+  {id:'e2d',t:'tf',q:'Reutilizar botellas de plástico es una práctica sustentable.',a:true,why:'Reutilizar y reciclar reduce la basura.'}
+ ]},
+{id:'e3',zone:'Mercado Trueque',rar:'Rara',c:'--c3',topic:T2,title:'El trueque y el comercio justo',short:'',
+ explain:`<p>El <b>trueque</b> es intercambiar unas cosas o servicios por otros. Es una práctica del <b>comercio justo</b>, porque las dos partes <b>negocian y acuerdan el valor</b> de lo que intercambian.</p><p>Es como cambiar objetos con tu escuadrón: los dos platican hasta que el cambio es justo para ambos.</p>`,
+ vis:'trueque',
+ ex:{q:'Ana cambia una gallina por un frasco de miel con su vecina, y las dos quedan contentas con el trato. ¿Es un ejemplo de comercio justo?',steps:['Hubo un <b>intercambio</b> de bienes: gallina por miel. Eso es <b>trueque</b>.','Las dos <b>negociaron y acordaron</b> el valor según lo que necesitaban.','Respuesta: <b>sí</b>, es comercio justo, porque la valoración fue justa para ambas.']},
+ qs:[
+  {id:'e3a',t:'mc',q:'El trueque es…',o:['Intercambiar bienes o servicios acordando su valor','Robar cosas','Tirar lo que no sirve'],a:0,why:'En el trueque se intercambian bienes o servicios y se acuerda su valor.'},
+  {id:'e3b',t:'tf',q:'En el trueque, las dos partes negocian y acuerdan el valor de lo que intercambian.',a:true,why:'Así se logra una valoración justa para ambos.'},
+  {id:'e3c',t:'mc',q:'¿Cuál es un beneficio del trueque?',o:['Fortalece las relaciones sociales en las comunidades','Produce más basura','Hace que una sola persona gane'],a:0,why:'El trueque reduce residuos y fortalece las relaciones sociales.'},
+  {id:'e3d',t:'mc',q:'El comercio justo dice: "No a la discriminación, sí a…"',o:['La igualdad de género y la libertad de asociación','Que solo trabajen los hombres','Pagar menos a las mujeres'],a:0,why:'Es el Principio 6: igualdad de género y libertad de asociación.'},
+  {id:'e3e',t:'tf',q:'Según el comercio justo, hombres y mujeres deben tener igualdad de salario y oportunidades.',a:true,why:'Es una forma de aplicar el Principio 6 de la Carta Internacional de Comercio Justo.'}
+ ]},
+{id:'e4',zone:'Torre Mapa',rar:'Rara',c:'--c4',topic:T3,title:'Los mapas: tipos, simbología y escala',short:'',
+ explain:`<p>Los <b>mapas</b> son <b>representaciones gráficas, planas y a escala</b> de un lugar: un pueblo, una ciudad, un estado, un país o el mundo. Nos dan información como ríos, montañas, islas, carreteras, división política y lugares turísticos.</p>`,
+ vis:'mapas',
+ ex:{q:'En un mapa ves un cuadrito que dice: verde = bosque, azul = río, línea roja = carretera. ¿Qué es ese cuadrito?',steps:['Los colores y dibujos del mapa representan cosas reales.','El cuadrito explica <b>qué significa cada símbolo</b>.','Respuesta: es la <b>simbología</b> del mapa.']},
+ qs:[
+  {id:'e4a',t:'mc',q:'¿Qué es un mapa?',o:['Una representación gráfica, plana y a escala de un lugar','Una foto de una persona','Un cuento de aventuras'],a:0,why:'Un mapa representa un lugar de forma gráfica, plana y a escala.'},
+  {id:'e4b',t:'mc',q:'La simbología de un mapa sirve para…',o:['Saber qué significa cada símbolo, color o dibujo','Hacer el mapa más grande','Nada'],a:0,why:'La simbología explica los símbolos del mapa.'},
+  {id:'e4c',t:'tf',q:'La escala indica cuántas veces se redujo un lugar para dibujarlo en el mapa.',a:true,why:'Por eso un país enorme cabe en una hoja.'},
+  {id:'e4d',t:'mc',q:'Un mapa que muestra los estados de México con sus fronteras es un mapa…',o:['Económico','Con división política','Del clima'],a:1,why:'El de división política muestra los estados y sus límites.'},
+  {id:'e4e',t:'mc',q:'Un mapa que muestra las zonas de México divididas en regiones es un mapa…',o:['Regional','Económico','De carreteras'],a:0,why:'El mapa regional muestra las regiones.'}
+ ]},
+{id:'e5',zone:'Faro Rumbo',rar:'Épica',c:'--c5',topic:T3,title:'Rosa de los vientos y líneas imaginarias',short:'',
+ explain:`<p>La <b>rosa de los vientos</b> se usa para <b>orientarse</b>: muestra los <b>puntos cardinales</b> (norte, sur, este y oeste) y los intermedios.</p>`,
+ vis:'rosa',
+ after:`<p class="trick"><b>Truco de los intermedios:</b> juntan a sus dos vecinos. Entre norte y este está el <b>nor‑este</b>; entre sur y oeste, el <b>sur‑oeste</b>.</p>`,
+ ex:{q:'En el mapa, un tesoro está entre el norte y el oeste. ¿En qué dirección está?',steps:['Busca en la rosa el punto que está <b>entre</b> el norte y el oeste.','Los puntos intermedios juntan los nombres de sus vecinos: norte + oeste.','Respuesta: <b>noroeste</b>.']},
+ qs:[
+  {id:'e5a',t:'mc',q:'¿Qué instrumento del mapa se usa para orientarse?',o:['La rosa de los vientos','La simbología','La escala'],a:0,why:'La rosa de los vientos muestra los puntos cardinales.'},
+  {id:'e5b',t:'mc',q:'Las líneas imaginarias horizontales del mapa se llaman…',o:['Meridianos','Paralelos','Fronteras'],a:1,why:'Las horizontales son los paralelos.'},
+  {id:'e5c',t:'mc',q:'Las líneas imaginarias verticales, que van de polo a polo, se llaman…',o:['Paralelos','Meridianos','Carreteras'],a:1,why:'Las verticales son los meridianos.'},
+  {id:'e5d',t:'mc',q:'¿Qué punto está entre el sur y el este?',o:['Sureste','Suroeste','Noreste'],a:0,why:'Sur + este = sureste.'},
+  {id:'e5e',t:'mc',q:'Un sistema de números que da un conjunto de líneas imaginarias para ubicar cualquier punto de la Tierra se llama…',o:['Coordenadas geográficas','Rosa de los vientos','Regiones naturales'],a:0,why:'Son las coordenadas geográficas.'},
+  {id:'e5f',t:'type',q:'¿Cuál es el punto cardinal opuesto al norte?',accept:['sur'],show:'sur',why:'El norte está arriba y el sur abajo.'}
+ ]},
+{id:'e6',zone:'Cumbre Climas',rar:'Legendaria',c:'--c7',topic:T4,title:'Regiones naturales y climas de México',short:'',
+ explain:`<p>A las áreas con características parecidas en su <b>clima, relieve, flora y fauna</b> se les llama <b>regiones naturales</b>. En México se conocen <b>4 regiones generales</b>, con características naturales y culturales parecidas y relaciones económicas en común.</p>`,
+ vis:'regiones',
+ ex:{q:'Un lugar tiene poca lluvia, poca vegetación, pastizales, serpientes y liebres. ¿Qué clima es?',steps:['<b>Poca lluvia y poca vegetación</b>: es un clima seco o muy seco.','La flora es <b>pastizal</b> y hay liebres y serpientes.','Respuesta: <b>clima seco</b>. (El muy seco casi no tiene lluvia y su flora es el matorral.)']},
+ qs:[
+  {id:'e6a',t:'mc',q:'Un espacio de la Tierra con clima, relieve, flora y fauna parecidos se llama…',o:['Región natural','Superficie terrestre','País'],a:0,why:'Es una región natural.'},
+  {id:'e6b',t:'mc',q:'¿Cuántas regiones generales de México viste en tu libro?',o:['2','4','10'],a:1,why:'Norte, occidental, oriental y sur.'},
+  {id:'e6c',t:'mc',q:'Chihuahua y Sonora están en la región…',o:['Sur','Norte','Oriental'],a:1,why:'Están en la región norte.'},
+  {id:'e6d',t:'mc',q:'Oaxaca, Guerrero y Chiapas están en la región…',o:['Sur','Norte','Occidental'],a:0,why:'Están en la región sur.'},
+  {id:'e6e',t:'mc',q:'Clima donde llueve con frecuencia y hay mucha vegetación; su flora es la selva:',o:['Cálido húmedo','Seco','Muy seco'],a:0,why:'El cálido húmedo tiene lluvia frecuente y selva.'},
+  {id:'e6f',t:'mc',q:'Clima con verano lluvioso e invierno seco, con bosque de coníferas, venados y ardillas:',o:['Templado subhúmedo','Cálido húmedo','Muy seco'],a:0,why:'Es el templado subhúmedo.'}
+ ]}
+];
+const SPIRITS={
+ e1:{n:'Musgo',el:'la naturaleza',col:'#9BE38A',col2:'#3E9E3A',sym:'🍃',tip:'Musgo te recuerda: sustentabilidad es cubrir lo de hoy sin quitarle al futuro. Hay ambiental, económica y social.'},
+ e2:{n:'Reciclín',el:'el reciclaje',col:'#7FE0B8',col2:'#1E9E74',sym:'♻️',tip:'Reciclín te recuerda: plantar árboles y reutilizar es sustentable; tirar basura en áreas verdes daña el ecosistema.'},
+ e3:{n:'Trueca',el:'el trueque',col:'#FFC77A',col2:'#E07A1B',sym:'🤝',tip:'Trueca te recuerda: en el trueque las dos partes negocian el valor. El comercio justo pide igualdad entre hombres y mujeres.'},
+ e4:{n:'Atlas',el:'los mapas',col:'#8CC4FF',col2:'#2F6FD6',sym:'🗺️',tip:'Atlas te recuerda: la simbología explica los símbolos y la escala dice cuántas veces se redujo el lugar.'},
+ e5:{n:'Rumbo',el:'la orientación',col:'#C9A6FF',col2:'#7A3FD6',sym:'🧭',tip:'Rumbo te recuerda: paralelos = acostados (horizontales); meridianos = parados, de polo a polo (verticales).'},
+ e6:{n:'Sierra',el:'las montañas',col:'#FFD86B',col2:'#D98A00',sym:'🏔️',tip:'Sierra te recuerda: una región natural tiene clima, relieve, flora y fauna parecidos. México tiene 4 regiones generales.',leg:true}
+};
+const VIS={
+ sust(){return{html:`<div class="tiles">
+  <div class="tile"><span class="emo">🌳</span><b>Ambiental</b><span>Usar los recursos naturales de manera <b>consciente y responsable</b>.</span></div>
+  <div class="tile"><span class="emo">💰</span><b>Económica</b><span>Generar riqueza y crecer en dinero <b>sin agotar</b> los recursos naturales.</span></div>
+  <div class="tile"><span class="emo">🤝</span><b>Social</b><span>Mantener y fortalecer la <b>unidad, el bienestar y la equidad</b> de las comunidades.</span></div>
+  <div class="tile"><span class="emo">🦋</span><b>Biodiversidad</b><span>Variedad de <b>especies animales y vegetales</b> en su medio ambiente.</span></div></div>
+  <div class="tile" style="margin-top:8px"><span class="emo">🌽</span><b>Bioculturalidad</b><span>Diversidad biológica y cultural de los <b>pueblos indígenas</b>: desde semillas originarias y paisajes hasta conocimientos y valores espirituales, que se pasan de generación en generación.</span></div>`};},
+ pract(){return{html:`<h3 style="color:var(--good)">✓ Prácticas sustentables</h3>
+  <ul class="checks"><li>Plantar un árbol.</li><li>Separar, reciclar y reutilizar botellas y otros materiales.</li><li>Cuidar las plantas y las áreas verdes.</li></ul>
+  <h3 style="color:var(--bad);margin-top:8px">✗ Acciones que dañan el ecosistema</h3>
+  <ul class="checks bad"><li>Tirar basura en las áreas verdes.</li><li>Acabarse los recursos sin pensar en el futuro.</li></ul>
+  <style>.checks.bad li::before{content:"✗";background:var(--bad)}</style>`};},
+ trueque(){return{html:`<div class="cmpbox"><div><span style="font-size:40px">🐔</span><br>Una gallina</div><span>⇄</span><div><span style="font-size:40px">🍯</span><br>Un frasco de miel</div></div>
+  <ul class="checks" style="margin-top:10px"><li>Permite una <b>valoración justa</b>, según lo que necesita y prefiere cada parte.</li><li>Ayuda a <b>reducir residuos</b>.</li><li><b>Fortalece las relaciones</b> sociales en las comunidades.</li></ul>
+  <p class="note"><b>Principio 6 de la Carta Internacional de Comercio Justo:</b> "No a la discriminación, sí a la igualdad de género y libertad de asociación". Por ejemplo: igualdad de salario y oportunidades entre hombres y mujeres, y que haya mujeres en los puestos de dirección.</p>`};},
+ mapas(){return{html:`<div class="tiles">
+  <div class="tile"><span class="emo">🗾</span><b>División política</b><span>Muestra los estados y sus límites.</span></div>
+  <div class="tile"><span class="emo">🏭</span><b>Económico</b><span>Muestra las actividades económicas de cada lugar.</span></div>
+  <div class="tile"><span class="emo">🎨</span><b>Regional</b><span>Muestra las regiones con colores.</span></div>
+  <div class="tile"><span class="emo">🔣</span><b>Simbología</b><span>El cuadro que explica qué significa cada símbolo, color o dibujo del mapa.</span></div></div>
+  <div class="tile" style="margin-top:8px"><span class="emo">📏</span><b>Escala</b><span>Relación entre la medida del mapa y la medida real del terreno: indica <b>cuántas veces se redujo</b> el lugar. Se ve así:</span>
+  <svg viewBox="0 0 260 46" style="width:100%;max-width:300px;margin-top:6px"><text x="0" y="12" font-size="12" fill="currentColor" font-weight="700">Escala 1 : 18 000 000</text>
+  <rect x="0" y="20" width="60" height="8" fill="currentColor"/><rect x="60" y="20" width="60" height="8" fill="none" stroke="currentColor"/><rect x="120" y="20" width="60" height="8" fill="currentColor"/>
+  <g font-size="10" fill="currentColor"><text x="0" y="42">0</text><text x="52" y="42">180</text><text x="112" y="42">360</text><text x="172" y="42">540 km</text></g></svg></div>`};},
+ rosa(){
+  const P=[['Norte',130,22],['Noreste',205,55],['Este',238,134],['Sureste',205,212],['Sur',130,248],['Suroeste',55,212],['Oeste',22,134],['Noroeste',55,55]];
+  const html=`<div class="rosa"><svg viewBox="0 0 260 260" role="img" aria-label="Rosa de los vientos con 8 puntos">
+   <circle cx="130" cy="130" r="80" fill="none" stroke="var(--line)" stroke-width="3"/>
+   <g fill="var(--mc)" opacity=".55"><polygon points="130,130 150,110 200,60 110,110"/><polygon points="130,130 150,150 200,200 150,110"/><polygon points="130,130 110,150 60,200 150,150"/><polygon points="130,130 110,110 60,60 110,150"/></g>
+   <g fill="var(--mc)"><polygon points="130,40 142,118 130,130 118,118"/><polygon points="220,130 142,142 130,130 142,118"/><polygon points="130,220 118,142 130,130 142,142"/><polygon points="40,130 118,118 130,130 118,142"/></g>
+   <circle cx="130" cy="130" r="8" fill="var(--card)" stroke="var(--mc)" stroke-width="3"/>
+   <g font-family="Nunito,sans-serif" font-weight="800" text-anchor="middle" fill="currentColor">${P.map(p=>`<text x="${p[1]}" y="${p[2]}" font-size="${p[0].length<6?15:12}" dominant-baseline="middle">${p[0]}</text>`).join('')}</g>
+  </svg></div>
+  <h3>Líneas imaginarias</h3>
+  <div class="body2" style="grid-template-columns:140px 1fr">
+   <svg viewBox="0 0 140 140" aria-label="Globo terráqueo con líneas imaginarias"><circle cx="70" cy="70" r="62" fill="var(--sky)" stroke="currentColor" stroke-width="2"/>
+    <g id="par" stroke="var(--c2)" stroke-width="3" fill="none"><line x1="12" y1="70" x2="128" y2="70"/><line x1="22" y1="40" x2="118" y2="40"/><line x1="22" y1="100" x2="118" y2="100"/><line x1="42" y1="18" x2="98" y2="18"/><line x1="42" y1="122" x2="98" y2="122"/></g>
+    <g id="mer" stroke="var(--c5)" stroke-width="3" fill="none"><line x1="70" y1="8" x2="70" y2="132"/><ellipse cx="70" cy="70" rx="30" ry="62"/><ellipse cx="70" cy="70" rx="52" ry="62"/></g></svg>
+   <div class="station"><p><b style="color:var(--c2)">Paralelos:</b> líneas <b>horizontales</b> (acostadas), como las rayas de tu cuaderno.</p>
+    <p><b style="color:var(--c5)">Meridianos:</b> líneas <b>verticales</b> (paradas), van de un polo al otro.</p>
+    <div class="row"><button class="btn small" style="background:var(--c2)" id="bpar">Ver paralelos</button><button class="btn small" style="background:var(--c5)" id="bmer">Ver meridianos</button></div></div></div>
+  <p class="note">Las <b>coordenadas geográficas</b> son un sistema de referencia cuyos números los da un conjunto de líneas imaginarias, y permite <b>ubicar cada punto de la Tierra</b>.</p>`;
+  return{html,wire(el){ const par=el.querySelector('#par'),mer=el.querySelector('#mer');
+   el.querySelector('#bpar').onclick=()=>{par.style.opacity=1;mer.style.opacity=.12;};
+   el.querySelector('#bmer').onclick=()=>{mer.style.opacity=1;par.style.opacity=.12;}; }};
+ },
+ regiones(){return{html:`<div class="tiles">
+  <div class="tile"><b>Región norte</b><span>Por ejemplo: Baja California, Baja California Sur, Sonora, Chihuahua, Coahuila, Nuevo León y Tamaulipas.</span></div>
+  <div class="tile"><b>Región occidental</b><span>En el centro‑oeste del país.</span></div>
+  <div class="tile"><b>Región oriental</b><span>Hacia el Golfo de México.</span></div>
+  <div class="tile"><b>Región sur</b><span>Guerrero, Oaxaca y Chiapas.</span></div></div>
+  <h3 style="margin-top:8px">Climas de México</h3><p class="small muted">Gracias a sus climas, México tiene gran diversidad de flora y fauna.</p>
+  <div style="overflow-x:auto"><table class="vtable"><tr><th>Clima</th><th>Cómo es</th><th>Flora</th><th>Fauna</th></tr>
+  <tr><td><b>Cálido húmedo</b></td><td>Llueve con frecuencia, mucha vegetación</td><td>Selva</td><td>Mono, oso hormiguero, mapache, águila, rana</td></tr>
+  <tr><td><b>Cálido subhúmedo</b></td><td>Llueve en una temporada del año</td><td>Selva seca</td><td>Mono araña, jaguar, armadillo, tejón, tucán</td></tr>
+  <tr><td><b>Templado húmedo</b></td><td>Veranos muy calurosos y con lluvias</td><td>Bosque de montaña</td><td>Lince, zorro, zarigüeya</td></tr>
+  <tr><td><b>Templado subhúmedo</b></td><td>Verano lluvioso, invierno seco</td><td>Bosque de coníferas</td><td>Venado, osos, gato montés, ardillas, zorro</td></tr>
+  <tr><td><b>Seco</b></td><td>Poca lluvia y poca vegetación</td><td>Pastizal</td><td>Serpientes, águilas, zorra, liebre</td></tr>
+  <tr><td><b>Muy seco</b></td><td>Lluvia escasa o nula</td><td>Matorral</td><td>Serpientes, lechuzas, coyote, puma</td></tr></table></div>`};}
+};
+const SIM=[
+ {m:'e1',pool:[
+  {id:'es1a',t:'mc',q:'Capacidad de cubrir lo que necesitamos hoy, sin quitarle esa posibilidad a las próximas generaciones:',o:['Comercio justo','Sustentabilidad','Bioculturalidad'],a:1,why:'Esa es la definición de sustentabilidad.'},
+  {id:'es1b',t:'tf',q:'Ser sustentable significa usar todos los recursos que queramos sin pensar en el futuro.',a:false,why:'Al contrario: hay que cuidar que alcancen para las futuras generaciones.'},
+  {id:'es1c',t:'type',q:'¿Cómo se llama la capacidad de satisfacer las necesidades del presente sin comprometer a las futuras generaciones?',accept:['sustentabilidad','sostenibilidad'],show:'sustentabilidad',why:'Es la sustentabilidad.'},
+  {id:'es1d',t:'mc',q:'Usar el agua, los árboles y la tierra de forma consciente y responsable es sustentabilidad…',o:['Ambiental','Social','Económica'],a:0,why:'Es la sustentabilidad ambiental.'}]},
+ {m:'e1',pool:[
+  {id:'es2a',t:'type',q:'A la variedad de especies animales y vegetales en su medio ambiente se le llama ___.',accept:['biodiversidad'],show:'biodiversidad',why:'Es la biodiversidad.'},
+  {id:'es2b',t:'mc',q:'La diversidad biológica y cultural de los pueblos indígenas (semillas, paisajes, conocimientos) se llama…',o:['Biodiversidad','Bioculturalidad','Escala'],a:1,why:'Es la bioculturalidad.'},
+  {id:'es2c',t:'mc',q:'Buscar el bienestar y la equidad de las comunidades es sustentabilidad…',o:['Social','Ambiental','Económica'],a:0,why:'Es la sustentabilidad social.'},
+  {id:'es2d',t:'tf',q:'La biodiversidad es la variedad de especies de animales y plantas.',a:true,why:'Correcto.'}]},
+ {m:'e2',pool:[
+  {id:'es3a',t:'mc',q:'Una práctica sustentable que se puede hacer en casa es…',o:['Plantar un árbol','Tirar basura en el parque','Desperdiciar agua'],a:0,why:'Plantar un árbol cuida el ambiente.'},
+  {id:'es3b',t:'mc',q:'¿Qué acción humana daña al ecosistema?',o:['Reciclar botellas','Tirar basura en las áreas verdes','Plantar flores'],a:1,why:'Tirar basura en áreas verdes daña el ecosistema.'},
+  {id:'es3c',t:'tf',q:'Es importante conservar los ecosistemas para que el planeta siga siendo habitable.',a:true,why:'De los ecosistemas depende la existencia de la humanidad.'},
+  {id:'es3d',t:'tf',q:'Tirar basura en un bosque es una práctica sustentable.',a:false,why:'Daña el ecosistema.'}]},
+ {m:'e3',pool:[
+  {id:'es4a',t:'mc',q:'Intercambiar bienes o servicios negociando su valor se llama…',o:['Trueque','Escala','Región'],a:0,why:'Es el trueque.'},
+  {id:'es4b',t:'tf',q:'El trueque ayuda a reducir residuos y a fortalecer las relaciones en la comunidad.',a:true,why:'Son beneficios del trueque.'},
+  {id:'es4c',t:'mc',q:'El trueque es una práctica del…',o:['Comercio justo','Ciclo del agua','Mapa económico'],a:0,why:'El trueque es una práctica del comercio justo.'},
+  {id:'es4d',t:'tf',q:'En el trueque, solo una persona decide el valor de lo que se intercambia.',a:false,why:'Las dos partes negocian y acuerdan el valor.'}]},
+ {m:'e3',pool:[
+  {id:'es5a',t:'tf',q:'El comercio justo promueve la igualdad de salario y oportunidades entre hombres y mujeres.',a:true,why:'Es parte del Principio 6.'},
+  {id:'es5b',t:'mc',q:'El Principio 6 del comercio justo dice "no a la discriminación, sí a…"',o:['La igualdad de género y libertad de asociación','Que las mujeres ganen menos','Que nadie se asocie'],a:0,why:'Igualdad de género y libertad de asociación.'},
+  {id:'es5c',t:'mc',q:'¿Cuál es una forma de aplicar el comercio justo?',o:['Favorecer que haya mujeres en los puestos de dirección','Pagar menos a quien es diferente','No dejar negociar'],a:0,why:'Es una de las formas de aplicar el Principio 6.'}]},
+ {m:'e4',pool:[
+  {id:'es6a',t:'tf',q:'La escala indica cuántas veces se reduce un objeto o lugar al representarlo en el mapa.',a:true,why:'Esa es la escala.'},
+  {id:'es6b',t:'mc',q:'Lo que explica qué significa cada color o dibujo de un mapa es…',o:['La escala','La simbología','El título'],a:1,why:'Es la simbología.'},
+  {id:'es6c',t:'type',q:'Representación gráfica, plana y a escala de un lugar:',accept:['mapa','el mapa','un mapa'],show:'mapa',why:'Es un mapa.'},
+  {id:'es6d',t:'mc',q:'El mapa que muestra los estados de un país con sus límites es el de…',o:['División política','Climas','Regiones'],a:0,why:'Es el mapa con división política.'}]},
+ {m:'e5',pool:[
+  {id:'es7a',t:'mc',q:'Se usa para orientarse en un lugar:',o:['Rosa de los vientos','Rosa de los climas','Simbología'],a:0,why:'La rosa de los vientos.'},
+  {id:'es7b',t:'mc',q:'¿Qué punto está entre el norte y el oeste?',o:['Noroeste','Noreste','Suroeste'],a:0,why:'Norte + oeste = noroeste.'},
+  {id:'es7c',t:'mc',q:'¿Qué punto está entre el sur y el oeste?',o:['Sureste','Suroeste','Noroeste'],a:1,why:'Sur + oeste = suroeste.'},
+  {id:'es7d',t:'type',q:'¿Cuál es el punto cardinal opuesto al este?',accept:['oeste'],show:'oeste',why:'El este y el oeste son opuestos.'},
+  {id:'es7e',t:'mc',q:'¿Qué punto está entre el norte y el este?',o:['Noreste','Sureste','Noroeste'],a:0,why:'Norte + este = noreste.'}]},
+ {m:'e5',pool:[
+  {id:'es8a',t:'mc',q:'¿Cómo se llaman las líneas imaginarias horizontales?',o:['Paralelos','Meridianos','Coordenadas'],a:0,why:'Horizontales = paralelos.'},
+  {id:'es8b',t:'mc',q:'¿Cómo se llaman las líneas imaginarias verticales?',o:['Paralelos','Meridianos','Fronteras'],a:1,why:'Verticales = meridianos.'},
+  {id:'es8c',t:'type',q:'Las ___ geográficas son un sistema de referencia, con números dados por líneas imaginarias, que permite ubicar cada punto de la Tierra.',accept:['coordenadas'],show:'coordenadas',why:'Son las coordenadas geográficas.'},
+  {id:'es8d',t:'tf',q:'Los meridianos van de un polo al otro.',a:true,why:'Son las líneas verticales.'},
+  {id:'es8e',t:'tf',q:'Los paralelos son líneas verticales.',a:false,why:'Los paralelos son horizontales; los meridianos son verticales.'}]},
+ {m:'e6',pool:[
+  {id:'es9a',t:'mc',q:'Espacio de la Tierra con clima, relieve, flora y fauna parecidos:',o:['Superficie terrestre','Región natural','Región oceánica'],a:1,why:'Es una región natural.'},
+  {id:'es9b',t:'mc',q:'¿A qué región de México pertenece Nuevo León?',o:['Norte','Sur','Occidental'],a:0,why:'Nuevo León está en la región norte.'},
+  {id:'es9c',t:'mc',q:'¿A qué región de México pertenece Chiapas?',o:['Norte','Sur','Occidental'],a:1,why:'Chiapas está en la región sur.'},
+  {id:'es9d',t:'tf',q:'En México se conocen 4 regiones generales: norte, occidental, oriental y sur.',a:true,why:'Correcto.'}]},
+ {m:'e6',pool:[
+  {id:'es10a',t:'mc',q:'Clima con lluvia escasa o casi nula, matorral, coyotes y pumas:',o:['Muy seco','Cálido húmedo','Templado húmedo'],a:0,why:'Es el clima muy seco.'},
+  {id:'es10b',t:'mc',q:'Clima donde llueve en una temporada del año, con selva seca, jaguares y tucanes:',o:['Cálido subhúmedo','Seco','Templado subhúmedo'],a:0,why:'Es el cálido subhúmedo.'},
+  {id:'es10c',t:'mc',q:'¿Cuál es la flora del clima seco?',o:['Selva','Pastizal','Bosque de coníferas'],a:1,why:'En el clima seco hay pastizales.'},
+  {id:'es10d',t:'mc',q:'El bosque de montaña, con linces y zarigüeyas, es del clima…',o:['Templado húmedo','Muy seco','Seco'],a:0,why:'Es del templado húmedo.'}]}
+];
+const D={KEY:'guia-etica-p1',MISSIONS,SPIRITS,SIM,VIS};
+
+return D;})();
+</script>
+<script>
+/* ================= MOTOR COMÚN DE LAS GUÍAS ================= */
+const {MISSIONS,SPIRITS,SIM,KEY}=D; const VIS=D.VIS||{}; const GEN=D.GEN||{};
+const MBY=Object.fromEntries(MISSIONS.map(m=>[m.id,m]));
+const XPQ=100, XPL=1000;
+
+/* ---------- Estado guardado ---------- */
+let S;
+function freshState(){ return {done:{},weak:{},xp:0,lastSim:[],sims:0,best:null,lastScore:null,lastFail:{}}; }
+S=freshState();
+try{ const v=JSON.parse(localStorage.getItem(KEY)||'null'); if(v&&typeof v==='object') S=Object.assign(freshState(),v); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} updBadge(); }
+const lvl=()=>Math.floor(S.xp/XPL)+1;
+const weakList=()=>MISSIONS.filter(m=>S.weak[m.id]);
+function updBadge(){ const b=document.getElementById('badge'); const n=weakList().length; b.textContent=n; b.hidden=!n; }
+function markFail(q){ S.weak[q.m]=true; const a=S.lastFail[q.m]||[]; if(q.id&&!q.id.startsWith('gen:')&&!a.includes(q.id)) a.push(q.id); S.lastFail[q.m]=a.slice(-6); }
+
+/* ---------- Utilidades ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+function typeOk(q,ans){ const n=norm(ans), words=n.split(' ').filter(Boolean);
+  return q.accept.some(k=>{ const kk=norm(k); if(kk.includes(' ')) return n.includes(kk)||lev(n,kk)<=2; const tol=kk.length>=9?2:kk.length>=5?1:0; return words.some(w=>w===kk||(tol&&lev(w,kk)<=tol)); }); }
+const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const money=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function answerText(q){ if(q.t==='mc') return q.o[q.a]; if(q.t==='tf') return q.a?'Verdadero':'Falso'; if(q.t==='type') return q.show; if(q.t==='order') return q.items.join(' → '); if(q.t==='num') return q.money?money(q.a):fmtN(q.a); }
+function escapeHtml(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+let genN=0;
+function realize(q,m){ const r=q.gen?Object.assign({},GEN[q.gen](),{id:'gen:'+q.gen+':'+(genN++)}):Object.assign({},q); r.m=m; return r; }
+function topicPool(m){ const arr=MBY[m].qs.slice(); SIM.filter(s=>s.m===m).forEach(s=>arr.push(...s.pool)); return arr; }
+function pickN(pool,n,exclude){
+  let p=pool.filter(q=>q.gen||!exclude.includes(q.id));
+  const hasGen=p.some(q=>q.gen); if(!hasGen&&p.length<n) p=pool;
+  const statics=shuffle(p.filter(q=>!q.gen)), gens=p.filter(q=>q.gen), out=[];
+  while(out.length<n&&(statics.length||gens.length)){
+    if(gens.length&&(!statics.length||Math.random()<0.5)) out.push(pick(gens)); else out.push(statics.pop());
+  }
+  return out;
+}
+
+/* ---------- Espíritus ---------- */
+function spiritSVG(id,locked,size){
+  const s=SPIRITS[id], g='g'+id+(locked?'l':'')+Math.random().toString(36).slice(2,6);
+  const c1=locked?'#9AA3B8':s.col, c2=locked?'#6B7389':s.col2; size=size||64;
+  return `<svg viewBox="0 0 100 110" width="${size}" height="${size*1.1}" aria-hidden="true" class="spirit${locked?' locked':''}">
+   <defs><radialGradient id="${g}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+   ${locked?'':`<circle cx="50" cy="56" r="44" fill="${c1}" opacity=".25"/>`}
+   <path d="M50 8 C58 22 80 34 80 62 C80 82 66 96 50 96 C34 96 20 82 20 62 C20 46 30 40 36 30 C38 38 42 42 46 42 C44 30 46 18 50 8 Z" fill="url(#${g})" stroke="${c2}" stroke-width="2"/>
+   ${locked?`<text x="50" y="76" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="sans-serif">?</text>`:`
+   <ellipse cx="40" cy="64" rx="6" ry="8" fill="#1B1640"/><ellipse cx="60" cy="64" rx="6" ry="8" fill="#1B1640"/>
+   <circle cx="42" cy="61" r="2.2" fill="#fff"/><circle cx="62" cy="61" r="2.2" fill="#fff"/>
+   <path d="M44 77 Q50 82 56 77" stroke="#1B1640" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+   <circle cx="33" cy="74" r="4" fill="#FF7FA8" opacity=".55"/><circle cx="67" cy="74" r="4" fill="#FF7FA8" opacity=".55"/>
+   <text x="80" y="26" font-size="18" text-anchor="middle">${s.sym}</text>
+   ${s.leg?'<text x="20" y="24" font-size="16" text-anchor="middle">✨</text>':''}`}
+  </svg>`;
+}
+const unlocked=id=>{const d=S.done[id];return d&&d.r>=Math.ceil(d.n*0.7);};
+
+/* ---------- Motor de preguntas ----------
+   mode 'practice': retro inmediata. 'sim': sin retro hasta el final. 'repaso': retro inmediata. */
+function runQuiz(el, qs, opts){
+  let i=0, right=0; const results=[];
+  function render(){
+    if(i>=qs.length){ opts.onDone(right,results); return; }
+    const q=qs[i]; const col=opts.color||(MBY[q.m]?MBY[q.m].c:'--blue');
+    el.style.setProperty('--mc',`var(${opts.mixed?MBY[q.m].c:col})`);
+    let body='';
+    if(q.t==='mc'){ const order=q.keep?q.o.map((t,k)=>k):shuffle(q.o.map((t,k)=>k)); const cls=q.cols?` cols${q.cols}`:''; body=`<div class="opts${cls}">${order.map(k=>`<button class="opt" data-k="${k}">${q.o[k]}</button>`).join('')}</div>`; }
+    else if(q.t==='tf'){ body=`<div class="tfrow"><button class="opt" data-k="1">Verdadero</button><button class="opt" data-k="0">Falso</button></div>`; }
+    else if(q.t==='type'){ body=`<form class="typein"><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí" aria-label="Tu respuesta"><button class="btn mc">Revisar</button></form>`; }
+    else if(q.t==='num'){ body=`<form class="typein">${q.money?'<span style="font-family:var(--display);font-size:28px;align-self:center">$</span>':''}<input inputmode="numeric" autocomplete="off" placeholder="Escribe el número" aria-label="Tu respuesta"><button class="btn mc">Revisar</button></form>`; }
+    else if(q.t==='order'){ body=`<div class="ordline">${q.items.map((_,k)=>`<div class="ordslot" data-k="${k}"><i>${k+1}</i><span></span></div>`).join('')}</div>
+      <p class="small muted">Toca en orden.</p><div class="ordpool">${shuffle(q.items).map(t=>`<button data-t="${escapeHtml(t)}">${t}</button>`).join('')}</div>
+      <div class="row"><button class="btn ghost small" id="oclr">Borrar</button></div>`; }
+    const qtext=q.q.replace('___','<span class="blank"></span>');
+    el.innerHTML=`<div class="qcard"><div class="count">${opts.label||'Pregunta'} ${i+1} de ${qs.length}</div>
+      ${q.t==='tf'?'<p class="small muted" style="margin-bottom:-8px">¿Verdadero o falso?</p>':''}
+      <p class="qt">${qtext}</p>${q.img?`<div class="qimgwrap">${q.img}</div>`:''}${body}<div id="fbx"></div></div>`;
+    const done=(ok,given)=>{
+      results.push({q,ok,given}); if(ok) right++;
+      if(opts.mode!=='sim'){ if(ok) S.xp+=XPQ; else markFail(q); save(); }
+      const fbx=el.querySelector('#fbx');
+      if(opts.mode!=='sim'){
+        fbx.innerHTML=`<div class="fb ${ok?'ok':'no'}"><span class="ft ${ok?'jump':''}">${ok?'¡Correcto! +'+XPQ+' XP':'¡Casi! Reaparece y sigue 💪'}</span>
+          ${ok?(q.t==='type'?`<span>Se escribe: <b>${q.show}</b></span>`:''):`<span>La respuesta es: <b>${answerText(q)}</b></span>`}
+          <div>${q.why}</div></div>`;
+      }
+      fbx.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="btn mc" id="nx">${i===qs.length-1?(opts.mode==='sim'?'Ver resultados':'Terminar'):'Siguiente →'}</button></div>`);
+      const nx=fbx.querySelector('#nx'); nx.onclick=()=>{i++;render();window.scrollTo({top:Math.max(0,el.offsetTop-80),behavior:'smooth'});}; try{nx.focus({preventScroll:true})}catch(e){}
+    };
+    if(q.t==='mc'||q.t==='tf'){
+      el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+        if(el.dataset.lock) return; el.dataset.lock='1';
+        const k=+b.dataset.k, correct=q.t==='mc'?q.a:(q.a?1:0), ok=k===correct;
+        if(opts.mode!=='sim'){ el.querySelectorAll('.opt').forEach(x=>{ if(+x.dataset.k===correct) x.classList.add('ok'); }); if(!ok) b.classList.add('no'); }
+        else b.classList.add('sel');
+        done(ok, b.textContent);
+      }));
+    } else if(q.t==='type'||q.t==='num'){
+      const f=el.querySelector('form'), inp=f.querySelector('input');
+      f.addEventListener('submit',e=>{ e.preventDefault(); if(el.dataset.lock||!inp.value.trim()) return;
+        let ok; if(q.t==='num'){ const v=inp.value.replace(/[^0-9]/g,''); if(!v) return; ok=+v===q.a; } else ok=typeOk(q,inp.value);
+        el.dataset.lock='1'; inp.disabled=true; f.querySelector('button').disabled=true; done(ok, inp.value.trim()); });
+      setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},60);
+    } else if(q.t==='order'){
+      let seq=[]; const slots=el.querySelectorAll('.ordslot');
+      const paint=()=>{ slots.forEach((s,k)=>{ s.querySelector('span').textContent=seq[k]||''; s.classList.toggle('fill',!!seq[k]); });
+        el.querySelectorAll('.ordpool button').forEach(b=>b.hidden=seq.includes(b.dataset.t)); };
+      el.querySelectorAll('.ordpool button').forEach(b=>b.addEventListener('click',()=>{
+        if(el.dataset.lock) return; seq.push(b.dataset.t); paint();
+        if(seq.length===q.items.length){ el.dataset.lock='1'; const ok=seq.every((t,k)=>t===q.items[k]);
+          el.querySelector('#oclr').disabled=true;
+          if(opts.mode!=='sim') slots.forEach((s,k)=>s.classList.add(seq[k]===q.items[k]?'ok':'no'));
+          done(ok, seq.join(' → ')); }
+      }));
+      el.querySelector('#oclr').onclick=()=>{ if(el.dataset.lock) return; seq=[]; paint(); };
+    }
+    delete el.dataset.lock;
+  }
+  render();
+}
+
+/* ---------- Mapa de zonas ---------- */
+const tabM=document.getElementById('tab-misiones');
+function renderMap(){
+  tabM.style.removeProperty('--mc');
+  const total=MISSIONS.length, doneN=MISSIONS.filter(m=>S.done[m.id]).length, nU=MISSIONS.filter(m=>unlocked(m.id)).length;
+  let html=`<div class="progressall"><div class="xpbar"><div class="lvl"><small>Nivel</small><b>${lvl()}</b></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:15px"><span>${S.xp} XP</span><span>${doneN} de ${total} zonas</span></div>
+    <div class="progress"><i style="width:${(S.xp%XPL)/XPL*100}%"></i></div></div></div>
+    <p class="small muted">${doneN===total?'¡Conquistaste toda la isla! Ahora juega el <b>Simulacro</b>. 👑':'Cada respuesta correcta da '+XPQ+' XP. Cada zona tiene: explicación, una jugada resuelta y práctica.'}</p></div>`;
+  html+=`<div class="coll"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Tus espíritus</span><span>${nU} de ${total}</span></div>
+    <div class="collgrid" style="grid-template-columns:repeat(${total},1fr)">${MISSIONS.map(m=>`<div>${spiritSVG(m.id,!unlocked(m.id),48)}${unlocked(m.id)?SPIRITS[m.id].n:'???'}</div>`).join('')}</div>
+    <p class="small muted">Gana una zona (con 7 de cada 10 aciertos o más) para desbloquear a su espíritu. ${nU===total?'¡Los tienes todos! 👑':'El de la última zona es legendario. ✨'}</p></div>`;
+  let lastTopic='';
+  MISSIONS.forEach((m,k)=>{
+    if(m.topic!==lastTopic){ html+=`<p class="topic">${m.topic}</p>`; lastTopic=m.topic; }
+    const d=S.done[m.id];
+    html+=`<button class="mcard" data-m="${m.id}" style="--mc:var(${m.c})"><span class="num">${k+1}</span><span class="mt"><span class="rar">${m.rar}</span><h3>${m.title}</h3><p class="zone">📍 ${m.zone}</p></span>
+      <span class="st ${d?'done':''}">${d?`⭐ ${d.r}/${d.n}`:'Aterrizar'}</span></button>`;
+  });
+  tabM.innerHTML=html;
+  tabM.querySelectorAll('.mcard').forEach(b=>b.addEventListener('click',()=>openMission(b.dataset.m)));
+}
+function openMission(id, fromRepaso){
+  if(fromRepaso){ document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab==='misiones')); ['misiones','simulacro','repaso'].forEach(t=>document.getElementById('tab-'+t).hidden=t!=='misiones'); }
+  const k=MISSIONS.findIndex(m=>m.id===id), m=MISSIONS[k], v=typeof m.vis==='string'&&VIS[m.vis]?VIS[m.vis]():{html:m.vis||''};
+  const sp=SPIRITS[m.id];
+  tabM.style.setProperty('--mc',`var(${m.c})`);
+  tabM.innerHTML=`<div class="row"><button class="btn ghost small" id="back">← Mapa</button></div>
+   <div class="mhead"><span class="kicker">📍 ${m.zone} · Zona ${k+1} de ${MISSIONS.length} · ${m.rar}</span><h2>${m.title}</h2><p class="muted small">${m.topic}</p>
+     <div class="guide">${spiritSVG(m.id,false,56)}<p><b>${sp.n}</b>, espíritu ${sp.leg?'legendario ':''}de ${sp.el}, es tu guía en esta zona. ${unlocked(m.id)?'¡Ya es parte de tu colección!':'Gana la partida para desbloquearlo.'}</p></div></div>
+   <div class="sec"><span class="pill">1 · Explora</span>${m.explain}<div id="vis">${v.html}</div>${m.after||''}</div>
+   <div class="sec"><span class="pill">2 · Mira la jugada</span><p class="wq">${m.ex.q}</p><ol class="wsteps" id="ws"></ol>
+     <div class="row"><button class="btn mc" id="wsn">Ver el primer paso</button></div></div>
+   <div class="sec"><span class="pill">3 · ¡A jugar!</span><p>Contesta ${m.qs.length} preguntas. Después de cada una te digo si está bien y por qué. Cada acierto: +${XPQ} XP.${m.qs.some(q=>q.gen)?' Los números cambian cada vez que juegas.':''}</p>
+     <div class="row"><button class="btn mc" id="go">Empezar partida</button></div></div>
+   <div id="quizM"></div>`;
+  window.scrollTo(0,0);
+  if(v.wire) v.wire(tabM.querySelector('#vis'));
+  tabM.querySelector('#back').onclick=renderMap;
+  let w=0; const ws=tabM.querySelector('#ws'), wsn=tabM.querySelector('#wsn');
+  wsn.onclick=()=>{ if(w>=m.ex.steps.length) return; const last=w===m.ex.steps.length-1;
+    ws.insertAdjacentHTML('beforeend',`<li class="${last?'final':''}"><i>${last?'✓':w+1}</i><span>${m.ex.steps[w]}</span></li>`); w++;
+    if(w>=m.ex.steps.length) wsn.hidden=true; else wsn.textContent='Siguiente paso'; };
+  tabM.querySelector('#go').onclick=function(){
+    this.closest('.sec').hidden=true;
+    const qz=tabM.querySelector('#quizM');
+    const qs=shuffle(m.qs).map(q=>realize(q,m.id));
+    runQuiz(qz, qs, {mode:'practice', color:m.c, onDone:(r)=>{
+      const was=unlocked(m.id); const prev=S.done[m.id]; if(!prev||r>=prev.r) S.done[m.id]={r,n:qs.length}; save();
+      const newly=!was&&unlocked(m.id);
+      const perfect=r===qs.length, good=r>=Math.ceil(qs.length*0.7); const nextM=MISSIONS[k+1];
+      qz.innerHTML=`<div class="endcard"><div class="medal">${perfect?'👑':good?'🥈':'💪'}</div><h2>${perfect?'¡VICTORIA!':good?'¡Top 3!':'¡Buena partida!'}</h2>
+        <p>Acertaste <b>${r} de ${qs.length}</b> · <b>+${r*XPQ} XP</b> · Nivel ${lvl()}</p>
+        ${newly?`<div class="guide" style="text-align:left">${spiritSVG(m.id,false,72)}<p><b>¡Desbloqueaste a ${sp.n}!</b><br>${sp.tip}</p></div>`:(unlocked(m.id)?'':`<p class="small muted">Necesitas ${Math.ceil(qs.length*0.7)} aciertos para desbloquear a ${sp.n}.</p>`)}
+        <p class="muted">${perfect?'Conquistaste esta zona. ¡Aterriza en la siguiente!':good?'Vas muy bien. Lo que fallaste quedó en Repaso.':'Vuelve a leer la explicación y juega otra vez. ¡Cada partida te hace mejor!'}</p>
+        <div class="row"><button class="btn ghost" id="rep">Jugar otra vez</button>${nextM?`<button class="btn mc" id="nxt">Siguiente zona →</button>`:`<button class="btn mc" id="sim">Ir al simulacro →</button>`}</div></div>`;
+      qz.querySelector('#rep').onclick=()=>openMission(m.id);
+      const nb=qz.querySelector('#nxt'); if(nb) nb.onclick=()=>openMission(nextM.id);
+      const sb=qz.querySelector('#sim'); if(sb) sb.onclick=()=>goTab('simulacro');
+    }});
+    qz.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+}
+
+/* ---------- Ciclo simulacro → repaso → simulacro ---------- */
+function cycleHTML(step){ return `<div class="cycle"><span class="${step==='sim'?'on':''}">1 Simulacro</span>→<span class="${step==='rep'?'on':''}">2 Repaso de lo que fallaste</span>→<span class="${step==='again'?'on':''}">3 Otro simulacro</span>→<span>¡10 de 10! 👑</span></div>`; }
+
+/* ---------- Simulacro ---------- */
+const tabS=document.getElementById('tab-simulacro');
+function renderSimIntro(){
+  tabS.style.removeProperty('--mc');
+  const w=weakList().length;
+  tabS.innerHTML=`<div class="endcard" style="--mc:var(--storm)"><div class="medal">⚡</div><h2>Partida final</h2>
+   <p>${SIM.length} preguntas de todos los temas, como en tu examen.</p>
+   <p class="muted">Aquí no te digo si vas bien hasta el final. Cada simulacro trae preguntas distintas${D.genNote?', y '+D.genNote:''}.</p>
+   ${S.sims?`<p class="small"><b>Simulacros jugados:</b> ${S.sims} · <b>Último:</b> ${S.lastScore}/${SIM.length} · <b>Mejor:</b> ${S.best}/${SIM.length}</p>`:''}
+   ${w?`<p class="note">Tienes <b>${w} tema${w===1?'':'s'}</b> en Repaso. Lo mejor es repasarlo${w===1?'':'s'} antes de volver a jugar.</p>`:''}
+   <div class="row">${w?'<button class="btn coral" id="torep">Ir a Repaso</button>':''}<button class="btn" id="simgo" style="background:var(--storm)">¡A jugar!</button></div>
+   ${cycleHTML(S.sims&&!w?'again':'sim')}</div>`;
+  tabS.querySelector('#simgo').onclick=startSim;
+  const tr=tabS.querySelector('#torep'); if(tr) tr.onclick=()=>goTab('repaso');
+}
+function buildSim(){
+  const last=new Set(S.lastSim);
+  const qs=SIM.map(s=>{ let cand=s.pool.filter(q=>q.gen||!last.has(q.id)); if(!cand.length) cand=s.pool; return realize(pick(cand),s.m); });
+  S.lastSim=qs.filter(q=>!q.id.startsWith('gen:')).map(q=>q.id); save();
+  return shuffle(qs);
+}
+function startSim(){
+  const qs=buildSim(); const box=document.createElement('div'); tabS.innerHTML=''; tabS.appendChild(box);
+  runQuiz(box, qs, {mode:'sim', color:'--storm', onDone:(r,res)=>{
+    const n=qs.length; res.forEach(x=>{ if(!x.ok) markFail(x.q); });
+    S.sims++; S.lastScore=r; S.best=Math.max(S.best||0,r); save();
+    const failedTopics=[...new Set(res.filter(x=>!x.ok).map(x=>x.q.m))];
+    const msg=r===n?'¡Victoria magistral! Estás lista para el examen. 👑':r>=n-2?'¡Excelente! Repasa lo que fallaste y vuelve por el 10.':r>=n*0.6?'¡Vas bien! Ve a Repaso a estudiar lo que fallaste.':'Ve a Repaso: estudia los temas que fallaste y vuelve a intentar. ¡Tú puedes!';
+    tabS.style.setProperty('--mc','var(--storm)');
+    tabS.innerHTML=`<div class="endcard"><div class="medal">${r===n?'👑':r>=n-2?'🏆':r>=n*0.6?'🥈':'💪'}</div><h2>${r===n?'¡VICTORIA! ':''}${r} de ${n}</h2><p>${msg}</p>
+      ${failedTopics.length?`<p class="note" style="text-align:left">Temas para repasar: <b>${failedTopics.map(t=>MBY[t].title).join(', ')}</b>.<br>En Repaso estudias el tema con preguntas nuevas, no las mismas.</p>`:''}
+      <div class="row">${failedTopics.length?'<button class="btn coral" id="torep">Ir a Repaso →</button>':''}<button class="btn ${failedTopics.length?'ghost':''}" id="again" ${failedTopics.length?'':'style="background:var(--storm)"'}>Otro simulacro</button></div>
+      ${r===n?'':cycleHTML('rep')}
+      <div class="review">${res.map((x,k)=>`<div class="ritem ${x.ok?'ok':'no'}"><span class="rq">${k+1}. ${x.q.q.replace('___','____')}</span>
+        <span class="ra ${x.ok?'ok':'no'}">${x.ok?'✓ Correcto':'✗ Tu respuesta: '+escapeHtml(x.given)}</span>
+        ${x.ok?'':`<span>Respuesta correcta: <b>${answerText(x.q)}</b></span><div class="muted">${x.q.why}</div>`}</div>`).join('')}</div></div>`;
+    tabS.querySelector('#again').onclick=startSim;
+    const tr=tabS.querySelector('#torep'); if(tr) tr.onclick=()=>goTab('repaso');
+    window.scrollTo(0,0);
+  }});
+}
+
+/* ---------- Repaso por tema ---------- */
+const tabR=document.getElementById('tab-repaso');
+function renderRepaso(){
+  tabR.style.removeProperty('--mc');
+  const list=weakList();
+  if(!list.length){
+    tabR.innerHTML=`<div class="empty"><div style="font-size:48px">🎯</div><h2>Nada que repasar</h2>
+      <p class="muted">Cuando falles algo en una zona o en el simulacro, el <b>tema</b> aparece aquí. Lo estudias con preguntas nuevas y vuelves al simulacro.</p>
+      ${S.sims&&S.lastScore<SIM.length?'<p><b>¡Ya repasaste todo!</b> Es momento de otro simulacro.</p><button class="btn" id="tosim" style="background:var(--storm)">Hacer otro simulacro →</button>':''}
+      ${cycleHTML(S.sims&&S.lastScore<SIM.length?'again':'')}</div>`;
+    const ts=tabR.querySelector('#tosim'); if(ts) ts.onclick=()=>{goTab('simulacro');};
+    return;
+  }
+  tabR.innerHTML=`<p class="muted">Estos son los temas donde fallaste. Para sacar un tema de la lista: lee el recordatorio y contesta bien las <b>4 preguntas nuevas</b> sobre él.</p>
+    ${cycleHTML('rep')}
+    ${list.map(m=>{ const sp=SPIRITS[m.id]; return `<div class="weak" style="--mc:var(${m.c})"><div class="wh">${spiritSVG(m.id,false,52)}<div><span class="rar">${m.zone}</span><h3>${m.title}</h3></div></div>
+      <p class="trick">${sp.tip}</p>
+      <div class="row"><button class="btn ghost small" data-ex="${m.id}">Ver explicación</button><button class="btn mc" data-go="${m.id}">Repasar tema</button></div></div>`; }).join('')}
+    <div id="rq"></div>`;
+  tabR.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>openMission(b.dataset.ex,true));
+  tabR.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>repasarTema(b.dataset.go));
+}
+function repasarTema(mid){
+  const m=MBY[mid]; const qs=pickN(topicPool(mid),4,S.lastFail[mid]||[]).map(q=>realize(q,mid));
+  tabR.innerHTML=`<div class="row"><button class="btn ghost small" id="rback">← Repaso</button></div><div id="rq"></div>`;
+  tabR.querySelector('#rback').onclick=renderRepaso;
+  const box=tabR.querySelector('#rq'); window.scrollTo(0,0);
+  runQuiz(box, qs, {mode:'repaso', color:m.c, label:'Repaso', onDone:(r)=>{
+    const all=r===qs.length;
+    if(all){ delete S.weak[mid]; S.lastFail[mid]=[]; } save();
+    const left=weakList().length;
+    box.innerHTML=`<div class="endcard" style="--mc:var(${m.c})"><div class="medal">${all?'🌟':'💪'}</div><h2>${r} de ${qs.length}</h2>
+      <p>${all?`¡Dominaste <b>${m.title}</b>! Salió de tu lista.`:'Todavía no. Lee otra vez la explicación y vuelve a intentarlo: las preguntas cambian.'}</p>
+      ${all&&!left?'<p><b>¡Repasaste todos tus temas!</b> Ahora, otro simulacro.</p>':''}
+      <div class="row">${all?'':`<button class="btn ghost" id="rex">Ver explicación</button><button class="btn mc" id="rre">Intentar otra vez</button>`}
+      ${all&&!left?'<button class="btn" id="tosim" style="background:var(--storm)">Hacer otro simulacro →</button>':`<button class="btn ${all?'mc':'ghost'}" id="rr">Volver a Repaso</button>`}</div></div>`;
+    const g=(id,f)=>{const b=box.querySelector(id); if(b) b.onclick=f;};
+    g('#rex',()=>openMission(mid,true)); g('#rre',()=>repasarTema(mid)); g('#rr',renderRepaso); g('#tosim',()=>goTab('simulacro'));
+  }});
+}
+
+/* ---------- Pestañas ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['misiones','simulacro','repaso'].forEach(t=>document.getElementById('tab-'+t).hidden=t!==b.dataset.tab);
+  if(b.dataset.tab==='misiones') renderMap();
+  if(b.dataset.tab==='simulacro') renderSimIntro();
+  if(b.dataset.tab==='repaso') renderRepaso();
+}));
+function goTab(t){ document.querySelector(`nav.tabs button[data-tab="${t}"]`).click(); window.scrollTo(0,0); }
+
+/* ---------- Temporizador ---------- */
+const TM={left:600,running:false,brk:false,id:null};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function beep(){ try{ const A=window.AudioContext||window.webkitAudioContext; const c=new A(), o=c.createOscillator(), g=c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value=880; g.gain.value=.15; o.start(); o.stop(c.currentTime+.4);}catch(e){} }
+function drawTimer(){
+  document.getElementById('clock').textContent=fmt(TM.left);
+  document.getElementById('timer').classList.toggle('break',TM.brk);
+  document.getElementById('timerLbl').textContent=TM.brk?'¡Descanso en el lobby! Toma agua, estírate y haz tu baile de victoria.':(TM.running?'Concéntrate solo en esta partida. ¡Tú puedes!':'Partida de estudio de 10 minutos. Al terminar, 3 de descanso.');
+  document.getElementById('timerBtn').textContent=TM.running?'Pausar':(TM.brk?'Empezar descanso':(TM.left<600?'Seguir':'Empezar partida'));
+}
+document.getElementById('timerBtn').onclick=()=>{
+  if(TM.running){ clearInterval(TM.id); TM.running=false; drawTimer(); return; }
+  TM.running=true;
+  TM.id=setInterval(()=>{ TM.left--;
+    if(TM.left<=0){ clearInterval(TM.id); TM.running=false; beep();
+      if(TM.brk){ TM.brk=false; TM.left=600; } else { TM.brk=true; TM.left=180; } }
+    drawTimer(); },1000);
+  drawTimer();
+};
+
+/* ---------- Reiniciar ---------- */
+const rb=document.getElementById('resetAll'); let rbT=null;
+rb.onclick=()=>{
+  if(!rb.dataset.c){ rb.dataset.c='1'; rb.textContent='¿Seguro? Toca otra vez'; rb.classList.add('danger'); rbT=setTimeout(()=>{delete rb.dataset.c; rb.textContent='Reiniciar todo'; rb.classList.remove('danger');},4000); return; }
+  clearTimeout(rbT); delete rb.dataset.c; rb.textContent='Reiniciar todo'; rb.classList.remove('danger');
+  S=freshState(); save();
+  clearInterval(TM.id); TM.running=false; TM.brk=false; TM.left=600; drawTimer();
+  goTab('misiones');
+};
+
+renderMap(); updBadge(); drawTimer();
+
+</script>
+</body>
+</html>

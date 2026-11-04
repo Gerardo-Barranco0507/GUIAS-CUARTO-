@@ -1,0 +1,856 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Isla Mates</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+:root{
+  --bg:#EEF3FF; --card:#FFFFFF; --ink:#18213D; --muted:#5A6688; --line:#D7E0F4;
+  --blue:#3355E0; --coral:#FF6A47; --sun:#FFC53A; --good:#1FA463; --bad:#E0475A;
+  --c1:#2E9E3A; --c2:#2E9E3A; --c3:#2477D6; --c4:#2477D6; --c5:#8E3FD6; --c6:#8E3FD6; --c7:#D98A00; --storm:#6B3FD6; --hero1:#3B2AA8; --hero2:#2F8CF0;
+  --sky:#DCEBFF; --sea:#3D8BE0; --earth:#B98A5A; --grass:#5DBB63; --mount:#8E7A68; --cloud:#FFFFFF; --org:#F3C9B8; --orgline:#C98B73;
+  --display:"Lilita One","Arial Black",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1530; --card:#19224A; --ink:#EEF2FF; --muted:#A3AED0; --line:#2C3870;
+  --blue:#839BFF; --coral:#FF8D70; --sun:#FFD35E; --good:#4CD38E; --bad:#FF7B8B;
+  --c1:#5CD66A; --c2:#5CD66A; --c3:#6BB2FF; --c4:#6BB2FF; --c5:#C08CFF; --c6:#C08CFF; --c7:#FFC23D; --storm:#A98BFF; --hero1:#24186E; --hero2:#1C5AA8;
+  --sky:#1C2B5A; --sea:#2F6FC0; --earth:#7A5A3A; --grass:#3E8F45; --mount:#5E5246; --cloud:#C9D4F2; --org:#7A4A3E; --orgline:#B07A66;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1530; --card:#19224A; --ink:#EEF2FF; --muted:#A3AED0; --line:#2C3870;
+  --blue:#839BFF; --coral:#FF8D70; --sun:#FFD35E; --good:#4CD38E; --bad:#FF7B8B;
+  --c1:#5CD66A; --c2:#5CD66A; --c3:#6BB2FF; --c4:#6BB2FF; --c5:#C08CFF; --c6:#C08CFF; --c7:#FFC23D; --storm:#A98BFF; --hero1:#24186E; --hero2:#1C5AA8;
+  --sky:#1C2B5A; --sea:#2F6FC0; --earth:#7A5A3A; --grass:#3E8F45; --mount:#5E5246; --cloud:#C9D4F2; --org:#7A4A3E; --orgline:#B07A66;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);font-weight:400!important;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,7vw,44px);font-weight:800}
+h1 span{color:var(--c3)}
+h2{font-size:25px;font-weight:700}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+b.hl{color:var(--mc,var(--blue))}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:var(--blue)}
+
+header{display:flex;flex-direction:column;gap:10px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:22px;padding:16px 16px 18px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)}
+header .home{color:#fff;opacity:.9}
+header h1{color:#fff;letter-spacing:.5px;text-transform:uppercase;font-weight:400}
+header h1 span{color:#FFD23F}
+header p.muted{color:rgba(255,255,255,.85)}
+header .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.rar{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--mc);border-radius:6px;padding:1px 7px;margin-bottom:2px}
+.zone{font-size:13px;font-weight:800;color:var(--mc)}
+.spirit{flex:none;display:block}
+.spirit:not(.locked){animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.coll{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.collgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.collgrid div{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;color:var(--muted);line-height:1.2}
+.collgrid svg{width:100%;max-width:48px;height:auto}
+.guide{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--mc) 10%,transparent);border-radius:14px;padding:8px 12px}
+.guide p{font-size:15px}
+@media (prefers-reduced-motion:reduce){.spirit{animation:none!important}}
+.xpbar{display:flex;align-items:center;gap:10px}
+.xpbar .lvl{flex:none;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#FFD23F,#F29F05);color:#3A2400;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);line-height:1}
+.xpbar .lvl small{font-family:var(--body);font-size:10px;font-weight:800;text-transform:uppercase}
+.xpbar .lvl b{font-size:24px;font-weight:400}
+.xpbar .progress{flex:1;height:14px}
+.xpbar .progress i{background:linear-gradient(90deg,#2F8CF0,#8E3FD6)}
+.home{font-weight:800;text-decoration:none;font-size:15px}
+.headrow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.headrow p{flex:1;min-width:200px}
+.btn{border:0;border-radius:999px;padding:12px 20px;min-height:48px;font-weight:800;background:var(--blue);color:#fff}
+.btn.small{padding:7px 14px;min-height:38px;font-size:14px}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.coral{background:var(--coral)}
+.btn.good{background:var(--good)}
+.btn.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn.mc{background:var(--mc)}
+.btn:disabled{opacity:.45;cursor:default}
+
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+.timer .clock{font-family:var(--display);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;min-width:84px}
+.timer .lbl{flex:1;min-width:150px;font-size:14px;color:var(--muted)}
+.timer.break{border-color:var(--good)}
+.timer.break .clock{color:var(--good)}
+
+nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);border-radius:18px;padding:6px;border:2px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav.tabs button{border:0;background:transparent;border-radius:13px;padding:10px 4px;min-height:52px;font-weight:800;font-size:15px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button small{font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+nav.tabs button[aria-selected="true"]{background:var(--storm);color:#fff}
+nav.tabs .badge{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;margin-left:2px}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* Mapa de misiones */
+.topic{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 -6px}
+.mcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:0;border-left:8px solid var(--mc);border-radius:18px;padding:14px 16px;min-height:76px}
+.mcard .num{flex:none;width:46px;height:46px;border-radius:12px;transform:rotate(-4deg);background:var(--mc);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:24px}
+.mcard .mt{flex:1;min-width:0}
+.mcard .mt h3{font-size:19px}
+.mcard .mt p{font-size:14px;color:var(--muted)}
+.mcard .st{flex:none;font-size:13px;font-weight:800;color:var(--muted);text-align:center;min-width:56px}
+.mcard .st.done{color:var(--good)}
+.progressall{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--coral);width:0;transition:width .3s}
+
+/* Vista de misión */
+.mhead{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:20px;padding:16px;border-top:8px solid var(--mc)}
+.mhead .kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mc)}
+.sec{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.pill{align-self:flex-start;background:var(--mc);color:#fff;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+.note{font-size:15px;background:color-mix(in srgb,var(--sun) 24%,transparent);border-radius:12px;padding:10px 12px}
+.trick{font-size:15px;background:color-mix(in srgb,var(--mc) 14%,transparent);border-radius:12px;padding:10px 12px}
+
+.states{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.state{border:2px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.state .emo{font-size:40px;line-height:1.1}
+.state b{font-family:var(--display);font-size:18px;color:var(--mc)}
+.state span{font-size:13px;color:var(--muted);line-height:1.35}
+
+.ladder{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:4px;text-align:center}
+.ladder .box{border:2px solid var(--line);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center}
+.ladder .box .emo{font-size:30px;line-height:1.1}
+.ladder .box b{font-size:14px}
+.ladder .arr{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800}
+.ladder .arr .hot{color:var(--c2)}
+.ladder .arr .cold{color:var(--c1)}
+
+.flow{display:flex;flex-direction:column;gap:6px}
+.flow .fstep{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.flow .fstep .emo{font-size:30px;flex:none;width:40px;text-align:center}
+.flow .down{text-align:center;color:var(--mc);font-weight:800;line-height:1}
+
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tile{border:2px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.tile .emo{font-size:30px}
+.tile b{font-family:var(--display);font-size:18px;color:var(--mc)}
+.tile span{font-size:14px;color:var(--muted);line-height:1.35}
+
+.chiplist{display:flex;flex-wrap:wrap;gap:6px}
+.chiplist span{border:2px solid var(--mc);border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+.checks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--good);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+
+/* Ciclo del agua */
+.svgbox{width:100%;border-radius:16px;overflow:hidden;background:var(--sky)}
+.svgbox svg{display:block;width:100%;height:auto}
+.hot circle.nb{cursor:pointer}
+.stagebtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stagebtn{border:2px solid var(--line);background:transparent;border-radius:14px;padding:10px 8px;min-height:48px;font-weight:800;font-size:15px;text-align:left;display:flex;gap:8px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.stagebtn i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--mc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.stagebtn[aria-pressed="true"]{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.infobox{border-left:6px solid var(--mc);background:color-mix(in srgb,var(--mc) 10%,transparent);border-radius:12px;padding:10px 12px;min-height:72px}
+
+/* Sistema digestivo */
+.body2{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:12px;align-items:start}
+.body2 svg{width:100%;height:auto;display:block}
+.org{fill:var(--org);stroke:var(--orgline);stroke-width:2;transition:fill .2s,stroke .2s}
+.orgl{fill:none;stroke:var(--org);stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.org.on{fill:var(--mc);stroke:var(--mc)}
+.orgl.on{stroke:var(--mc)}
+.org.help{fill:color-mix(in srgb,var(--sun) 55%,var(--org))}
+.station{display:flex;flex-direction:column;gap:6px}
+.station .lap{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.station h3{color:var(--mc)}
+.station .row{justify-content:flex-start}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.team .tile b{color:var(--c2)}
+
+/* Ejemplo resuelto */
+.wq{font-weight:800;font-size:18px}
+.wsteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.wsteps li{display:flex;gap:10px;align-items:flex-start;animation:pop .35s ease}
+.wsteps li i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--mc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.wsteps li.final{font-weight:800}
+.wsteps li.final i{background:var(--good)}
+
+/* Preguntas */
+.qcard{background:var(--card);border-radius:20px;padding:18px 16px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--mc,var(--blue))}
+.qcard .count{font-size:13px;color:var(--muted);font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.qcard .qt{font-size:19px;font-weight:800;line-height:1.35}
+.qcard .qt .blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--mc);height:1em;vertical-align:baseline}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:3px solid var(--line);background:transparent;border-radius:16px;padding:12px 14px;min-height:54px;font-size:17px;font-weight:800;text-align:left}
+.opt.sel{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfrow .opt{text-align:center}
+.typein{display:flex;gap:8px}
+.typein input{flex:1;min-width:0;font:inherit;font-size:19px;font-weight:800;padding:10px 14px;min-height:54px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink)}
+.ordline{display:flex;flex-direction:column;gap:6px}
+.ordslot{display:flex;align-items:center;gap:10px;border:2px dashed var(--line);border-radius:14px;padding:8px 12px;min-height:48px;font-weight:800}
+.ordslot i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:15px}
+.ordslot.fill{border-style:solid;border-color:var(--mc)}
+.ordslot.fill i{background:var(--mc);color:#fff}
+.ordslot.ok{border-color:var(--good)} .ordslot.ok i{background:var(--good)}
+.ordslot.no{border-color:var(--bad)} .ordslot.no i{background:var(--bad)}
+.ordpool{display:flex;flex-wrap:wrap;gap:8px}
+.ordpool button{border:3px solid var(--mc);background:transparent;border-radius:999px;padding:10px 16px;min-height:48px;font-weight:800}
+.fb{border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fb.ok{background:color-mix(in srgb,var(--good) 16%,transparent)}
+.fb.no{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fb .ft{font-family:var(--display);font-size:22px;font-weight:800}
+.fb.ok .ft{color:var(--good)} .fb.no .ft{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.endcard{background:var(--card);border-radius:20px;padding:24px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;border-top:8px solid var(--mc,var(--blue))}
+.endcard .medal{font-size:64px;line-height:1}
+.endcard .row{justify-content:center}
+.review{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%}
+.ritem{border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.ritem.ok{border-color:color-mix(in srgb,var(--good) 60%,var(--line))}
+.ritem.no{border-color:color-mix(in srgb,var(--bad) 60%,var(--line))}
+.ritem .rq{font-weight:800}
+.ritem .ra.ok{color:var(--good);font-weight:800}
+.ritem .ra.no{color:var(--bad);font-weight:800}
+.empty{background:var(--card);border-radius:20px;padding:24px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.jump{animation:jump .5s ease}
+@keyframes jump{0%{transform:translateY(0)}40%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.jump,.wsteps li{animation:none}.progress i,.org,.orgl{transition:none}}
+@media (max-width:420px){.states .state span{font-size:12px}.body2{grid-template-columns:110px 1fr}}
+
+.opts.cols3{display:grid;grid-template-columns:repeat(3,1fr)}
+.opts.cols3 .opt{text-align:center;font-size:28px;font-family:var(--display);padding:8px}
+.opts.cols2{display:grid;grid-template-columns:repeat(2,1fr)}
+.qimg{display:flex;justify-content:center}
+.qimg svg{max-width:240px;width:100%;height:auto}
+.bignum{font-family:var(--display);font-size:clamp(26px,8vw,36px);text-align:center;letter-spacing:1px;background:var(--bg);border-radius:14px;padding:10px;font-variant-numeric:tabular-nums}
+.cmpbox{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.cmpbox div{background:var(--bg);border-radius:14px;padding:10px 6px;font-weight:800;font-size:17px;line-height:1.3}
+.cmpbox span{font-family:var(--display);font-size:30px;color:var(--mc)}
+.ptable{width:100%;border-collapse:collapse;font-size:16px}
+.ptable td{padding:7px 10px;border-bottom:2px solid var(--line)}
+.ptable td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.proc{font-family:ui-monospace,Menlo,monospace;background:var(--bg);border-radius:10px;padding:8px 10px;white-space:pre;overflow-x:auto;font-size:15px;line-height:1.4;margin:4px 0}
+.steps{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.weak{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border-left:8px solid var(--mc)}
+.weak .wh{display:flex;gap:12px;align-items:center}
+.cycle{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:800;font-size:14px}
+.cycle span{background:var(--bg);border-radius:999px;padding:4px 10px}
+.cycle span.on{background:var(--storm);color:#fff}
+.vtable{width:100%;border-collapse:collapse;font-size:15px}
+.vtable th,.vtable td{border:2px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.vtable th{background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.rosa svg{max-width:260px;margin:0 auto;display:block;width:100%;height:auto}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="./">← Todas las materias</a>
+    <h1>Isla <span>Mates</span></h1>
+    <div class="headrow"><p class="muted">Matemáticas · 1er período. Aterriza en las 7 zonas, gana XP y después juega la partida final.</p>
+    <button class="btn ghost small" id="resetAll">Reiniciar todo</button></div>
+  </header>
+
+  <div class="timer" id="timer">
+    <div class="clock" id="clock">10:00</div>
+    <div class="lbl" id="timerLbl">Partida de estudio de 10 minutos. Al terminar, 3 de descanso.</div>
+    <button class="btn" id="timerBtn">Empezar partida</button>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="misiones" aria-selected="true">Mapa<small>zonas</small></button>
+    <button role="tab" data-tab="simulacro" aria-selected="false">Simulacro<small>partida final</small></button>
+    <button role="tab" data-tab="repaso" aria-selected="false"><span>Repaso<span class="badge" id="badge" hidden>0</span></span><small>reaparecer</small></button>
+  </nav>
+
+  <section id="tab-misiones" class="stack"></section>
+  <section id="tab-simulacro" class="stack" hidden></section>
+  <section id="tab-repaso" class="stack" hidden></section>
+</div>
+<script>
+const D=(function(){
+/* ---------- Herramientas de números ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const U=['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+const DEC=['','diez','veinte','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+const CEN=['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+function w99(n){ if(n<30) return U[n]; const t=Math.floor(n/10),u=n%10; return DEC[t]+(u?' y '+U[u]:''); }
+function w999(n){ if(n===100) return 'cien'; const h=Math.floor(n/100), r=n%100; return [h?CEN[h]:'', r?w99(r):''].filter(Boolean).join(' '); }
+const apoc=s=>s.replace(/veintiuno$/,'veintiún').replace(/uno$/,'un');
+function words(n){ if(n===0) return 'cero'; const m=Math.floor(n/1e6), k=Math.floor(n/1000)%1000, u=n%1000, p=[];
+  if(m) p.push(m===1?'un millón':apoc(w999(m))+' millones'); if(k) p.push(k===1?'mil':apoc(w999(k))+' mil'); if(u) p.push(w999(u)); return p.join(' '); }
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const sp=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const th=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const $$=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function randNum(dmin,dmax){ const d=R(dmin,dmax); let s=String(R(1,9)); for(let i=1;i<d;i++) s+=Math.random()<0.3?'0':String(R(0,9)); return +s; }
+const PLACE=['unidades','decenas','centenas','unidades de millar','decenas de millar','centenas de millar','unidades de millón','decenas de millón','centenas de millón'];
+function groups(n){ const s=String(n), g=[]; for(let i=s.length;i>0;i-=3) g.unshift(s.slice(Math.max(0,i-3),i)); return g; }
+function wordsSteps(n){
+  const g=groups(n), names=g.length===3?['millones','mil','']:g.length===2?['mil','']:[''], st=[];
+  st.push(`Separa en grupos de 3 cifras desde la derecha: <b>${g.join(' | ')}</b>.`);
+  g.forEach((x,i)=>{ const v=+x, nm=names[i];
+    if(v===0) st.push(`El grupo <b>${x}</b> son puros ceros: no se dice nada.`);
+    else if(nm==='millones') st.push(`<b>${x}</b> va con "millones": ${v===1?'un millón':apoc(w999(v))+' millones'}.`);
+    else if(nm==='mil') st.push(`<b>${x}</b> va con "mil": ${v===1?'mil':apoc(w999(v))+' mil'}.`);
+    else st.push(`El último grupo <b>${x}</b> se lee: ${w999(v)}.`); });
+  return st;
+}
+const ol=a=>`<ol class="steps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+const proc=s=>`<div class="proc">${s}</div>`;
+function colAdd(nums,op){ const w=Math.max(...nums.map(n=>sp(n).length))+2; const res=op==='+'?nums.reduce((a,b)=>a+b,0):nums[0]-nums.slice(1).reduce((a,b)=>a+b,0);
+  const lines=nums.map((n,i)=>(i===0?'  ':op+' ')+sp(n).padStart(w-2)); return lines.join('\n')+'\n'+'-'.repeat(w)+'\n  '+sp(res).padStart(w-2); }
+function swapDigits(n){ const s=String(n).split(''); for(let t=0;t<20;t++){ const i=R(0,s.length-2); if(s[i]!==s[i+1]&&!(i===0&&s[i+1]==='0')){ [s[i],s[i+1]]=[s[i+1],s[i]]; return +s.join(''); } } return n+R(1,9)*10; }
+function changeDigit(n){ const s=String(n).split(''); const i=R(1,s.length-1); let d; do{d=String(R(0,9));}while(d===s[i]); s[i]=d; return +s.join(''); }
+function distinct(n,cands,k){ const out=[]; for(const c of shuffle(cands)){ if(c!==n&&c>0&&!out.includes(c)) out.push(c); if(out.length===k) break; } while(out.length<k){ const c=changeDigit(n); if(c!==n&&!out.includes(c)) out.push(c); } return out; }
+const bignum=t=>`<div class="bignum">${t}</div>`;
+
+/* ---------- Triángulos ---------- */
+function triSVG(kind,labels){
+  const P={equi:[[20,150],[180,150],[100,12]],iso:[[45,150],[155,150],[100,18]],esc:[[15,150],[195,150],[70,45]],rect:[[40,150],[175,150],[40,35]],acut:[[30,150],[170,150],[115,28]],obt:[[15,150],[195,150],[60,95]]}[kind];
+  const flip=Math.random()<0.5; const pts=P.map(p=>flip?[210-p[0],p[1]]:p);
+  let extra='';
+  if(kind==='rect'){ const [x,y]=pts[0]; const dx=flip?-14:14; extra=`<path d="M${x+dx} ${y} L${x+dx} ${y-14} L${x} ${y-14}" fill="none" stroke="var(--bad)" stroke-width="2.5"/>`; }
+  if(kind==='obt'){ const [x,y]=pts[2]; extra=`<circle cx="${x}" cy="${y}" r="16" fill="none" stroke="var(--bad)" stroke-width="2.5" stroke-dasharray="3 3"/>`; }
+  let lab='';
+  if(labels){ const mids=[[pts[0],pts[1]],[pts[1],pts[2]],[pts[2],pts[0]]]; lab=mids.map((m,i)=>{ let x=(m[0][0]+m[1][0])/2, y=(m[0][1]+m[1][1])/2; if(i===0) y+=18; else x+= (x<105?-22:22); return `<text x="${x}" y="${y}" font-size="13" font-weight="800" text-anchor="middle" fill="currentColor">${labels[i]}</text>`; }).join(''); }
+  return `<div class="qimg"><svg viewBox="-20 0 250 175"><polygon points="${pts.map(p=>p.join(',')).join(' ')}" fill="var(--mc)" fill-opacity=".22" stroke="var(--mc)" stroke-width="3"/>${extra}${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--bad)"/>`).join('')}${lab}</svg></div>`;
+}
+
+/* ---------- Generadores de ejercicios ---------- */
+const ITEMS=[['una mochila',250,690],['una gorra',95,260],['unos tenis',480,1290],['una botella de agua',18,45],['un control',390,1150],['unos audífonos',180,760],['una sudadera',320,880],['una pelota',65,240],['un libro de aventuras',120,350],['una lámpara',85,330]];
+const FRUTAS=['Jitomate','Sandía','Aguacate','Mango','Lechuga','Uvas','Chile','Pera','Zanahoria','Plátano','Fresa','Manzana'];
+const JUGUETES=['Pelota','Osito','Avión','Patines','Patineta','Control','Cohete','Robot','Yoyo','Rompecabezas'];
+const GEN={
+ w1(){ const n=randNum(4,7); const ds=distinct(n,[swapDigits(n),changeDigit(n),n%10===0?n/10:n*10,n%1000===0?n/1000:n],2);
+   return {t:'mc',q:'¿Cómo se escribe con letra este número?',img:bignum(th(n)),o:[n,...ds].map(x=>cap(words(x))),a:0,why:ol(wordsSteps(n))+`<p>Respuesta: <b>${cap(words(n))}</b>.</p>`}; },
+ w2(){ const n=randNum(4,7);
+   return {t:'num',q:`Escribe con número: <b>"${cap(words(n))}"</b>`,a:n,why:ol(['Busca las palabras "millones" y "mil": separan los grupos.',...wordsSteps(n).slice(1),`Cada grupo después de "mil" o "millones" lleva <b>3 cifras</b>. Si faltan, se rellenan con ceros.`])+`<p>Respuesta: <b>${th(n)}</b>.</p>`}; },
+ c1(){
+   const kind=pick(['swap','tiny','count','eq','swap','tiny']); let a=randNum(6,7), b;
+   if(kind==='swap') b=swapDigits(a); else if(kind==='tiny'){ b=a+pick([-1,1])*R(1,40); if(b<=0) b=a+7; } else if(kind==='count'){ a=R(100,999)*1000; b=Math.random()<0.5?a*1000:a/1000*100; } else b=a;
+   if(Math.random()<0.5) [a,b]=[b,a];
+   const showA=(kind==='eq'||Math.random()<0.3)?cap(words(a)):th(a), showB=kind==='eq'?th(b):(Math.random()<0.3&&showA.match(/\d/)?cap(words(b)):th(b));
+   const sign=a>b?'>':a<b?'<':'=', idx=['>','<','='].indexOf(sign);
+   const st=[], la=String(a).length, lb=String(b).length;
+   if(showA.match(/[a-z]/)||showB.match(/[a-z]/)) st.push(`Primero escribe los dos con número: <b>${th(a)}</b> y <b>${th(b)}</b>.`);
+   if(la!==lb) st.push(`Cuenta las cifras: ${th(a)} tiene <b>${la}</b> y ${th(b)} tiene <b>${lb}</b>. ¡El que tiene más cifras es el mayor!`);
+   else if(a===b) st.push('Tienen las mismas cifras y todas son iguales: son <b>iguales</b>.');
+   else { const sa=String(a), sb=String(b); let i=0; while(sa[i]===sb[i]) i++;
+     st.push(`Los dos tienen ${la} cifras. Compara de izquierda a derecha.`);
+     st.push(`La primera cifra diferente está en las <b>${PLACE[la-1-i]}</b>: <b>${sa[i]}</b> contra <b>${sb[i]}</b>.`); }
+   st.push(`Por eso: ${th(a)} <b>${sign}</b> ${th(b)}. ${sign==='>'?'(es mayor que)':sign==='<'?'(es menor que)':'(es igual a)'}`);
+   return {t:'mc',cols:3,keep:true,q:'¿Qué signo va en medio?',img:`<div class="cmpbox"><div>${showA}</div><span>?</span><div>${showB}</div></div>`,o:['>','<','='],a:idx,why:ol(st)}; },
+ n1(){ const n=randNum(5,6); const s=String(n), terms=[];
+   s.split('').forEach((d,i)=>{ if(d!=='0') terms.push([+d,s.length-1-i]); });
+   const str=t=>t.map(([d,p])=>th(d*10**p)).join(' + ');
+   const bad=()=>{ const t=terms.map(x=>x.slice()); const k=R(0,t.length-1); t[k][1]+=t[k][1]>0&&Math.random()<0.5?-1:1; return str(t); };
+   let o=[str(terms)]; for(let g=0;g<20&&o.length<3;g++){ const b=bad(); if(!o.includes(b)) o.push(b); }
+   if(o.length<3) o.push(str(terms)+' + 0');
+   return {t:'mc',q:'¿Cuál es la notación desarrollada de este número?',img:bignum(th(n)),o,a:0,why:ol([...terms.map(([d,p])=>`El <b>${d}</b> está en las ${PLACE[p]}: vale <b>${th(d*10**p)}</b>.`),'Los ceros no se escriben.'])+`<p>Respuesta: <b>${str(terms)}</b></p>`}; },
+ n2(){ const n=randNum(5,6); const s=String(n), terms=[]; s.split('').forEach((d,i)=>{ if(d!=='0') terms.push(+d*10**(s.length-1-i)); });
+   return {t:'num',q:`¿Qué número es? <b>${terms.map(th).join(' + ')}</b>`,a:n,why:ol(['Acomoda cada valor en su lugar y suma:',proc(colAdd(terms,'+')),'Donde no hay valor, va un cero.'])+`<p>Respuesta: <b>${th(n)}</b></p>`}; },
+ n3(){ let n, s, i; do{ n=randNum(5,7); s=String(n); i=R(0,s.length-2); }while(s[i]==='0');
+   const d=+s[i], p=s.length-1-i, v=d*10**p; const o=[v, v/10, v*10].map(th);
+   return {t:'mc',q:`En el número <b>${th(n)}</b>, ¿cuánto vale el <b>${d}</b> que está en ${PLACE[p]==='unidades'?'las unidades':'las '+PLACE[p]}?`,o,a:0,why:ol([`Cuenta los lugares desde la derecha: unidades, decenas, centenas, unidades de millar…`,`El ${d} está en las <b>${PLACE[p]}</b>, así que vale <b>${th(v)}</b>.`])}; },
+ p_suma(){ const it=shuffle(ITEMS).slice(0,3).map(x=>[x[0],R(x[1],x[2])]); const tot=it.reduce((a,b)=>a+b[1],0);
+   return {t:'num',money:true,q:`En la tienda de la isla compras ${it[0][0]} de ${$$(it[0][1])}, ${it[1][0]} de ${$$(it[1][1])} y ${it[2][0]} de ${$$(it[2][1])}. ¿Cuánto pagas en total?`,a:tot,
+     why:ol(['"En total" significa <b>juntar</b>: es una <b>suma</b>.','Acomoda las cifras: unidades bajo unidades, decenas bajo decenas…',proc(colAdd(it.map(x=>x[1]),'+'))])+`<p>Respuesta: <b>${$$(tot)}</b></p>`}; },
+ p_suma2(){ const d=[R(120,980),R(120,980),R(120,980)]; const tot=d[0]+d[1]+d[2];
+   return {t:'num',q:`Tu escuadrón juntó monedas durante 3 días: ${th(d[0])} el lunes, ${th(d[1])} el martes y ${th(d[2])} el miércoles. ¿Cuántas monedas juntaron?`,a:tot,
+     why:ol(['Juntar todo es una <b>suma</b>.',proc(colAdd(d,'+'))])+`<p>Respuesta: <b>${th(tot)}</b> monedas.</p>`}; },
+ p_resta(){ const it=shuffle(ITEMS).slice(0,2).map(x=>[x[0],R(x[1],x[2])]); const s=it[0][1]+it[1][1]; const B=Math.ceil((s+50)/500)*500; const r=B-s;
+   return {t:'num',money:true,q:`Tienes ${$$(B)}. Compras ${it[0][0]} de ${$$(it[0][1])} y ${it[1][0]} de ${$$(it[1][1])}. ¿Cuánto dinero te sobra?`,a:r,
+     why:ol(['Paso 1: suma lo que gastas.',proc(colAdd([it[0][1],it[1][1]],'+')),'Paso 2: "¿cuánto te sobra?" es una <b>resta</b>: lo que tienes menos lo que gastas.',proc(colAdd([B,s],'-'))])+`<p>Respuesta: te sobran <b>${$$(r)}</b></p>`}; },
+ p_dif(){ let a=R(2000,9800), b=R(1500,9800); if(a<b) [a,b]=[b,a]; if(a===b) a+=137;
+   return {t:'num',q:`Tu escuadrón tiene ${th(a)} puntos y el escuadrón rival tiene ${th(b)}. ¿Cuántos puntos más tiene tu escuadrón?`,a:a-b,
+     why:ol(['"¿Cuántos más?" es comparar: se resuelve con una <b>resta</b> (el mayor menos el menor).',proc(colAdd([a,b],'-'))])+`<p>Respuesta: <b>${th(a-b)}</b> puntos más.</p>`}; },
+ p_mult(){ const v=R(0,2);
+   if(v===0){ const n=R(6,16), k=R(45,250); return {t:'num',q:`En la tienda hay ${n} cofres y cada uno trae ${k} monedas. ¿Cuántas monedas hay en total?`,a:n*k,why:ol([`Es el mismo número (${k}) muchas veces (${n}): es una <b>multiplicación</b>.`,`${k} × ${n} = <b>${th(n*k)}</b>`,n>=10?`Truco: ${k} × 10 = ${th(k*10)} y ${k} × ${n-10} = ${th(k*(n-10))}; luego suma: ${th(k*10)} + ${th(k*(n-10))} = ${th(n*k)}.`:`Puedes comprobarlo sumando ${k} ${n} veces.`])}; }
+   if(v===1){ const n=pick([6,8,10,12,15,20,24]), p=R(9,98)*10; return {t:'num',money:true,q:`Una bicicleta se paga en ${n} pagos de ${$$(p)}. ¿Cuánto cuesta en total?`,a:n*p,why:ol([`${n} pagos iguales de ${$$(p)}: es una <b>multiplicación</b>.`,`${$$(p)} × ${n} = <b>${$$(n*p)}</b>`,n>=10?`Truco: ${th(p)} × 10 = ${th(p*10)} y ${th(p)} × ${n-10} = ${th(p*(n-10))}; suma: ${th(n*p)}.`:''].filter(Boolean))}; }
+   const f=R(3,9), s=12; return {t:'num',q:`En el estadio de la isla hay ${f} filas y cada fila tiene ${s} asientos. ¿Cuántos asientos hay en total?`,a:f*s,why:ol([`Filas × asientos por fila: <b>multiplicación</b>.`,`${f} × ${s} = <b>${f*s}</b>`])}; },
+ p_div(){ const v=R(0,1);
+   if(v===0){ const n=pick([3,4,5,6,8,10,12]), p=R(15,95)*10, T=n*p; return {t:'num',money:true,q:`Quieres pagar unos tenis de ${$$(T)} en ${n} pagos iguales. ¿De cuánto es cada pago?`,a:p,why:ol([`Repartir en partes iguales es una <b>división</b>: ${$$(T)} ÷ ${n}.`,`Piensa: ¿qué número multiplicado por ${n} da ${th(T)}?`,`${th(T)} ÷ ${n} = <b>${th(p)}</b>`,`Comprueba: ${th(p)} × ${n} = ${th(T)} ✓`])}; }
+   const n=pick([3,4,5,6]), k=R(12,240), T=n*k; return {t:'num',q:`Tu escuadrón de ${n} encontró ${th(T)} monedas y las reparte en partes iguales. ¿Cuántas le tocan a cada quien?`,a:k,why:ol([`Repartir en partes iguales: <b>división</b>, ${th(T)} ÷ ${n}.`,`${th(T)} ÷ ${n} = <b>${th(k)}</b>`,`Comprueba: ${th(k)} × ${n} = ${th(T)} ✓`])}; },
+ p_comb(){ const v=R(0,2);
+   if(v===0){ const n=pick([10,12,20]), p=R(50,110)*10, tot=n*p, c=tot-R(3,15)*100; return {t:'num',money:true,q:`Una consola cuesta ${$$(c)} de contado, o ${n} pagos de ${$$(p)}. ¿Cuánto más pagas si la compras en pagos?`,a:tot-c,
+     why:ol([`Paso 1: total en pagos = ${$$(p)} × ${n} = <b>${$$(tot)}</b> (multiplicación).`,'Paso 2: "¿cuánto más?" es una resta:',proc(colAdd([tot,c],'-'))])+`<p>Respuesta: <b>${$$(tot-c)}</b> más.</p>`}; }
+   if(v===1){ const f=R(2,8), p=pick([59,110,167,180,250,380]), seats=f*12, tot=seats*p; return {t:'num',money:true,q:`En el teatro, ${f} filas de 12 asientos tienen boletos de ${$$(p)}. Si se venden todos, ¿cuánto dinero se junta?`,a:tot,
+     why:ol([`Paso 1: asientos = ${f} × 12 = <b>${seats}</b>.`,`Paso 2: dinero = ${seats} × ${$$(p)} = <b>${$$(tot)}</b>.`])}; }
+   const d=pick([15,18,19,23]), n=R(2,5), cafe=14, combo=d+cafe; return {t:'num',money:true,q:`Una dona cuesta ${$$(d)} y con ${$$(cafe)} más te llevas un café (combo). Compras ${n} combos. ¿Cuánto pagas?`,a:combo*n,
+     why:ol([`Paso 1: un combo = ${$$(d)} + ${$$(cafe)} = <b>${$$(combo)}</b> (suma).`,`Paso 2: ${n} combos = ${$$(combo)} × ${n} = <b>${$$(combo*n)}</b> (multiplicación).`])}; },
+ a_tabla(){
+   const fruit=Math.random()<0.5; const names=shuffle(fruit?FRUTAS:JUGUETES).slice(0,5);
+   const prices=[]; while(prices.length<5){ const p=fruit?R(14,89):R(30,950); if(!prices.includes(p)) prices.push(p); }
+   const rows=names.map((n,i)=>[n,prices[i]]); const unit=fruit?' el kg':'';
+   const table=`<table class="ptable">${rows.map(r=>`<tr><td>${r[0]}</td><td>${$$(r[1])}${unit}</td></tr>`).join('')}</table>`;
+   const mx=rows.reduce((a,b)=>b[1]>a[1]?b:a), mn=rows.reduce((a,b)=>b[1]<a[1]?b:a);
+   const v=R(0,4);
+   if(v<=1){ const target=v===0?mx:mn; const others=shuffle(rows.filter(r=>r!==target)).slice(0,2);
+     return {t:'mc',q:`Observa la tabla. ¿Cuál es ${fruit?'el producto':'el juguete'} más ${v===0?'caro':'barato'}?`,img:table,o:[target[0],...others.map(r=>r[0])],a:0,why:ol([`Revisa todos los precios y compáralos.`,`El más ${v===0?'caro (el mayor)':'barato (el menor)'} es <b>${target[0]}</b> con ${$$(target[1])}.`])}; }
+   const [A,B,C]=shuffle(rows);
+   if(v===2){ const ka=fruit?R(2,4):R(2,3), kb=fruit?R(2,5):1, tot=A[1]*ka+B[1]*kb;
+     return {t:'num',money:true,q:`Observa la tabla. ¿Cuánto pagas por ${ka} ${fruit?'kg':''} de ${A[0]} y ${kb} ${fruit?'kg':''} de ${B[0]}?`.replace(/\s+/g,' '),img:table,a:tot,
+       why:ol([`${A[0]}: ${$$(A[1])} × ${ka} = ${$$(A[1]*ka)}`,`${B[0]}: ${$$(B[1])} × ${kb} = ${$$(B[1]*kb)}`,`Suma: ${$$(A[1]*ka)} + ${$$(B[1]*kb)} = <b>${$$(tot)}</b>`])}; }
+   if(v===3){ const s=A[1]+B[1]+C[1], have=Math.ceil((s+20)/100)*100;
+     return {t:'num',money:true,q:`Observa la tabla. Tienes ${$$(have)} y compras ${fruit?'1 kg de ':''}${A[0]}, ${B[0]} y ${C[0]}. ¿Cuánto te sobra?`,img:table,a:have-s,
+       why:ol([`Paso 1: suma lo que compras: ${$$(A[1])} + ${$$(B[1])} + ${$$(C[1])} = ${$$(s)}.`,`Paso 2: resta: ${$$(have)} − ${$$(s)} = <b>${$$(have-s)}</b>.`])}; }
+   const [hi,lo]=A[1]>B[1]?[A,B]:[B,A];
+   return {t:'num',money:true,q:`Observa la tabla. ¿Cuánto más cuesta ${hi[0]} que ${lo[0]}?`,img:table,a:hi[1]-lo[1],why:ol([`"¿Cuánto más?" es una resta: el mayor menos el menor.`,`${$$(hi[1])} − ${$$(lo[1])} = <b>${$$(hi[1]-lo[1])}</b>`])}; },
+ t_lados(){ const k=pick(['equi','iso','esc']); const a=R(3,9); let lab;
+   if(k==='equi') lab=[a,a,a]; else if(k==='iso'){ let b; do{b=R(2,9);}while(b===a); lab=[b,a,a]; } else { let b,c; do{b=R(3,9);c=R(3,9);}while(b===a||c===a||b===c); lab=[a,b,c]; }
+   const names={equi:'Equilátero',iso:'Isósceles',esc:'Escaleno'}; const o=['Equilátero','Isósceles','Escaleno'];
+   return {t:'mc',q:'Fíjate en la medida de los lados. ¿Qué triángulo es?',img:triSVG(k,lab.map(x=>x+' cm')),o,a:o.indexOf(names[k]),keep:true,
+     why:ol([`Sus lados miden ${lab.join(', ')} cm.`,k==='equi'?'Los <b>3 lados son iguales</b>: es <b>equilátero</b>.':k==='iso'?'Tiene <b>2 lados iguales</b> y uno diferente: es <b>isósceles</b>.':'<b>Ningún lado es igual</b>: es <b>escaleno</b>.'])}; },
+ t_ang(){ const k=pick(['rect','acut','obt']); const names={rect:'Rectángulo',acut:'Acutángulo',obt:'Obtusángulo'}; const o=['Acutángulo','Rectángulo','Obtusángulo'];
+   return {t:'mc',q:'Fíjate en sus ángulos. ¿Qué triángulo es?',img:triSVG(k),o,a:o.indexOf(names[k]),keep:true,
+     why:ol([k==='rect'?'Tiene <b>un ángulo recto</b> (como la esquina de un cuaderno, marcada con un cuadrito): es <b>rectángulo</b>.':k==='obt'?'Tiene <b>un ángulo obtuso</b> (más abierto que una esquina): es <b>obtusángulo</b>.':'Sus <b>3 ángulos son agudos</b> (más cerrados que una esquina): es <b>acutángulo</b>.'])}; },
+ t_def(){ return pick([
+   {t:'mc',q:'El punto donde se unen dos líneas se llama…',o:['Vértice','Ángulo','Lado'],a:0,why:'Vértice es el punto en el que se unen dos líneas.'},
+   {t:'mc',q:'El espacio entre dos rectas que se juntan en un vértice se llama…',o:['Ángulo','Vértice','Lado'],a:0,why:'Ángulo es el espacio entre dos rectas que convergen en un vértice.'},
+   {t:'num',q:'¿Cuántos vértices tiene un triángulo?',a:3,why:'Un triángulo tiene 3 lados, 3 vértices y 3 ángulos.'},
+   {t:'num',q:'¿Cuántos ángulos tiene un triángulo?',a:3,why:'Un triángulo tiene 3 ángulos.'},
+   {t:'mc',q:'Un triángulo con sus 3 lados iguales es…',o:['Equilátero','Isósceles','Escaleno'],a:0,keep:true,why:'Equilátero: 3 lados iguales.'},
+   {t:'mc',q:'Un triángulo con 2 lados iguales y uno diferente es…',o:['Equilátero','Isósceles','Escaleno'],a:1,keep:true,why:'Isósceles: 2 lados iguales.'},
+   {t:'mc',q:'Un triángulo sin ningún lado igual es…',o:['Equilátero','Isósceles','Escaleno'],a:2,keep:true,why:'Escaleno: ningún lado igual.'},
+   {t:'mc',q:'Un triángulo con un ángulo recto es…',o:['Acutángulo','Rectángulo','Obtusángulo'],a:1,keep:true,why:'Rectángulo: tiene un ángulo recto.'},
+   {t:'mc',q:'Un triángulo con 3 ángulos agudos es…',o:['Acutángulo','Rectángulo','Obtusángulo'],a:0,keep:true,why:'Acutángulo: 3 ángulos agudos.'},
+   {t:'mc',q:'Un triángulo con un ángulo obtuso es…',o:['Acutángulo','Rectángulo','Obtusángulo'],a:2,keep:true,why:'Obtusángulo: tiene un ángulo obtuso.'},
+   {t:'tf',q:'Un triángulo equilátero también tiene sus 3 ángulos agudos.',a:true,why:'Como en el ejemplo de tu libro: 3 lados iguales y 3 ángulos agudos.'}
+ ]); }
+};
+
+const T1='Escritura de números y comparación de cantidades', T2='Notación desarrollada', T3='Análisis de información y resolución de problemas', T4='El triángulo, ángulos y vértices';
+const MISSIONS=[
+{id:'x1',zone:'Bóveda Cifras',rar:'Poco común',c:'--c1',topic:T1,title:'Escribir y leer números',
+ explain:`<p>Para leer un número grande, <b>sepáralo en grupos de 3 cifras desde la derecha</b>. Cada grupo se lee como un número normal y luego se dice <b>"millones"</b> o <b>"mil"</b>, según el grupo.</p>`,
+ vis:'lector',
+ after:`<p class="trick"><b>Ojo con los ceros:</b> 20 000 es <b>veinte mil</b>, no "dos mil". Y en "cuarenta y seis mil novecientos dos", después de "mil" van <b>3 cifras</b>: 46 902.</p>`,
+ ex:{q:'¿Cómo se escribe con letra 406 018?',steps:['Separa en grupos de 3 desde la derecha: <b>406 | 018</b>.','El primer grupo va con "mil": <b>cuatrocientos seis mil</b>.','El último grupo, 018, se lee <b>dieciocho</b> (el cero no se dice).','Respuesta: <b>cuatrocientos seis mil dieciocho</b>.']},
+ qs:[{gen:'w1'},{gen:'w2'},{gen:'w1'},{gen:'w2'},{gen:'w1'}]},
+{id:'x2',zone:'Duelo de Números',rar:'Poco común',c:'--c2',topic:T1,title:'Comparar cantidades',
+ explain:`<p>Para comparar dos números usamos tres signos:</p>`,
+ vis:'signos',
+ after:`<p class="note"><b>Los 3 pasos del duelo:</b><br>1. Si están con letra, escríbelos con número.<br>2. <b>Cuenta las cifras:</b> el que tiene más cifras gana (es mayor).<br>3. Si tienen las mismas, <b>compara de izquierda a derecha</b>: la primera cifra diferente decide.</p>`,
+ ex:{q:'¿Qué signo va? 647 030 ___ 647 003',steps:['Los dos tienen 6 cifras.','Compara de izquierda a derecha: 6=6, 4=4, 7=7, 0=0…','En las <b>decenas</b>: 3 contra 0. ¡3 es mayor!','Respuesta: 647 030 <b>&gt;</b> 647 003.']},
+ qs:[{gen:'c1'},{gen:'c1'},{gen:'c1'},{gen:'c1'},{gen:'c1'}]},
+{id:'x3',zone:'Torre Valores',rar:'Rara',c:'--c3',topic:T2,title:'Notación desarrollada',
+ explain:`<p>La <b>notación desarrollada</b> es escribir un número como la <b>suma del valor de cada cifra</b>, según el lugar donde está. Los ceros no se escriben.</p>`,
+ vis:'desarrollo',
+ ex:{q:'Escribe en notación desarrollada: 98 001',steps:['El 9 está en las decenas de millar: vale <b>90 000</b>.','El 8 está en las unidades de millar: vale <b>8 000</b>.','Los dos ceros no se escriben. El 1 está en las unidades: vale <b>1</b>.','Respuesta: <b>90 000 + 8 000 + 1</b>.']},
+ qs:[{gen:'n1'},{gen:'n2'},{gen:'n3'},{gen:'n1'},{gen:'n3'}]},
+{id:'x4',zone:'Mercado Suma',rar:'Rara',c:'--c4',topic:T3,title:'Problemas de suma y resta',
+ explain:`<p>Para resolver un problema, sigue la jugada en 4 pasos:</p>`,
+ vis:'pasosprob',
+ ex:{q:'Tienes $500. Compras una gorra de $128 y una botella de $87. ¿Cuánto te sobra?',steps:['<b>Datos:</b> tienes $500, gastas $128 y $87.','<b>Paso 1</b>, suma lo que gastas: 128 + 87 = <b>$215</b>.','<b>Paso 2</b>, "¿cuánto sobra?" es resta: 500 − 215 = <b>$285</b>.','Respuesta: te sobran <b>$285</b>. Comprueba: 285 + 215 = 500 ✓']},
+ qs:[{gen:'p_suma'},{gen:'p_resta'},{gen:'p_dif'},{gen:'p_suma2'},{gen:'p_resta'}]},
+{id:'x5',zone:'Fábrica Multiplica',rar:'Épica',c:'--c5',topic:T3,title:'Problemas de multiplicación y división',
+ explain:`<p><b>Multiplicar</b> es sumar el mismo número muchas veces. <b>Dividir</b> es repartir en partes iguales.</p>`,
+ vis:'multdiv',
+ ex:{q:'Una bicicleta se paga en 12 pagos de $960. ¿Cuánto cuesta en total?',steps:['12 pagos <b>iguales</b>: es una multiplicación, 960 × 12.','Truco: 960 × 10 = 9 600 y 960 × 2 = 1 920.','Suma: 9 600 + 1 920 = <b>11 520</b>.','Respuesta: <b>$11,520</b>.']},
+ qs:[{gen:'p_mult'},{gen:'p_div'},{gen:'p_comb'},{gen:'p_mult'},{gen:'p_div'}]},
+{id:'x6',zone:'Tienda Precios',rar:'Épica',c:'--c6',topic:T3,title:'Analizar información',
+ explain:`<p>Analizar información es <b>leer con calma una tabla o un anuncio</b> y usar sus datos para contestar. Primero <b>busca el dato</b> que necesitas y después decide qué operación hacer.</p>`,
+ vis:'analisis',
+ ex:{q:'Uvas $81 el kg, plátanos $22 el kg, peras $49 el kg. ¿Cuánto pagas por 2 kg de uvas y 3 kg de plátanos?',steps:['Busca los precios: uvas $81, plátanos $22.','Uvas: 81 × 2 = <b>$162</b>.','Plátanos: 22 × 3 = <b>$66</b>.','Suma: 162 + 66 = <b>$228</b>.']},
+ qs:[{gen:'a_tabla'},{gen:'a_tabla'},{gen:'a_tabla'},{gen:'a_tabla'},{gen:'a_tabla'}]},
+{id:'x7',zone:'Pirámide Triángulo',rar:'Legendaria',c:'--c7',topic:T4,title:'El triángulo, ángulos y vértices',
+ explain:`<p><b>Vértice</b> es el punto donde se unen dos líneas. <b>Ángulo</b> es el espacio entre dos rectas que se juntan en un vértice. Un triángulo tiene <b>3 lados, 3 vértices y 3 ángulos</b>.</p>`,
+ vis:'triangulos',
+ ex:{q:'Un triángulo tiene lados de 7, 7 y 4 cm, y sus 3 ángulos son agudos. ¿Cómo se llama?',steps:['<b>Por sus lados:</b> dos miden 7 cm (iguales) y uno 4 cm → <b>isósceles</b>.','<b>Por sus ángulos:</b> los 3 son agudos → <b>acutángulo</b>.','Respuesta: es un triángulo <b>isósceles</b> y <b>acutángulo</b>.']},
+ qs:[{gen:'t_lados'},{gen:'t_ang'},{gen:'t_def'},{gen:'t_lados'},{gen:'t_ang'},{gen:'t_def'}]}
+];
+const SPIRITS={
+ x1:{n:'Cifra',el:'los números',col:'#9BE38A',col2:'#3E9E3A',sym:'🔢',tip:'Cifra te recuerda: separa en grupos de 3 desde la derecha y di "millones" o "mil". ¡Los ceros cuentan!'},
+ x2:{n:'Balanza',el:'las comparaciones',col:'#B8F0A0',col2:'#4FAE3A',sym:'⚖️',tip:'Balanza te recuerda: más cifras = mayor. Si tienen las mismas, la primera cifra diferente decide.'},
+ x3:{n:'Bloque',el:'el valor posicional',col:'#8CC4FF',col2:'#2F6FD6',sym:'🧱',tip:'Bloque te recuerda: cada cifra vale según su lugar. 98 001 = 90 000 + 8 000 + 1.'},
+ x4:{n:'Suma',el:'la suma y la resta',col:'#7FD6FF',col2:'#2A86C7',sym:'➕',tip:'Suma te recuerda: "en total" = sumar; "¿cuánto sobra?" o "¿cuánto más?" = restar.'},
+ x5:{n:'Multi',el:'la multiplicación',col:'#D9A6FF',col2:'#8E3FD6',sym:'✖️',tip:'Multi te recuerda: muchas veces lo mismo = multiplicar; repartir en partes iguales = dividir.'},
+ x6:{n:'Tabla',el:'la información',col:'#FFB3E0',col2:'#C2409A',sym:'📊',tip:'Tabla te recuerda: busca primero el dato en la tabla y luego decide la operación.'},
+ x7:{n:'Prisma',el:'la geometría',col:'#FFD86B',col2:'#D98A00',sym:'🔺',tip:'Prisma te recuerda: por lados = equilátero, isósceles, escaleno; por ángulos = acutángulo, rectángulo, obtusángulo.',leg:true}
+};
+const VIS={
+ lector(){ return {html:`<div class="tile"><b>🔎 Lector de números</b><span>Escribe un número y mira cómo se lee.</span>
+   <form class="typein" id="lf" style="margin-top:8px"><input inputmode="numeric" id="li" value="656292" aria-label="Número"><button class="btn mc">Leer</button></form>
+   <div id="lo" style="margin-top:10px"></div></div>`, wire(el){
+   const show=()=>{ const v=+el.querySelector('#li').value.replace(/\D/g,'').slice(0,9); if(!v){ el.querySelector('#lo').innerHTML=''; return; }
+     const g=groups(v), names=g.length===3?['Millones','Miles','Unidades']:g.length===2?['Miles','Unidades']:['Unidades'];
+     el.querySelector('#lo').innerHTML=`<div class="cmpbox" style="grid-template-columns:repeat(${g.length},1fr)">${g.map((x,i)=>`<div><span class="small muted">${names[i]}</span><br><span style="font-family:var(--display);font-size:26px">${x}</span></div>`).join('')}</div><p style="margin-top:8px;font-weight:800;font-size:18px">${cap(words(v))}</p>`; };
+   el.querySelector('#lf').onsubmit=e=>{e.preventDefault();show();}; show(); }}; },
+ signos(){ return {html:`<div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+   <div class="tile" style="text-align:center"><b style="font-size:34px">&gt;</b><span>mayor que<br>9 &gt; 4</span></div>
+   <div class="tile" style="text-align:center"><b style="font-size:34px">&lt;</b><span>menor que<br>4 &lt; 9</span></div>
+   <div class="tile" style="text-align:center"><b style="font-size:34px">=</b><span>igual a<br>7 = 7</span></div></div>
+   <p class="trick"><b>Truco:</b> el signo es una boca abierta que <b>siempre se come al número más grande</b>. 🐊</p>`}; },
+ desarrollo(){ return {html:`<div class="tile"><b>🧱 Desarma el número</b><span>Toca "Otro número" para practicar.</span><div id="dz" style="margin-top:8px"></div>
+   <div class="row" style="margin-top:8px"><button class="btn mc small" id="dn">Otro número</button></div></div>`, wire(el){
+   const show=()=>{ const n=randNum(5,6), s=String(n); const labels=['CM','DM','UM','C','D','U'].slice(6-s.length);
+     const terms=s.split('').map((d,i)=>[+d,s.length-1-i]).filter(x=>x[0]);
+     el.querySelector('#dz').innerHTML=`<table class="vtable" style="text-align:center"><tr>${labels.map(l=>`<th style="text-align:center">${l}</th>`).join('')}</tr><tr>${s.split('').map(d=>`<td style="font-family:var(--display);font-size:24px;text-align:center">${d}</td>`).join('')}</tr></table>
+       <p style="margin-top:8px;font-weight:800">${th(n)} = ${terms.map(([d,p])=>th(d*10**p)).join(' + ')}</p><p class="small muted">CM centenas de millar · DM decenas de millar · UM unidades de millar · C centenas · D decenas · U unidades</p>`; };
+   el.querySelector('#dn').onclick=show; show(); }}; },
+ pasosprob(){ return {html:`<div class="flow">
+   <div class="fstep"><span class="emo">🔍</span><span><b>1. Datos:</b> lee y subraya los números.</span></div>
+   <div class="fstep"><span class="emo">❓</span><span><b>2. Pregunta:</b> ¿qué te piden?</span></div>
+   <div class="fstep"><span class="emo">⚙️</span><span><b>3. Operación:</b> elige y resuelve acomodando las cifras.</span></div>
+   <div class="fstep"><span class="emo">✅</span><span><b>4. Revisa:</b> ¿tu respuesta tiene sentido?</span></div></div>
+   <div class="tiles" style="margin-top:8px"><div class="tile"><b>➕ Suma</b><span>"en total", "juntos", "cuánto pagas por todo"</span></div>
+   <div class="tile"><b>➖ Resta</b><span>"cuánto sobra", "cambio", "cuánto más", "diferencia"</span></div></div>`}; },
+ multdiv(){ return {html:`<div class="tiles"><div class="tile"><b>✖️ Multiplicación</b><span>"cada uno trae…", "12 pagos de…", "filas de…". Mismo número muchas veces.</span></div>
+   <div class="tile"><b>➗ División</b><span>"repartir en partes iguales", "en cuántos pagos", "a cada uno le toca". </span></div></div>
+   <p class="trick"><b>Truco para multiplicar por 12:</b> multiplica por 10, luego por 2, y suma. <b>Para comprobar una división:</b> multiplica el resultado por el divisor.</p>`}; },
+ analisis(){ return {html:`<table class="ptable"><tr><td>Uvas</td><td>$81 el kg</td></tr><tr><td>Plátanos</td><td>$22 el kg</td></tr><tr><td>Peras</td><td>$49 el kg</td></tr><tr><td>Chiles</td><td>$16 el kg</td></tr></table>
+   <ul class="checks" style="margin-top:10px"><li><b>Más caro:</b> el precio mayor (uvas). <b>Más barato:</b> el menor (chiles).</li><li><b>Varios kilos:</b> multiplica el precio por los kilos.</li><li><b>Varios productos:</b> suma todo.</li><li><b>¿Cuánto sobra?:</b> resta al dinero que tienes.</li></ul>`}; },
+ triangulos(){ const mini=(k)=>triSVG(k).replace('class="qimg"','class="qimg" style="max-width:110px;margin:0 auto"');
+   return {html:`<h3>Por sus lados</h3><div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+   <div class="tile" style="text-align:center">${mini('equi')}<b>Equilátero</b><span>3 lados iguales</span></div>
+   <div class="tile" style="text-align:center">${mini('iso')}<b>Isósceles</b><span>2 lados iguales</span></div>
+   <div class="tile" style="text-align:center">${mini('esc')}<b>Escaleno</b><span>Ningún lado igual</span></div></div>
+   <h3 style="margin-top:8px">Por sus ángulos</h3><div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+   <div class="tile" style="text-align:center">${mini('acut')}<b>Acutángulo</b><span>3 ángulos agudos (cerrados)</span></div>
+   <div class="tile" style="text-align:center">${mini('rect')}<b>Rectángulo</b><span>1 ángulo recto (esquina)</span></div>
+   <div class="tile" style="text-align:center">${mini('obt')}<b>Obtusángulo</b><span>1 ángulo obtuso (abierto)</span></div></div>
+   <p class="small muted">Los puntos rojos son los vértices.</p>`}; }
+};
+const SIM=[
+ {m:'x1',pool:[{gen:'w1'}]},{m:'x1',pool:[{gen:'w2'}]},
+ {m:'x2',pool:[{gen:'c1'}]},{m:'x2',pool:[{gen:'c1'}]},
+ {m:'x3',pool:[{gen:'n1'},{gen:'n2'},{gen:'n3'}]},
+ {m:'x4',pool:[{gen:'p_suma'},{gen:'p_resta'},{gen:'p_dif'},{gen:'p_suma2'}]},
+ {m:'x5',pool:[{gen:'p_mult'},{gen:'p_div'},{gen:'p_comb'}]},
+ {m:'x6',pool:[{gen:'a_tabla'}]},
+ {m:'x7',pool:[{gen:'t_lados'},{gen:'t_ang'}]},
+ {m:'x7',pool:[{gen:'t_def'},{gen:'t_ang'},{gen:'t_lados'}]}
+];
+const D={KEY:'guia-matematicas-p1',MISSIONS,SPIRITS,SIM,VIS,GEN,genNote:'en Matemáticas los números siempre son nuevos'};
+
+return D;})();
+</script>
+<script>
+/* ================= MOTOR COMÚN DE LAS GUÍAS ================= */
+const {MISSIONS,SPIRITS,SIM,KEY}=D; const VIS=D.VIS||{}; const GEN=D.GEN||{};
+const MBY=Object.fromEntries(MISSIONS.map(m=>[m.id,m]));
+const XPQ=100, XPL=1000;
+
+/* ---------- Estado guardado ---------- */
+let S;
+function freshState(){ return {done:{},weak:{},xp:0,lastSim:[],sims:0,best:null,lastScore:null,lastFail:{}}; }
+S=freshState();
+try{ const v=JSON.parse(localStorage.getItem(KEY)||'null'); if(v&&typeof v==='object') S=Object.assign(freshState(),v); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} updBadge(); }
+const lvl=()=>Math.floor(S.xp/XPL)+1;
+const weakList=()=>MISSIONS.filter(m=>S.weak[m.id]);
+function updBadge(){ const b=document.getElementById('badge'); const n=weakList().length; b.textContent=n; b.hidden=!n; }
+function markFail(q){ S.weak[q.m]=true; const a=S.lastFail[q.m]||[]; if(q.id&&!q.id.startsWith('gen:')&&!a.includes(q.id)) a.push(q.id); S.lastFail[q.m]=a.slice(-6); }
+
+/* ---------- Utilidades ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+function typeOk(q,ans){ const n=norm(ans), words=n.split(' ').filter(Boolean);
+  return q.accept.some(k=>{ const kk=norm(k); if(kk.includes(' ')) return n.includes(kk)||lev(n,kk)<=2; const tol=kk.length>=9?2:kk.length>=5?1:0; return words.some(w=>w===kk||(tol&&lev(w,kk)<=tol)); }); }
+const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const money=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function answerText(q){ if(q.t==='mc') return q.o[q.a]; if(q.t==='tf') return q.a?'Verdadero':'Falso'; if(q.t==='type') return q.show; if(q.t==='order') return q.items.join(' → '); if(q.t==='num') return q.money?money(q.a):fmtN(q.a); }
+function escapeHtml(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+let genN=0;
+function realize(q,m){ const r=q.gen?Object.assign({},GEN[q.gen](),{id:'gen:'+q.gen+':'+(genN++)}):Object.assign({},q); r.m=m; return r; }
+function topicPool(m){ const arr=MBY[m].qs.slice(); SIM.filter(s=>s.m===m).forEach(s=>arr.push(...s.pool)); return arr; }
+function pickN(pool,n,exclude){
+  let p=pool.filter(q=>q.gen||!exclude.includes(q.id));
+  const hasGen=p.some(q=>q.gen); if(!hasGen&&p.length<n) p=pool;
+  const statics=shuffle(p.filter(q=>!q.gen)), gens=p.filter(q=>q.gen), out=[];
+  while(out.length<n&&(statics.length||gens.length)){
+    if(gens.length&&(!statics.length||Math.random()<0.5)) out.push(pick(gens)); else out.push(statics.pop());
+  }
+  return out;
+}
+
+/* ---------- Espíritus ---------- */
+function spiritSVG(id,locked,size){
+  const s=SPIRITS[id], g='g'+id+(locked?'l':'')+Math.random().toString(36).slice(2,6);
+  const c1=locked?'#9AA3B8':s.col, c2=locked?'#6B7389':s.col2; size=size||64;
+  return `<svg viewBox="0 0 100 110" width="${size}" height="${size*1.1}" aria-hidden="true" class="spirit${locked?' locked':''}">
+   <defs><radialGradient id="${g}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+   ${locked?'':`<circle cx="50" cy="56" r="44" fill="${c1}" opacity=".25"/>`}
+   <path d="M50 8 C58 22 80 34 80 62 C80 82 66 96 50 96 C34 96 20 82 20 62 C20 46 30 40 36 30 C38 38 42 42 46 42 C44 30 46 18 50 8 Z" fill="url(#${g})" stroke="${c2}" stroke-width="2"/>
+   ${locked?`<text x="50" y="76" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="sans-serif">?</text>`:`
+   <ellipse cx="40" cy="64" rx="6" ry="8" fill="#1B1640"/><ellipse cx="60" cy="64" rx="6" ry="8" fill="#1B1640"/>
+   <circle cx="42" cy="61" r="2.2" fill="#fff"/><circle cx="62" cy="61" r="2.2" fill="#fff"/>
+   <path d="M44 77 Q50 82 56 77" stroke="#1B1640" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+   <circle cx="33" cy="74" r="4" fill="#FF7FA8" opacity=".55"/><circle cx="67" cy="74" r="4" fill="#FF7FA8" opacity=".55"/>
+   <text x="80" y="26" font-size="18" text-anchor="middle">${s.sym}</text>
+   ${s.leg?'<text x="20" y="24" font-size="16" text-anchor="middle">✨</text>':''}`}
+  </svg>`;
+}
+const unlocked=id=>{const d=S.done[id];return d&&d.r>=Math.ceil(d.n*0.7);};
+
+/* ---------- Motor de preguntas ----------
+   mode 'practice': retro inmediata. 'sim': sin retro hasta el final. 'repaso': retro inmediata. */
+function runQuiz(el, qs, opts){
+  let i=0, right=0; const results=[];
+  function render(){
+    if(i>=qs.length){ opts.onDone(right,results); return; }
+    const q=qs[i]; const col=opts.color||(MBY[q.m]?MBY[q.m].c:'--blue');
+    el.style.setProperty('--mc',`var(${opts.mixed?MBY[q.m].c:col})`);
+    let body='';
+    if(q.t==='mc'){ const order=q.keep?q.o.map((t,k)=>k):shuffle(q.o.map((t,k)=>k)); const cls=q.cols?` cols${q.cols}`:''; body=`<div class="opts${cls}">${order.map(k=>`<button class="opt" data-k="${k}">${q.o[k]}</button>`).join('')}</div>`; }
+    else if(q.t==='tf'){ body=`<div class="tfrow"><button class="opt" data-k="1">Verdadero</button><button class="opt" data-k="0">Falso</button></div>`; }
+    else if(q.t==='type'){ body=`<form class="typein"><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí" aria-label="Tu respuesta"><button class="btn mc">Revisar</button></form>`; }
+    else if(q.t==='num'){ body=`<form class="typein">${q.money?'<span style="font-family:var(--display);font-size:28px;align-self:center">$</span>':''}<input inputmode="numeric" autocomplete="off" placeholder="Escribe el número" aria-label="Tu respuesta"><button class="btn mc">Revisar</button></form>`; }
+    else if(q.t==='order'){ body=`<div class="ordline">${q.items.map((_,k)=>`<div class="ordslot" data-k="${k}"><i>${k+1}</i><span></span></div>`).join('')}</div>
+      <p class="small muted">Toca en orden.</p><div class="ordpool">${shuffle(q.items).map(t=>`<button data-t="${escapeHtml(t)}">${t}</button>`).join('')}</div>
+      <div class="row"><button class="btn ghost small" id="oclr">Borrar</button></div>`; }
+    const qtext=q.q.replace('___','<span class="blank"></span>');
+    el.innerHTML=`<div class="qcard"><div class="count">${opts.label||'Pregunta'} ${i+1} de ${qs.length}</div>
+      ${q.t==='tf'?'<p class="small muted" style="margin-bottom:-8px">¿Verdadero o falso?</p>':''}
+      <p class="qt">${qtext}</p>${q.img?`<div class="qimgwrap">${q.img}</div>`:''}${body}<div id="fbx"></div></div>`;
+    const done=(ok,given)=>{
+      results.push({q,ok,given}); if(ok) right++;
+      if(opts.mode!=='sim'){ if(ok) S.xp+=XPQ; else markFail(q); save(); }
+      const fbx=el.querySelector('#fbx');
+      if(opts.mode!=='sim'){
+        fbx.innerHTML=`<div class="fb ${ok?'ok':'no'}"><span class="ft ${ok?'jump':''}">${ok?'¡Correcto! +'+XPQ+' XP':'¡Casi! Reaparece y sigue 💪'}</span>
+          ${ok?(q.t==='type'?`<span>Se escribe: <b>${q.show}</b></span>`:''):`<span>La respuesta es: <b>${answerText(q)}</b></span>`}
+          <div>${q.why}</div></div>`;
+      }
+      fbx.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="btn mc" id="nx">${i===qs.length-1?(opts.mode==='sim'?'Ver resultados':'Terminar'):'Siguiente →'}</button></div>`);
+      const nx=fbx.querySelector('#nx'); nx.onclick=()=>{i++;render();window.scrollTo({top:Math.max(0,el.offsetTop-80),behavior:'smooth'});}; try{nx.focus({preventScroll:true})}catch(e){}
+    };
+    if(q.t==='mc'||q.t==='tf'){
+      el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+        if(el.dataset.lock) return; el.dataset.lock='1';
+        const k=+b.dataset.k, correct=q.t==='mc'?q.a:(q.a?1:0), ok=k===correct;
+        if(opts.mode!=='sim'){ el.querySelectorAll('.opt').forEach(x=>{ if(+x.dataset.k===correct) x.classList.add('ok'); }); if(!ok) b.classList.add('no'); }
+        else b.classList.add('sel');
+        done(ok, b.textContent);
+      }));
+    } else if(q.t==='type'||q.t==='num'){
+      const f=el.querySelector('form'), inp=f.querySelector('input');
+      f.addEventListener('submit',e=>{ e.preventDefault(); if(el.dataset.lock||!inp.value.trim()) return;
+        let ok; if(q.t==='num'){ const v=inp.value.replace(/[^0-9]/g,''); if(!v) return; ok=+v===q.a; } else ok=typeOk(q,inp.value);
+        el.dataset.lock='1'; inp.disabled=true; f.querySelector('button').disabled=true; done(ok, inp.value.trim()); });
+      setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},60);
+    } else if(q.t==='order'){
+      let seq=[]; const slots=el.querySelectorAll('.ordslot');
+      const paint=()=>{ slots.forEach((s,k)=>{ s.querySelector('span').textContent=seq[k]||''; s.classList.toggle('fill',!!seq[k]); });
+        el.querySelectorAll('.ordpool button').forEach(b=>b.hidden=seq.includes(b.dataset.t)); };
+      el.querySelectorAll('.ordpool button').forEach(b=>b.addEventListener('click',()=>{
+        if(el.dataset.lock) return; seq.push(b.dataset.t); paint();
+        if(seq.length===q.items.length){ el.dataset.lock='1'; const ok=seq.every((t,k)=>t===q.items[k]);
+          el.querySelector('#oclr').disabled=true;
+          if(opts.mode!=='sim') slots.forEach((s,k)=>s.classList.add(seq[k]===q.items[k]?'ok':'no'));
+          done(ok, seq.join(' → ')); }
+      }));
+      el.querySelector('#oclr').onclick=()=>{ if(el.dataset.lock) return; seq=[]; paint(); };
+    }
+    delete el.dataset.lock;
+  }
+  render();
+}
+
+/* ---------- Mapa de zonas ---------- */
+const tabM=document.getElementById('tab-misiones');
+function renderMap(){
+  tabM.style.removeProperty('--mc');
+  const total=MISSIONS.length, doneN=MISSIONS.filter(m=>S.done[m.id]).length, nU=MISSIONS.filter(m=>unlocked(m.id)).length;
+  let html=`<div class="progressall"><div class="xpbar"><div class="lvl"><small>Nivel</small><b>${lvl()}</b></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:15px"><span>${S.xp} XP</span><span>${doneN} de ${total} zonas</span></div>
+    <div class="progress"><i style="width:${(S.xp%XPL)/XPL*100}%"></i></div></div></div>
+    <p class="small muted">${doneN===total?'¡Conquistaste toda la isla! Ahora juega el <b>Simulacro</b>. 👑':'Cada respuesta correcta da '+XPQ+' XP. Cada zona tiene: explicación, una jugada resuelta y práctica.'}</p></div>`;
+  html+=`<div class="coll"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Tus espíritus</span><span>${nU} de ${total}</span></div>
+    <div class="collgrid" style="grid-template-columns:repeat(${total},1fr)">${MISSIONS.map(m=>`<div>${spiritSVG(m.id,!unlocked(m.id),48)}${unlocked(m.id)?SPIRITS[m.id].n:'???'}</div>`).join('')}</div>
+    <p class="small muted">Gana una zona (con 7 de cada 10 aciertos o más) para desbloquear a su espíritu. ${nU===total?'¡Los tienes todos! 👑':'El de la última zona es legendario. ✨'}</p></div>`;
+  let lastTopic='';
+  MISSIONS.forEach((m,k)=>{
+    if(m.topic!==lastTopic){ html+=`<p class="topic">${m.topic}</p>`; lastTopic=m.topic; }
+    const d=S.done[m.id];
+    html+=`<button class="mcard" data-m="${m.id}" style="--mc:var(${m.c})"><span class="num">${k+1}</span><span class="mt"><span class="rar">${m.rar}</span><h3>${m.title}</h3><p class="zone">📍 ${m.zone}</p></span>
+      <span class="st ${d?'done':''}">${d?`⭐ ${d.r}/${d.n}`:'Aterrizar'}</span></button>`;
+  });
+  tabM.innerHTML=html;
+  tabM.querySelectorAll('.mcard').forEach(b=>b.addEventListener('click',()=>openMission(b.dataset.m)));
+}
+function openMission(id, fromRepaso){
+  if(fromRepaso){ document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab==='misiones')); ['misiones','simulacro','repaso'].forEach(t=>document.getElementById('tab-'+t).hidden=t!=='misiones'); }
+  const k=MISSIONS.findIndex(m=>m.id===id), m=MISSIONS[k], v=typeof m.vis==='string'&&VIS[m.vis]?VIS[m.vis]():{html:m.vis||''};
+  const sp=SPIRITS[m.id];
+  tabM.style.setProperty('--mc',`var(${m.c})`);
+  tabM.innerHTML=`<div class="row"><button class="btn ghost small" id="back">← Mapa</button></div>
+   <div class="mhead"><span class="kicker">📍 ${m.zone} · Zona ${k+1} de ${MISSIONS.length} · ${m.rar}</span><h2>${m.title}</h2><p class="muted small">${m.topic}</p>
+     <div class="guide">${spiritSVG(m.id,false,56)}<p><b>${sp.n}</b>, espíritu ${sp.leg?'legendario ':''}de ${sp.el}, es tu guía en esta zona. ${unlocked(m.id)?'¡Ya es parte de tu colección!':'Gana la partida para desbloquearlo.'}</p></div></div>
+   <div class="sec"><span class="pill">1 · Explora</span>${m.explain}<div id="vis">${v.html}</div>${m.after||''}</div>
+   <div class="sec"><span class="pill">2 · Mira la jugada</span><p class="wq">${m.ex.q}</p><ol class="wsteps" id="ws"></ol>
+     <div class="row"><button class="btn mc" id="wsn">Ver el primer paso</button></div></div>
+   <div class="sec"><span class="pill">3 · ¡A jugar!</span><p>Contesta ${m.qs.length} preguntas. Después de cada una te digo si está bien y por qué. Cada acierto: +${XPQ} XP.${m.qs.some(q=>q.gen)?' Los números cambian cada vez que juegas.':''}</p>
+     <div class="row"><button class="btn mc" id="go">Empezar partida</button></div></div>
+   <div id="quizM"></div>`;
+  window.scrollTo(0,0);
+  if(v.wire) v.wire(tabM.querySelector('#vis'));
+  tabM.querySelector('#back').onclick=renderMap;
+  let w=0; const ws=tabM.querySelector('#ws'), wsn=tabM.querySelector('#wsn');
+  wsn.onclick=()=>{ if(w>=m.ex.steps.length) return; const last=w===m.ex.steps.length-1;
+    ws.insertAdjacentHTML('beforeend',`<li class="${last?'final':''}"><i>${last?'✓':w+1}</i><span>${m.ex.steps[w]}</span></li>`); w++;
+    if(w>=m.ex.steps.length) wsn.hidden=true; else wsn.textContent='Siguiente paso'; };
+  tabM.querySelector('#go').onclick=function(){
+    this.closest('.sec').hidden=true;
+    const qz=tabM.querySelector('#quizM');
+    const qs=shuffle(m.qs).map(q=>realize(q,m.id));
+    runQuiz(qz, qs, {mode:'practice', color:m.c, onDone:(r)=>{
+      const was=unlocked(m.id); const prev=S.done[m.id]; if(!prev||r>=prev.r) S.done[m.id]={r,n:qs.length}; save();
+      const newly=!was&&unlocked(m.id);
+      const perfect=r===qs.length, good=r>=Math.ceil(qs.length*0.7); const nextM=MISSIONS[k+1];
+      qz.innerHTML=`<div class="endcard"><div class="medal">${perfect?'👑':good?'🥈':'💪'}</div><h2>${perfect?'¡VICTORIA!':good?'¡Top 3!':'¡Buena partida!'}</h2>
+        <p>Acertaste <b>${r} de ${qs.length}</b> · <b>+${r*XPQ} XP</b> · Nivel ${lvl()}</p>
+        ${newly?`<div class="guide" style="text-align:left">${spiritSVG(m.id,false,72)}<p><b>¡Desbloqueaste a ${sp.n}!</b><br>${sp.tip}</p></div>`:(unlocked(m.id)?'':`<p class="small muted">Necesitas ${Math.ceil(qs.length*0.7)} aciertos para desbloquear a ${sp.n}.</p>`)}
+        <p class="muted">${perfect?'Conquistaste esta zona. ¡Aterriza en la siguiente!':good?'Vas muy bien. Lo que fallaste quedó en Repaso.':'Vuelve a leer la explicación y juega otra vez. ¡Cada partida te hace mejor!'}</p>
+        <div class="row"><button class="btn ghost" id="rep">Jugar otra vez</button>${nextM?`<button class="btn mc" id="nxt">Siguiente zona →</button>`:`<button class="btn mc" id="sim">Ir al simulacro →</button>`}</div></div>`;
+      qz.querySelector('#rep').onclick=()=>openMission(m.id);
+      const nb=qz.querySelector('#nxt'); if(nb) nb.onclick=()=>openMission(nextM.id);
+      const sb=qz.querySelector('#sim'); if(sb) sb.onclick=()=>goTab('simulacro');
+    }});
+    qz.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+}
+
+/* ---------- Ciclo simulacro → repaso → simulacro ---------- */
+function cycleHTML(step){ return `<div class="cycle"><span class="${step==='sim'?'on':''}">1 Simulacro</span>→<span class="${step==='rep'?'on':''}">2 Repaso de lo que fallaste</span>→<span class="${step==='again'?'on':''}">3 Otro simulacro</span>→<span>¡10 de 10! 👑</span></div>`; }
+
+/* ---------- Simulacro ---------- */
+const tabS=document.getElementById('tab-simulacro');
+function renderSimIntro(){
+  tabS.style.removeProperty('--mc');
+  const w=weakList().length;
+  tabS.innerHTML=`<div class="endcard" style="--mc:var(--storm)"><div class="medal">⚡</div><h2>Partida final</h2>
+   <p>${SIM.length} preguntas de todos los temas, como en tu examen.</p>
+   <p class="muted">Aquí no te digo si vas bien hasta el final. Cada simulacro trae preguntas distintas${D.genNote?', y '+D.genNote:''}.</p>
+   ${S.sims?`<p class="small"><b>Simulacros jugados:</b> ${S.sims} · <b>Último:</b> ${S.lastScore}/${SIM.length} · <b>Mejor:</b> ${S.best}/${SIM.length}</p>`:''}
+   ${w?`<p class="note">Tienes <b>${w} tema${w===1?'':'s'}</b> en Repaso. Lo mejor es repasarlo${w===1?'':'s'} antes de volver a jugar.</p>`:''}
+   <div class="row">${w?'<button class="btn coral" id="torep">Ir a Repaso</button>':''}<button class="btn" id="simgo" style="background:var(--storm)">¡A jugar!</button></div>
+   ${cycleHTML(S.sims&&!w?'again':'sim')}</div>`;
+  tabS.querySelector('#simgo').onclick=startSim;
+  const tr=tabS.querySelector('#torep'); if(tr) tr.onclick=()=>goTab('repaso');
+}
+function buildSim(){
+  const last=new Set(S.lastSim);
+  const qs=SIM.map(s=>{ let cand=s.pool.filter(q=>q.gen||!last.has(q.id)); if(!cand.length) cand=s.pool; return realize(pick(cand),s.m); });
+  S.lastSim=qs.filter(q=>!q.id.startsWith('gen:')).map(q=>q.id); save();
+  return shuffle(qs);
+}
+function startSim(){
+  const qs=buildSim(); const box=document.createElement('div'); tabS.innerHTML=''; tabS.appendChild(box);
+  runQuiz(box, qs, {mode:'sim', color:'--storm', onDone:(r,res)=>{
+    const n=qs.length; res.forEach(x=>{ if(!x.ok) markFail(x.q); });
+    S.sims++; S.lastScore=r; S.best=Math.max(S.best||0,r); save();
+    const failedTopics=[...new Set(res.filter(x=>!x.ok).map(x=>x.q.m))];
+    const msg=r===n?'¡Victoria magistral! Estás lista para el examen. 👑':r>=n-2?'¡Excelente! Repasa lo que fallaste y vuelve por el 10.':r>=n*0.6?'¡Vas bien! Ve a Repaso a estudiar lo que fallaste.':'Ve a Repaso: estudia los temas que fallaste y vuelve a intentar. ¡Tú puedes!';
+    tabS.style.setProperty('--mc','var(--storm)');
+    tabS.innerHTML=`<div class="endcard"><div class="medal">${r===n?'👑':r>=n-2?'🏆':r>=n*0.6?'🥈':'💪'}</div><h2>${r===n?'¡VICTORIA! ':''}${r} de ${n}</h2><p>${msg}</p>
+      ${failedTopics.length?`<p class="note" style="text-align:left">Temas para repasar: <b>${failedTopics.map(t=>MBY[t].title).join(', ')}</b>.<br>En Repaso estudias el tema con preguntas nuevas, no las mismas.</p>`:''}
+      <div class="row">${failedTopics.length?'<button class="btn coral" id="torep">Ir a Repaso →</button>':''}<button class="btn ${failedTopics.length?'ghost':''}" id="again" ${failedTopics.length?'':'style="background:var(--storm)"'}>Otro simulacro</button></div>
+      ${r===n?'':cycleHTML('rep')}
+      <div class="review">${res.map((x,k)=>`<div class="ritem ${x.ok?'ok':'no'}"><span class="rq">${k+1}. ${x.q.q.replace('___','____')}</span>
+        <span class="ra ${x.ok?'ok':'no'}">${x.ok?'✓ Correcto':'✗ Tu respuesta: '+escapeHtml(x.given)}</span>
+        ${x.ok?'':`<span>Respuesta correcta: <b>${answerText(x.q)}</b></span><div class="muted">${x.q.why}</div>`}</div>`).join('')}</div></div>`;
+    tabS.querySelector('#again').onclick=startSim;
+    const tr=tabS.querySelector('#torep'); if(tr) tr.onclick=()=>goTab('repaso');
+    window.scrollTo(0,0);
+  }});
+}
+
+/* ---------- Repaso por tema ---------- */
+const tabR=document.getElementById('tab-repaso');
+function renderRepaso(){
+  tabR.style.removeProperty('--mc');
+  const list=weakList();
+  if(!list.length){
+    tabR.innerHTML=`<div class="empty"><div style="font-size:48px">🎯</div><h2>Nada que repasar</h2>
+      <p class="muted">Cuando falles algo en una zona o en el simulacro, el <b>tema</b> aparece aquí. Lo estudias con preguntas nuevas y vuelves al simulacro.</p>
+      ${S.sims&&S.lastScore<SIM.length?'<p><b>¡Ya repasaste todo!</b> Es momento de otro simulacro.</p><button class="btn" id="tosim" style="background:var(--storm)">Hacer otro simulacro →</button>':''}
+      ${cycleHTML(S.sims&&S.lastScore<SIM.length?'again':'')}</div>`;
+    const ts=tabR.querySelector('#tosim'); if(ts) ts.onclick=()=>{goTab('simulacro');};
+    return;
+  }
+  tabR.innerHTML=`<p class="muted">Estos son los temas donde fallaste. Para sacar un tema de la lista: lee el recordatorio y contesta bien las <b>4 preguntas nuevas</b> sobre él.</p>
+    ${cycleHTML('rep')}
+    ${list.map(m=>{ const sp=SPIRITS[m.id]; return `<div class="weak" style="--mc:var(${m.c})"><div class="wh">${spiritSVG(m.id,false,52)}<div><span class="rar">${m.zone}</span><h3>${m.title}</h3></div></div>
+      <p class="trick">${sp.tip}</p>
+      <div class="row"><button class="btn ghost small" data-ex="${m.id}">Ver explicación</button><button class="btn mc" data-go="${m.id}">Repasar tema</button></div></div>`; }).join('')}
+    <div id="rq"></div>`;
+  tabR.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>openMission(b.dataset.ex,true));
+  tabR.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>repasarTema(b.dataset.go));
+}
+function repasarTema(mid){
+  const m=MBY[mid]; const qs=pickN(topicPool(mid),4,S.lastFail[mid]||[]).map(q=>realize(q,mid));
+  tabR.innerHTML=`<div class="row"><button class="btn ghost small" id="rback">← Repaso</button></div><div id="rq"></div>`;
+  tabR.querySelector('#rback').onclick=renderRepaso;
+  const box=tabR.querySelector('#rq'); window.scrollTo(0,0);
+  runQuiz(box, qs, {mode:'repaso', color:m.c, label:'Repaso', onDone:(r)=>{
+    const all=r===qs.length;
+    if(all){ delete S.weak[mid]; S.lastFail[mid]=[]; } save();
+    const left=weakList().length;
+    box.innerHTML=`<div class="endcard" style="--mc:var(${m.c})"><div class="medal">${all?'🌟':'💪'}</div><h2>${r} de ${qs.length}</h2>
+      <p>${all?`¡Dominaste <b>${m.title}</b>! Salió de tu lista.`:'Todavía no. Lee otra vez la explicación y vuelve a intentarlo: las preguntas cambian.'}</p>
+      ${all&&!left?'<p><b>¡Repasaste todos tus temas!</b> Ahora, otro simulacro.</p>':''}
+      <div class="row">${all?'':`<button class="btn ghost" id="rex">Ver explicación</button><button class="btn mc" id="rre">Intentar otra vez</button>`}
+      ${all&&!left?'<button class="btn" id="tosim" style="background:var(--storm)">Hacer otro simulacro →</button>':`<button class="btn ${all?'mc':'ghost'}" id="rr">Volver a Repaso</button>`}</div></div>`;
+    const g=(id,f)=>{const b=box.querySelector(id); if(b) b.onclick=f;};
+    g('#rex',()=>openMission(mid,true)); g('#rre',()=>repasarTema(mid)); g('#rr',renderRepaso); g('#tosim',()=>goTab('simulacro'));
+  }});
+}
+
+/* ---------- Pestañas ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['misiones','simulacro','repaso'].forEach(t=>document.getElementById('tab-'+t).hidden=t!==b.dataset.tab);
+  if(b.dataset.tab==='misiones') renderMap();
+  if(b.dataset.tab==='simulacro') renderSimIntro();
+  if(b.dataset.tab==='repaso') renderRepaso();
+}));
+function goTab(t){ document.querySelector(`nav.tabs button[data-tab="${t}"]`).click(); window.scrollTo(0,0); }
+
+/* ---------- Temporizador ---------- */
+const TM={left:600,running:false,brk:false,id:null};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function beep(){ try{ const A=window.AudioContext||window.webkitAudioContext; const c=new A(), o=c.createOscillator(), g=c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value=880; g.gain.value=.15; o.start(); o.stop(c.currentTime+.4);}catch(e){} }
+function drawTimer(){
+  document.getElementById('clock').textContent=fmt(TM.left);
+  document.getElementById('timer').classList.toggle('break',TM.brk);
+  document.getElementById('timerLbl').textContent=TM.brk?'¡Descanso en el lobby! Toma agua, estírate y haz tu baile de victoria.':(TM.running?'Concéntrate solo en esta partida. ¡Tú puedes!':'Partida de estudio de 10 minutos. Al terminar, 3 de descanso.');
+  document.getElementById('timerBtn').textContent=TM.running?'Pausar':(TM.brk?'Empezar descanso':(TM.left<600?'Seguir':'Empezar partida'));
+}
+document.getElementById('timerBtn').onclick=()=>{
+  if(TM.running){ clearInterval(TM.id); TM.running=false; drawTimer(); return; }
+  TM.running=true;
+  TM.id=setInterval(()=>{ TM.left--;
+    if(TM.left<=0){ clearInterval(TM.id); TM.running=false; beep();
+      if(TM.brk){ TM.brk=false; TM.left=600; } else { TM.brk=true; TM.left=180; } }
+    drawTimer(); },1000);
+  drawTimer();
+};
+
+/* ---------- Reiniciar ---------- */
+const rb=document.getElementById('resetAll'); let rbT=null;
+rb.onclick=()=>{
+  if(!rb.dataset.c){ rb.dataset.c='1'; rb.textContent='¿Seguro? Toca otra vez'; rb.classList.add('danger'); rbT=setTimeout(()=>{delete rb.dataset.c; rb.textContent='Reiniciar todo'; rb.classList.remove('danger');},4000); return; }
+  clearTimeout(rbT); delete rb.dataset.c; rb.textContent='Reiniciar todo'; rb.classList.remove('danger');
+  S=freshState(); save();
+  clearInterval(TM.id); TM.running=false; TM.brk=false; TM.left=600; drawTimer();
+  goTab('misiones');
+};
+
+renderMap(); updBadge(); drawTimer();
+
+</script>
+</body>
+</html>
