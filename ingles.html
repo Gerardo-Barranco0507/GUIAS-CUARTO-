@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Isla Inglés</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@500;700;800&display=swap">
+<style>
+[hidden]{display:none!important}
+:root{
+  --bg:#EEF3FF; --card:#FFFFFF; --ink:#18213D; --muted:#5A6688; --line:#D7E0F4;
+  --blue:#3355E0; --coral:#FF6A47; --sun:#FFC53A; --good:#1FA463; --bad:#E0475A;
+  --c1:#2E9E3A; --c2:#2E9E3A; --c3:#2477D6; --c4:#2477D6; --c5:#8E3FD6; --c6:#8E3FD6; --c7:#D98A00; --storm:#6B3FD6; --hero1:#3B2AA8; --hero2:#2F8CF0;
+  --sky:#DCEBFF; --sea:#3D8BE0; --earth:#B98A5A; --grass:#5DBB63; --mount:#8E7A68; --cloud:#FFFFFF; --org:#F3C9B8; --orgline:#C98B73;
+  --display:"Lilita One","Arial Black",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1530; --card:#19224A; --ink:#EEF2FF; --muted:#A3AED0; --line:#2C3870;
+  --blue:#839BFF; --coral:#FF8D70; --sun:#FFD35E; --good:#4CD38E; --bad:#FF7B8B;
+  --c1:#5CD66A; --c2:#5CD66A; --c3:#6BB2FF; --c4:#6BB2FF; --c5:#C08CFF; --c6:#C08CFF; --c7:#FFC23D; --storm:#A98BFF; --hero1:#24186E; --hero2:#1C5AA8;
+  --sky:#1C2B5A; --sea:#2F6FC0; --earth:#7A5A3A; --grass:#3E8F45; --mount:#5E5246; --cloud:#C9D4F2; --org:#7A4A3E; --orgline:#B07A66;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1530; --card:#19224A; --ink:#EEF2FF; --muted:#A3AED0; --line:#2C3870;
+  --blue:#839BFF; --coral:#FF8D70; --sun:#FFD35E; --good:#4CD38E; --bad:#FF7B8B;
+  --c1:#5CD66A; --c2:#5CD66A; --c3:#6BB2FF; --c4:#6BB2FF; --c5:#C08CFF; --c6:#C08CFF; --c7:#FFC23D; --storm:#A98BFF; --hero1:#24186E; --hero2:#1C5AA8;
+  --sky:#1C2B5A; --sea:#2F6FC0; --earth:#7A5A3A; --grass:#3E8F45; --mount:#5E5246; --cloud:#C9D4F2; --org:#7A4A3E; --orgline:#B07A66;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:18px}
+h1,h2,h3{font-family:var(--display);font-weight:400!important;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,7vw,44px);font-weight:800}
+h1 span{color:var(--c3)}
+h2{font-size:25px;font-weight:700}
+h3{font-size:20px;font-weight:700}
+p{margin:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+b.hl{color:var(--mc,var(--blue))}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:var(--blue)}
+
+header{display:flex;flex-direction:column;gap:10px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:22px;padding:16px 16px 18px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),transparent 70%)}
+header .home{color:#fff;opacity:.9}
+header h1{color:#fff;letter-spacing:.5px;text-transform:uppercase;font-weight:400}
+header h1 span{color:#FFD23F}
+header p.muted{color:rgba(255,255,255,.85)}
+header .btn.ghost{color:#fff;border-color:rgba(255,255,255,.5)}
+.rar{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--mc);border-radius:6px;padding:1px 7px;margin-bottom:2px}
+.zone{font-size:13px;font-weight:800;color:var(--mc)}
+.spirit{flex:none;display:block}
+.spirit:not(.locked){animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.coll{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.collgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.collgrid div{display:flex;flex-direction:column;align-items:center;font-size:11px;font-weight:800;color:var(--muted);line-height:1.2}
+.collgrid svg{width:100%;max-width:48px;height:auto}
+.guide{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--mc) 10%,transparent);border-radius:14px;padding:8px 12px}
+.guide p{font-size:15px}
+@media (prefers-reduced-motion:reduce){.spirit{animation:none!important}}
+.xpbar{display:flex;align-items:center;gap:10px}
+.xpbar .lvl{flex:none;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#FFD23F,#F29F05);color:#3A2400;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--display);line-height:1}
+.xpbar .lvl small{font-family:var(--body);font-size:10px;font-weight:800;text-transform:uppercase}
+.xpbar .lvl b{font-size:24px;font-weight:400}
+.xpbar .progress{flex:1;height:14px}
+.xpbar .progress i{background:linear-gradient(90deg,#2F8CF0,#8E3FD6)}
+.home{font-weight:800;text-decoration:none;font-size:15px}
+.headrow{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.headrow p{flex:1;min-width:200px}
+.btn{border:0;border-radius:999px;padding:12px 20px;min-height:48px;font-weight:800;background:var(--blue);color:#fff}
+.btn.small{padding:7px 14px;min-height:38px;font-size:14px}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn.coral{background:var(--coral)}
+.btn.good{background:var(--good)}
+.btn.danger{background:var(--bad);color:#fff;border-color:var(--bad)}
+.btn.mc{background:var(--mc)}
+.btn:disabled{opacity:.45;cursor:default}
+
+.timer{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 14px}
+.timer .clock{font-family:var(--display);font-size:28px;font-weight:800;font-variant-numeric:tabular-nums;min-width:84px}
+.timer .lbl{flex:1;min-width:150px;font-size:14px;color:var(--muted)}
+.timer.break{border-color:var(--good)}
+.timer.break .clock{color:var(--good)}
+
+nav.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--card);border-radius:18px;padding:6px;border:2px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav.tabs button{border:0;background:transparent;border-radius:13px;padding:10px 4px;min-height:52px;font-weight:800;font-size:15px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+nav.tabs button small{font-weight:700;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+nav.tabs button[aria-selected="true"]{background:var(--storm);color:#fff}
+nav.tabs .badge{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;font-size:11px;padding:0 6px;margin-left:2px}
+.stack{display:flex;flex-direction:column;gap:14px}
+
+/* Mapa de misiones */
+.topic{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:6px 0 -6px}
+.mcard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:0;border-left:8px solid var(--mc);border-radius:18px;padding:14px 16px;min-height:76px}
+.mcard .num{flex:none;width:46px;height:46px;border-radius:12px;transform:rotate(-4deg);background:var(--mc);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:24px}
+.mcard .mt{flex:1;min-width:0}
+.mcard .mt h3{font-size:19px}
+.mcard .mt p{font-size:14px;color:var(--muted)}
+.mcard .st{flex:none;font-size:13px;font-weight:800;color:var(--muted);text-align:center;min-width:56px}
+.mcard .st.done{color:var(--good)}
+.progressall{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.progress{height:10px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:var(--coral);width:0;transition:width .3s}
+
+/* Vista de misión */
+.mhead{display:flex;flex-direction:column;gap:6px;background:var(--card);border-radius:20px;padding:16px;border-top:8px solid var(--mc)}
+.mhead .kicker{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mc)}
+.sec{background:var(--card);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.pill{align-self:flex-start;background:var(--mc);color:#fff;font-weight:800;font-size:13px;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 12px}
+.note{font-size:15px;background:color-mix(in srgb,var(--sun) 24%,transparent);border-radius:12px;padding:10px 12px}
+.trick{font-size:15px;background:color-mix(in srgb,var(--mc) 14%,transparent);border-radius:12px;padding:10px 12px}
+
+.states{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.state{border:2px solid var(--line);border-radius:16px;padding:10px 8px;text-align:center;display:flex;flex-direction:column;gap:4px;align-items:center}
+.state .emo{font-size:40px;line-height:1.1}
+.state b{font-family:var(--display);font-size:18px;color:var(--mc)}
+.state span{font-size:13px;color:var(--muted);line-height:1.35}
+
+.ladder{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:4px;text-align:center}
+.ladder .box{border:2px solid var(--line);border-radius:14px;padding:8px 4px;display:flex;flex-direction:column;align-items:center}
+.ladder .box .emo{font-size:30px;line-height:1.1}
+.ladder .box b{font-size:14px}
+.ladder .arr{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:800}
+.ladder .arr .hot{color:var(--c2)}
+.ladder .arr .cold{color:var(--c1)}
+
+.flow{display:flex;flex-direction:column;gap:6px}
+.flow .fstep{display:flex;align-items:center;gap:12px;border:2px solid var(--line);border-radius:14px;padding:8px 12px}
+.flow .fstep .emo{font-size:30px;flex:none;width:40px;text-align:center}
+.flow .down{text-align:center;color:var(--mc);font-weight:800;line-height:1}
+
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tile{border:2px solid var(--line);border-radius:16px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.tile .emo{font-size:30px}
+.tile b{font-family:var(--display);font-size:18px;color:var(--mc)}
+.tile span{font-size:14px;color:var(--muted);line-height:1.35}
+
+.chiplist{display:flex;flex-wrap:wrap;gap:6px}
+.chiplist span{border:2px solid var(--mc);border-radius:999px;padding:4px 12px;font-weight:800;font-size:15px}
+.checks{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:10px;align-items:flex-start}
+.checks li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:var(--good);color:#fff;font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+
+/* Ciclo del agua */
+.svgbox{width:100%;border-radius:16px;overflow:hidden;background:var(--sky)}
+.svgbox svg{display:block;width:100%;height:auto}
+.hot circle.nb{cursor:pointer}
+.stagebtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stagebtn{border:2px solid var(--line);background:transparent;border-radius:14px;padding:10px 8px;min-height:48px;font-weight:800;font-size:15px;text-align:left;display:flex;gap:8px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.stagebtn i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--mc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.stagebtn[aria-pressed="true"]{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.infobox{border-left:6px solid var(--mc);background:color-mix(in srgb,var(--mc) 10%,transparent);border-radius:12px;padding:10px 12px;min-height:72px}
+
+/* Sistema digestivo */
+.body2{display:grid;grid-template-columns:minmax(120px,170px) 1fr;gap:12px;align-items:start}
+.body2 svg{width:100%;height:auto;display:block}
+.org{fill:var(--org);stroke:var(--orgline);stroke-width:2;transition:fill .2s,stroke .2s}
+.orgl{fill:none;stroke:var(--org);stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s}
+.org.on{fill:var(--mc);stroke:var(--mc)}
+.orgl.on{stroke:var(--mc)}
+.org.help{fill:color-mix(in srgb,var(--sun) 55%,var(--org))}
+.station{display:flex;flex-direction:column;gap:6px}
+.station .lap{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.05em;text-transform:uppercase}
+.station h3{color:var(--mc)}
+.station .row{justify-content:flex-start}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.team .tile b{color:var(--c2)}
+
+/* Ejemplo resuelto */
+.wq{font-weight:800;font-size:18px}
+.wsteps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.wsteps li{display:flex;gap:10px;align-items:flex-start;animation:pop .35s ease}
+.wsteps li i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--mc);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:15px;margin-top:1px}
+.wsteps li.final{font-weight:800}
+.wsteps li.final i{background:var(--good)}
+
+/* Preguntas */
+.qcard{background:var(--card);border-radius:20px;padding:18px 16px;display:flex;flex-direction:column;gap:14px;border-top:8px solid var(--mc,var(--blue))}
+.qcard .count{font-size:13px;color:var(--muted);font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.qcard .qt{font-size:19px;font-weight:800;line-height:1.35}
+.qcard .qt .blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--mc);height:1em;vertical-align:baseline}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:3px solid var(--line);background:transparent;border-radius:16px;padding:12px 14px;min-height:54px;font-size:17px;font-weight:800;text-align:left}
+.opt.sel{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,transparent)}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,transparent)}
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tfrow .opt{text-align:center}
+.typein{display:flex;gap:8px}
+.typein input{flex:1;min-width:0;font:inherit;font-size:19px;font-weight:800;padding:10px 14px;min-height:54px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink)}
+.ordline{display:flex;flex-direction:column;gap:6px}
+.ordslot{display:flex;align-items:center;gap:10px;border:2px dashed var(--line);border-radius:14px;padding:8px 12px;min-height:48px;font-weight:800}
+.ordslot i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--line);color:var(--ink);display:flex;align-items:center;justify-content:center;font-size:15px}
+.ordslot.fill{border-style:solid;border-color:var(--mc)}
+.ordslot.fill i{background:var(--mc);color:#fff}
+.ordslot.ok{border-color:var(--good)} .ordslot.ok i{background:var(--good)}
+.ordslot.no{border-color:var(--bad)} .ordslot.no i{background:var(--bad)}
+.ordpool{display:flex;flex-wrap:wrap;gap:8px}
+.ordpool button{border:3px solid var(--mc);background:transparent;border-radius:999px;padding:10px 16px;min-height:48px;font-weight:800}
+.fb{border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.fb.ok{background:color-mix(in srgb,var(--good) 16%,transparent)}
+.fb.no{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+.fb .ft{font-family:var(--display);font-size:22px;font-weight:800}
+.fb.ok .ft{color:var(--good)} .fb.no .ft{color:var(--bad)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.endcard{background:var(--card);border-radius:20px;padding:24px 18px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;border-top:8px solid var(--mc,var(--blue))}
+.endcard .medal{font-size:64px;line-height:1}
+.endcard .row{justify-content:center}
+.review{display:flex;flex-direction:column;gap:10px;text-align:left;width:100%}
+.ritem{border:2px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;font-size:15px}
+.ritem.ok{border-color:color-mix(in srgb,var(--good) 60%,var(--line))}
+.ritem.no{border-color:color-mix(in srgb,var(--bad) 60%,var(--line))}
+.ritem .rq{font-weight:800}
+.ritem .ra.ok{color:var(--good);font-weight:800}
+.ritem .ra.no{color:var(--bad);font-weight:800}
+.empty{background:var(--card);border-radius:20px;padding:24px;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.jump{animation:jump .5s ease}
+@keyframes jump{0%{transform:translateY(0)}40%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.jump,.wsteps li{animation:none}.progress i,.org,.orgl{transition:none}}
+@media (max-width:420px){.states .state span{font-size:12px}.body2{grid-template-columns:110px 1fr}}
+
+.opts.cols3{display:grid;grid-template-columns:repeat(3,1fr)}
+.opts.cols3 .opt{text-align:center;font-size:28px;font-family:var(--display);padding:8px}
+.opts.cols2{display:grid;grid-template-columns:repeat(2,1fr)}
+.qimg{display:flex;justify-content:center}
+.qimg svg{max-width:240px;width:100%;height:auto}
+.bignum{font-family:var(--display);font-size:clamp(26px,8vw,36px);text-align:center;letter-spacing:1px;background:var(--bg);border-radius:14px;padding:10px;font-variant-numeric:tabular-nums}
+.cmpbox{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center}
+.cmpbox div{background:var(--bg);border-radius:14px;padding:10px 6px;font-weight:800;font-size:17px;line-height:1.3}
+.cmpbox span{font-family:var(--display);font-size:30px;color:var(--mc)}
+.ptable{width:100%;border-collapse:collapse;font-size:16px}
+.ptable td{padding:7px 10px;border-bottom:2px solid var(--line)}
+.ptable td:last-child{text-align:right;font-weight:800;font-variant-numeric:tabular-nums}
+.proc{font-family:ui-monospace,Menlo,monospace;background:var(--bg);border-radius:10px;padding:8px 10px;white-space:pre;overflow-x:auto;font-size:15px;line-height:1.4;margin:4px 0}
+.steps{margin:4px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.weak{background:var(--card);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;border-left:8px solid var(--mc)}
+.weak .wh{display:flex;gap:12px;align-items:center}
+.cycle{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-weight:800;font-size:14px}
+.cycle span{background:var(--bg);border-radius:999px;padding:4px 10px}
+.cycle span.on{background:var(--storm);color:#fff}
+.vtable{width:100%;border-collapse:collapse;font-size:15px}
+.vtable th,.vtable td{border:2px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+.vtable th{background:color-mix(in srgb,var(--mc) 14%,transparent)}
+.rosa svg{max-width:260px;margin:0 auto;display:block;width:100%;height:auto}
+
+
+.say{border:0;background:var(--bg);border-radius:999px;width:40px;height:40px;font-size:18px;flex:none}
+.exs{display:inline-block;background:var(--bg);border-radius:10px;padding:2px 8px;margin:2px 4px 2px 0;font-weight:800;cursor:pointer}
+[data-say]{cursor:pointer}
+.vtable td.hi{background:color-mix(in srgb,var(--sun) 35%,transparent)}
+.ttable{font-size:15px}.ttable th small{font-weight:700;color:var(--muted);font-size:12px;display:block}
+.vpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vpick .stagebtn{flex-direction:column;align-items:flex-start;gap:0;padding:6px 10px}
+.vpick .stagebtn small{font-weight:700;color:var(--muted);font-size:12px}
+.chiplist span{cursor:pointer}
+.wqrow{display:flex;gap:10px;align-items:center}
+.qt i{font-style:normal;color:var(--mc)}
+@media (max-width:420px){.ttable{font-size:13.5px}.ttable td,.ttable th{padding:5px 5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="home" href="./">← Todas las materias</a>
+    <h1>Isla <span>Inglés</span></h1>
+    <div class="headrow"><p class="muted">Inglés · Las explicaciones están en español y los ejemplos en inglés. Aterriza en las 11 zonas, junta espíritus y gana la partida final. Toca 🔊 para escuchar.</p>
+    <button class="btn ghost small" id="resetAll">Reiniciar todo</button></div>
+  </header>
+
+  <div class="timer" id="timer">
+    <div class="clock" id="clock">10:00</div>
+    <div class="lbl" id="timerLbl">Partida de estudio de 10 minutos. Al terminar, 3 de descanso.</div>
+    <button class="btn" id="timerBtn">Empezar partida</button>
+  </div>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="misiones" aria-selected="true">Mapa<small>zonas</small></button>
+    <button role="tab" data-tab="simulacro" aria-selected="false">Simulacro<small>partida final</small></button>
+    <button role="tab" data-tab="repaso" aria-selected="false"><span>Repaso<span class="badge" id="badge" hidden>0</span></span><small>reaparecer</small></button>
+  </nav>
+
+  <section id="tab-misiones" class="stack"></section>
+  <section id="tab-simulacro" class="stack" hidden></section>
+  <section id="tab-repaso" class="stack" hidden></section>
+</div>
+<script>
+/* ================= DATOS: ISLA INGLÉS ================= */
+const D=(function(){
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const SH=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const uniq=a=>[...new Set(a)];
+const bq=s=>`<b>${s}</b>`;
+
+/* ---------- Bancos ---------- */
+const SUBJ=[
+ {s:'I',pr:'I'},{s:'you',pr:'you'},
+ {s:'he',pr:'he'},{s:'my dad',pr:'he'},{s:'Tom',pr:'he'},{s:'my brother',pr:'he'},{s:'my grandpa',pr:'he'},
+ {s:'she',pr:'she'},{s:'my mom',pr:'she'},{s:'Ana',pr:'she'},{s:'my sister',pr:'she'},{s:'my grandma',pr:'she'},
+ {s:'we',pr:'we'},{s:'my friends and I',pr:'we'},{s:'Ana and I',pr:'we'},
+ {s:'they',pr:'they'},{s:'Tom and Leo',pr:'they'},{s:'my cousins',pr:'they'},{s:'my parents',pr:'they'}
+];
+const ANIM=[{s:'it',pr:'it',a:1},{s:'the dog',pr:'it',a:1},{s:'my dog',pr:'it',a:1},{s:'the dogs',pr:'they',a:1}];
+const THIRD=['he','she','it'];
+const isThird=pr=>THIRD.includes(pr);
+// v: base, 3a persona, pasado, español, regular, complementos (personas), complementos (perros)
+const V=(b,s3,pa,es,reg,c,a)=>({b,s3,pa,es,reg,c,a});
+const VERBS=[
+ V('play','plays','played','jugar',1,['soccer','video games','in the park'],['with the ball']),
+ V('watch','watches','watched','ver (la tele)',1,['TV','a movie','cartoons']),
+ V('walk','walks','walked','caminar',1,['to school','in the park'],['in the park']),
+ V('clean','cleans','cleaned','limpiar',1,['the kitchen','the house']),
+ V('cook','cooks','cooked','cocinar',1,['dinner','pasta','eggs']),
+ V('dance','dances','danced','bailar',1,['salsa','at the party']),
+ V('study','studies','studied','estudiar',1,['English','math','for the test']),
+ V('jump','jumps','jumped','saltar',1,['on the bed','very high'],['very high','on the sofa']),
+ V('listen','listens','listened','escuchar',1,['to music']),
+ V('paint','paints','painted','pintar',1,['a picture','the wall']),
+ V('visit','visits','visited','visitar',1,['the museum','the zoo']),
+ V('wash','washes','washed','lavar',1,['the dishes','the car']),
+ V('fix','fixes','fixed','arreglar',1,['the bike','the computer']),
+ V('climb','climbs','climbed','trepar',1,['a tree','the wall']),
+ V('try','tries','tried','probar',1,['sushi','the soup']),
+ V('eat','eats','ate','comer',0,['pizza','tacos','an apple'],['meat','its food']),
+ V('go','goes','went','ir',0,['to school','to the beach','to the park'],['to the park']),
+ V('run','runs','ran','correr',0,['in the park','very fast'],['in the park','very fast']),
+ V('swim','swims','swam','nadar',0,['in the pool','in the sea'],['in the lake']),
+ V('drink','drinks','drank','beber',0,['water','milk','orange juice'],['water']),
+ V('see','sees','saw','ver',0,['a movie','the stars']),
+ V('buy','buys','bought','comprar',0,['ice cream','a new ball','bread']),
+ V('ride','rides','rode','montar',0,['a bike','a horse']),
+ V('sing','sings','sang','cantar',0,['a song','in the car']),
+ V('fly','flies','flew','volar',0,['a kite']),
+ V('win','wins','won','ganar',0,['the game','the race']),
+ V('take','takes','took','tomar',0,['photos','the bus']),
+ V('do','does','did','hacer',0,['homework','exercise']),
+ V('make','makes','made','hacer (preparar)',0,['a cake','cookies']),
+ V('write','writes','wrote','escribir',0,['a letter','a story']),
+ V('catch','catches','caught','atrapar',0,['the ball','the bus'],['the ball'])
+];
+const LIGA=['buy','catch','do','drink','eat','fly','go','ride','run','see','sing','swim','take','throw','win'];
+const MK={pres:['every day','every morning','every Saturday','every afternoon','on weekends'],
+          past:['yesterday','last night','last week','last Saturday','two days ago','last summer'],
+          fut:['tomorrow','next week','next Saturday','tomorrow afternoon','next summer']};
+const TNAME={past:'pasado',pres:'presente',fut:'futuro'};
+// "its food" solo tiene sentido con un perro (it); con "the dogs" usamos meat
+function pickSubj(v,opt){ opt=opt||{};
+  let pool;
+  const third=opt.third!=null?opt.third:Math.random()<0.5;
+  if(v&&v.a&&Math.random()<0.25){ pool=ANIM.filter(x=>isThird(x.pr)===third); }
+  else pool=SUBJ.filter(x=>isThird(x.pr)===third);
+  if(opt.q) pool=pool.filter(x=>x.s!=='I'&&!/ and I$/.test(x.s));
+  if(opt.noI) pool=pool.filter(x=>x.s!=='I');
+  if(!pool.length) pool=SUBJ.filter(x=>x.s==='he');
+  return P(pool);
+}
+function comp(v,sub){ if(sub.a){ const c=v.a.filter(x=>!(x==='its food'&&sub.pr==='they')); return P(c); } return P(v.c); }
+const subjS=(x,start)=>x.s==='I'?'I':(start?cap(x.s):x.s);
+const pres=(v,pr)=>isThird(pr)?v.s3:v.b;
+function form(v,pr,t){ return t==='past'?v.pa:t==='fut'?'will '+v.b:pres(v,pr); }
+function vfor(sub){ return P(sub&&sub.a?VERBS.filter(v=>v.a):VERBS); }
+function pickVS(opt){ const third=Math.random()<0.5; const useA=Math.random()<0.2&&!(opt&&opt.noA);
+  if(useA){ const v=P(VERBS.filter(x=>x.a)); const s=P(ANIM.filter(x=>isThird(x.pr)===third)); return {v,s:s}; }
+  const v=P(VERBS); return {v,s:pickSubj(null,Object.assign({third},opt||{}))}; }
+const sent=(s,f,c,m)=>`${subjS(s,true)} ${f} ${c}${m?' '+m:''}.`;
+const who=s=>s.s===s.pr?'':`${bq(cap(s.s))} = ${bq(s.pr)}. `;
+function s3rule(v){
+  if(v.b==='have') return `have es especial: ${bq('has')}`;
+  const m=v.b.match(/(sh|ch|s|x|o)$/); if(m) return `${v.b} termina en <b>${m[1]}</b>, por eso lleva <b>-es</b>: ${bq(v.s3)}`;
+  if(/[^aeiou]y$/.test(v.b)) return `${v.b} termina en consonante + y: la y cambia a <b>-ies</b>: ${bq(v.s3)}`;
+  return `se le agrega <b>-s</b>: ${bq(v.s3)}`;
+}
+function presWhy(v,s){ return who(s)+(isThird(s.pr)?`Con he, she, it el verbo cambia: ${s3rule(v)}.`:`Con ${s.pr} el verbo se queda igual: ${bq(v.b)}.`); }
+function pastRule(v){
+  if(!v.reg) return `${v.b} es <b>irregular</b>: su pasado es ${bq(v.pa)} (no lleva -ed)${LIGA.includes(v.b)?'. Está en tu Liga de Verbos':''}`;
+  if(/e$/.test(v.b)) return `${v.b} termina en e: solo se agrega <b>-d</b>: ${bq(v.pa)}`;
+  if(/[^aeiou]y$/.test(v.b)) return `${v.b} termina en consonante + y: cambia a <b>-ied</b>: ${bq(v.pa)}`;
+  return `${v.b} es regular: se agrega <b>-ed</b>: ${bq(v.pa)}`;
+}
+const pastWhy=(v,m)=>`La pista ${bq(m)} dice pasado. ${pastRule(v)}. En pasado es igual para todos los pronombres.`;
+const futWhy=(v,m)=>`La pista ${bq(m)} dice futuro: will + el verbo sin cambios, igual para todos: ${bq('will '+v.b)}.`;
+function tenseWhy(v,s,t,m){ return t==='past'?pastWhy(v,m):t==='fut'?futWhy(v,m):`La pista ${bq(m)} dice presente. `+presWhy(v,s); }
+function wrongPast(v){ if(!v.reg) return v.b+'ed'; if(/[^aeiou]y$/.test(v.b)) return v.b+'ed'; if(/e$/.test(v.b)) return v.b+'ed'; return null; }
+function wrongS3(v){ if(v.s3===v.b+'s') return /(sh|ch|s|x|o)$/.test(v.b)?null:v.b+'es'; return v.b+'s'; }
+const auxOf=(pr,t)=>t==='past'?'did':t==='fut'?'will':(isThird(pr)?'does':'do');
+const NEG={do:"don't",does:"doesn't",did:"didn't",will:"won't"};
+function auxWhy(s,t,m){
+  if(t==='past') return `La pista ${bq(m)} dice pasado: el ayudante es ${bq('did')} para todos.`;
+  if(t==='fut') return `La pista ${bq(m)} dice futuro: el ayudante es ${bq('will')} para todos.`;
+  return `La pista ${bq(m)} dice presente. ${who(s)}Con ${s.pr} el ayudante es ${bq(isThird(s.pr)?'does':'do')}${isThird(s.pr)?' (he, she, it)':''}.`;
+}
+// to be
+const BEC=['happy','tired','hungry','at home','at school','in the park','very funny'];
+const BEA=['hungry','happy','in the park'];
+function beOf(pr,t){ if(t==='past') return (pr==='I'||isThird(pr))?'was':'were'; return pr==='I'?'am':isThird(pr)?'is':'are'; }
+function beSubj(opt){ const r=Math.random(); let s;
+  if(r<0.15) s=P(ANIM); else if(r<0.3) s=SUBJ[0]; else s=P(SUBJ.slice(1));
+  if(opt&&opt.noI&&s.s==='I') s=P(SUBJ.slice(1));
+  if(opt&&opt.q) while(/ and I$/.test(s.s)||s.s==='I') s=P(SUBJ.concat(ANIM));
+  return s; }
+const beComp=s=>s.a?P(BEA):P(BEC);
+const beTable=`<b>I</b> am / was · <b>he, she, it</b> is / was · <b>you, we, they</b> are / were`;
+
+/* ---------- Artículos ---------- */
+const NV=['apple','orange','egg','elephant','umbrella','ice cream','owl','onion','ant','igloo','octopus','eagle'];
+const NC=['banana','dog','cat','pencil','book','ball','house','car','tree','robot','kite','horse','sandwich','cookie'];
+const artOf=n=>/^[aeiou]/.test(n)?'an':'a';
+const artWhy=n=>artOf(n)==='an'?`${n} empieza con vocal (<b>${n[0]}</b>): va ${bq('an')}.`:`${n} empieza con consonante (<b>${n[0]}</b>): va ${bq('a')}.`;
+const anyN=()=>Math.random()<0.5?P(NV):P(NC);
+const THE=[
+ ['Look at ___ moon! It is beautiful.','Look at the moon! It is beautiful.','Solo hay una luna: ya sabemos cuál es.'],
+ ['___ sun is very hot today.','The sun is very hot today.','Solo hay un sol: ya sabemos cuál es. Al inicio de la oración va con mayúscula: The.'],
+ ['Please close ___ door of this room.','Please close the door of this room.','Es una puerta específica: la de este cuarto.'],
+ ['My mom is in ___ kitchen.','My mom is in the kitchen.','Es la cocina de su casa: ya sabemos cuál.'],
+ ['Can you pass me ___ salt, please?','Can you pass me the salt, please?','Es la sal que está en la mesa: una específica.'],
+ ['We play in ___ park near my house.','We play in the park near my house.','Es un parque específico: el que está cerca de mi casa.']
+];
+const BL='<span class="blank"></span>';
+
+/* ---------- Adverbios ---------- */
+const ADV=[['slow','slowly'],['quick','quickly'],['loud','loudly'],['quiet','quietly'],['careful','carefully'],['happy','happily'],['easy','easily'],['sad','sadly'],['beautiful','beautifully'],['good','well'],['bad','badly'],['nice','nicely'],['angry','angrily']];
+const ADVS=[
+ ['The turtle walks slowly.','slowly',['turtle','walks','The'],'modo'],
+ ['My sister sings beautifully.','beautifully',['sister','sings','My'],'modo'],
+ ['Tom runs quickly.','quickly',['Tom','runs'],'modo'],
+ ['The baby sleeps quietly.','quietly',['baby','sleeps','The'],'modo'],
+ ['My dad drives carefully.','carefully',['dad','drives','My'],'modo'],
+ ['The dog barks loudly.','loudly',['dog','barks','The'],'modo'],
+ ['We always play soccer.','always',['We','play','soccer'],'frecuencia'],
+ ['They never eat broccoli.','never',['They','eat','broccoli'],'frecuencia'],
+ ['She sometimes reads comics.','sometimes',['She','reads','comics'],'frecuencia'],
+ ['I will visit grandma tomorrow.','tomorrow',['I','visit','grandma'],'tiempo'],
+ ['Ana played tennis yesterday.','yesterday',['Ana','played','tennis'],'tiempo']
+];
+const ADVT={modo:'¿Cómo? (modo)',frecuencia:'¿Qué tan seguido? (frecuencia)',tiempo:'¿Cuándo? (tiempo)'};
+const ADVW={modo:['slowly','quickly','loudly','carefully','happily','well','badly'],frecuencia:['always','usually','sometimes','never','often'],tiempo:['yesterday','today','tomorrow','now','tonight']};
+const FREQ=['always','usually','sometimes','never'];
+const FREQES={always:'siempre',usually:'casi siempre',sometimes:'a veces',never:'nunca'};
+
+/* ---------- Contracciones ---------- */
+const CT=[['I am',"I'm"],['you are',"you're"],['he is',"he's"],['she is',"she's"],['it is',"it's"],['we are',"we're"],['they are',"they're"],
+ ['is not',"isn't"],['are not',"aren't"],['was not',"wasn't"],['were not',"weren't"],['do not',"don't"],['does not',"doesn't"],['did not',"didn't"],
+ ['will not',"won't"],['I will',"I'll"],['you will',"you'll"],['she will',"she'll"],['we will',"we'll"],['they will',"they'll"]];
+function ctWhy(f,c){
+  if(f==='will not') return `${bq('will not')} es especial: se vuelve ${bq("won't")} (no "willn't").`;
+  if(/ not$/.test(f)) return `Se quita la <b>o</b> de not y en su lugar va el apóstrofo: ${f} → ${bq(c)}.`;
+  if(/ will$/.test(f)) return `Se quitan las letras <b>wi</b> de will y queda el apóstrofo: ${f} → ${bq(c)}.`;
+  if(/ am$/.test(f)) return `Se quita la <b>a</b> de am: ${f} → ${bq(c)}.`;
+  if(/ is$/.test(f)) return `Se quita la <b>i</b> de is: ${f} → ${bq(c)}.`;
+  return `Se quita la <b>a</b> de are: ${f} → ${bq(c)}.`;
+}
+function ctWrong(f,c){ if(f==='will not') return P(["willn't","wo'nt"]); if(/n't$/.test(c)) return c.replace("n't","'nt"); return c.replace("'",''); }
+
+/* ================= GENERADORES ================= */
+const GEN={
+ /* Artículos */
+ ar1(){ const n=anyN(), a=artOf(n); return {t:'mc',q:`What is it? It is ___ ${n}.`,o:['a','an','the'],a:a==='a'?0:1,keep:true,full:`It is ${a} ${n}.`,
+   why:artWhy(n)+' Es la primera vez que hablamos de él y es uno cualquiera, por eso no va the.'}; },
+ ar2(){ const n=anyN(), a=artOf(n), o=a==='a'?'an':'a', adj=P(['big','small','beautiful','new']);
+   const opts=uniq([`${a} … The`,`${o} … The`,`the … ${cap(a)}`]);
+   return {t:'mc',q:`I see ${BL} ${n}. ${BL} ${n} is ${adj}.`,o:opts,a:0,full:`I see ${a} ${n}. The ${n} is ${adj}.`,
+   why:`La primera vez es uno cualquiera: ${artWhy(n)} La segunda vez ya sabemos cuál es, por eso va ${bq('The')}.`}; },
+ ar3(){ const x=P(THE); return {t:'mc',q:x[0],o:['a','an','the'],a:2,keep:true,full:x[1],why:x[2]+' Por eso va '+bq('the')+'.'}; },
+ ar4(){ const n=anyN(), a=artOf(n), claim=Math.random()<0.5?a:(a==='a'?'an':'a');
+   return {t:'tf',q:`Se dice "${claim} ${n}".`,a:claim===a,full:`${a} ${n}`,why:artWhy(n)+` Se dice ${bq(a+' '+n)}.`}; },
+ ar5(){ const n=anyN(), a=artOf(n); return {t:'type',en:1,q:`Escribe <b>a</b> o <b>an</b>: ___ ${n}`,accept:[a],show:a,full:`${a} ${n}`,why:artWhy(n)}; },
+
+ /* Pronombres */
+ pr1(){ const pool=SUBJ.concat(ANIM).filter(x=>x.s!==x.pr&&x.s!=='I').concat([{s:'the ball',pr:'it'},{s:'my backpack',pr:'it'},{s:'the books',pr:'they'},{s:'the girls',pr:'they'}]);
+   const x=P(pool); const others=SH(['he','she','it','we','they'].filter(p=>p!==x.pr)).slice(0,3);
+   const o=[x.pr].concat(others).map(cap);
+   const why={he:'es un hombre o un niño',she:'es una mujer o una niña',it:'es un animal o una cosa',we:'incluye a "I" (yo): yo + otros = we',they:'son varios y tú no estás en el grupo'}[x.pr];
+   return {t:'mc',q:`¿Qué pronombre reemplaza a <b>${x.s}</b>?`,o,a:0,why:`${cap(x.s)} ${why}: ${bq(cap(x.pr))}.`}; },
+ pr2(){ const pool=SUBJ.concat(ANIM).filter(x=>x.s!==x.pr&&x.s!=='I'); const x=P(pool); const c=beComp(x), be=beOf(x.pr,'pres');
+   return {t:'type',en:1,q:`Escribe el pronombre:<br><i>${cap(x.s)} ${be} ${c}.</i><br>→ ___ ${be} ${c}.`,accept:[x.pr],show:cap(x.pr),full:`${cap(x.pr)} ${be} ${c}.`,
+   why:`${who(x)}Así no repetimos el nombre: ${cap(x.pr)} ${be} ${c}.`}; },
+ pr3(){ const pool=SUBJ.concat(ANIM).filter(x=>x.s!==x.pr&&x.s!=='I'); const x=P(pool); const claim=Math.random()<0.5?x.pr:P(['he','she','it','we','they'].filter(p=>p!==x.pr));
+   return {t:'tf',q:`<b>${cap(x.s)}</b> se reemplaza con <b>${claim}</b>.`,a:claim===x.pr,why:`${who(x)}${x.pr==='we'?'Si tú (I) estás en el grupo, es we.':x.pr==='they'?'Son varios y tú no estás: they.':x.pr==='it'?'Para animales y cosas usamos it.':''}`}; },
+ pr4(){ return P([
+   {t:'tf',q:'<b>I</b> (yo) siempre se escribe con mayúscula, aunque esté en medio de la oración.',a:true,why:'Sí: "Tom and I play soccer." I siempre va con mayúscula.'},
+   {t:'tf',q:'<b>You</b> puede significar "tú" o "ustedes".',a:true,why:'Sí: you sirve para una persona o para varias.'},
+   {t:'tf',q:'Para hablar de un perro o de una pelota usamos <b>he</b>.',a:false,why:'Para animales y cosas usamos <b>it</b>.'},
+   {t:'tf',q:'Si hablas de ti y tus amigos, usas <b>they</b>.',a:false,why:'Si tú estás en el grupo, es <b>we</b>. They es cuando tú no estás.'},
+   {t:'tf',q:'<b>She</b> significa "ella".',a:true,why:'Sí: she = ella, he = él.'}]); },
+ pr5(){ const M=[['I','yo'],['you','tú o ustedes'],['he','él'],['she','ella'],['it','eso (animal o cosa)'],['we','nosotros'],['they','ellos o ellas']];
+   const x=P(M); const o=[x[1]].concat(SH(M.filter(m=>m!==x).map(m=>m[1])).slice(0,3));
+   return {t:'mc',q:`¿Qué significa <b>${x[0]}</b>?`,o,a:0,why:`${bq(x[0])} = ${x[1]}.`}; },
+
+ /* To be */
+ tb1(){ const s=beSubj(), c=beComp(s), be=beOf(s.pr,'pres'), mk=Math.random()<0.4?' today':'';
+   return {t:'mc',q:`${subjS(s,true)} ___ ${c}${mk}.`,o:['am','is','are'],a:['am','is','are'].indexOf(be),keep:true,full:`${subjS(s,true)} ${be} ${c}${mk}.`,
+   why:`${who(s)}En presente: ${s.pr==='I'?'con I va <b>am</b>':isThird(s.pr)?'con he, she, it va <b>is</b>':'con you, we, they va <b>are</b>'}.`}; },
+ tb2(){ const s=beSubj(), c=beComp(s), be=beOf(s.pr,'past'), mk=P(MK.past);
+   return {t:'mc',q:`${subjS(s,true)} ___ ${c} ${mk}.`,o:SH(['was','were',beOf(s.pr,'pres')]),a:0,full:`${subjS(s,true)} ${be} ${c} ${mk}.`,o2:1,
+   why:`La pista ${bq(mk)} dice pasado. ${who(s)}${be==='was'?'Con I, he, she, it va <b>was</b>.':'Con you, we, they va <b>were</b>.'}`,fix:be}; },
+ tb3(){ const s=beSubj({q:1}), c=beComp(s), be=beOf(s.pr,'pres');
+   return {t:'order',q:'Ordena para hacer una pregunta:',items:[cap(be),s.s,c+'?'],full:`${cap(be)} ${s.s} ${c}?`,
+   why:`Para preguntar con to be, se voltea el orden: ${bq(be)} va primero. ${cap(be)} ${s.s} ${c}?`}; },
+ tb4(){ const s=beSubj(), c=beComp(s), t=Math.random()<0.6?'pres':'past', be=beOf(s.pr,t), m=t==='past'?' '+P(MK.past):'';
+   const ct={is:"isn't",are:"aren't",was:"wasn't",were:"weren't"}[be];
+   return {t:'type',en:1,q:`Escribe la negativa:<br><i>${subjS(s,true)} ${be} ${c}${m}.</i><br>→ ${subjS(s,true)} ___ ${c}${m}.`,accept:[be+' not'].concat(ct?[ct]:[]),show:be+' not'+(ct?` (o ${ct})`:''),
+   full:`${subjS(s,true)} ${be} not ${c}${m}.`,why:`Con to be la negativa es fácil: agrega ${bq('not')} después de ${be}.`}; },
+ tb5(){ const s=beSubj(), c=beComp(s), t=Math.random()<0.5?'pres':'past', be=beOf(s.pr,t), m=t==='past'?' '+P(MK.past):'';
+   const ok=Math.random()<0.5; const opts=(t==='past'?['was','were']:['am','is','are']).filter(x=>x!==be); const used=ok?be:P(opts);
+   return {t:'tf',q:`¿Está bien escrita?<br><i>${subjS(s,true)} ${used} ${c}${m}.</i>`,a:ok,full:`${subjS(s,true)} ${be} ${c}${m}.`,
+   why:`${who(s)}${t==='past'?'En pasado':'En presente'} con ${s.pr} va ${bq(be)}. Recuerda: ${beTable}.`}; },
+
+ /* Verbos */
+ vb1(){ const {v,s}=pickVS({q:1}); const c=comp(v,s), f=pres(v,s.pr), mk=P(MK.pres);
+   const sw=s.s.split(' ').pop(), cw=c.split(' ').pop(), mw=mk.split(' ').pop();
+   const o=uniq([f,sw,cw,mw]);
+   return {t:'mc',q:`¿Cuál es el <b>verbo</b>?<br><i>${sent(s,f,c,mk)}</i>`,o,a:0,full:sent(s,f,c,mk),
+   why:`${bq(f)} es la acción (${v.es}): lo que hace ${s.s}. ${cap(sw)} es quien lo hace.`}; },
+ vb2(){ const v=P(VERBS); const NO=['happy','table','blue','school','big','apple','pencil','beautiful','tree','green','house','tall'];
+   return {t:'mc',q:'¿Cuál de estas palabras es un <b>verbo</b>?',o:[v.b].concat(SH(NO).slice(0,3)),a:0,full:v.b,
+   why:`${bq(v.b)} (${v.es}) es una acción: se puede hacer. Las otras son cosas o dicen cómo es algo.`}; },
+ vb3(){ const v=P(VERBS); return {t:'tf',q:`<b>${v.b}</b> es un verbo regular: en pasado solo se le agrega -ed.`,a:!!v.reg,full:`${v.b}, ${v.pa}`,
+   why:v.reg?`Sí: ${v.b} → ${bq(v.pa)}.`:`No: ${v.b} es irregular, su pasado es ${bq(v.pa)}.`}; },
+ vb4(){ const v=P(VERBS); const o=[v.b].concat(SH(VERBS.filter(x=>x!==v&&x.es!==v.es).map(x=>x.b)).slice(0,3));
+   return {t:'mc',q:`¿Qué verbo significa "<b>${v.es}</b>"?`,o,a:0,full:v.b,why:`${bq(v.b)} = ${v.es}.`}; },
+ vb5(){ const v=P(VERBS), shown=Math.random()<0.5?v.s3:v.pa; const o=uniq([v.b,v.s3,v.pa]);
+   return {t:'mc',q:`¿Cuál es la <b>forma base</b> (el verbo "limpio") de <b>${shown}</b>?`,o,a:0,full:v.b,
+   why:`La forma base no lleva -s ni -ed y no está en pasado: ${bq(v.b)}. ${v.s3} es presente con he, she, it y ${v.pa} es pasado.`}; },
+
+ /* Adverbios */
+ ad1(){ const [a,b]=P(ADV); const why=a==='good'?'good es especial: su adverbio es <b>well</b>.':/y$/.test(a)?`${a} termina en y: la y cambia a i y se agrega -ly: ${bq(b)}.`:`Se le agrega -ly: ${bq(b)}.`;
+   return {t:'type',en:1,tol:1,q:`Convierte en adverbio de modo:<br><b>${a}</b> → ___`,accept:[b],show:b,full:b,why}; },
+ ad2(){ const x=P(ADVS); return {t:'mc',q:`¿Cuál es el <b>adverbio</b>?<br><i>${x[0]}</i>`,o:[x[1]].concat(x[2]),a:0,full:x[0],
+   why:`${bq(x[1])} dice ${({modo:'cómo',frecuencia:'qué tan seguido',tiempo:'cuándo'})[x[3]]} pasa la acción: es un adverbio de ${x[3]}.`}; },
+ ad3(){ const {v,s}=pickVS({noA:1}); const c=comp(v,s), f=pres(v,s.pr), fq=P(FREQ);
+   return {t:'order',q:`Ordena la oración (${fq} = ${FREQES[fq]}):`,items:[subjS(s,true),fq,f,c],full:`${subjS(s,true)} ${fq} ${f} ${c}.`,
+   why:`Los adverbios de frecuencia van <b>antes del verbo</b>: ${subjS(s,true)} ${fq} ${f} ${c}.`}; },
+ ad4(){ const k=P(['modo','frecuencia','tiempo']); const w=P(ADVW[k]); const o=['modo','frecuencia','tiempo'].map(x=>ADVT[x]);
+   return {t:'mc',q:`<b>${w}</b> es un adverbio que contesta…`,o,a:['modo','frecuencia','tiempo'].indexOf(k),keep:true,full:w,
+   why:`${bq(w)} contesta ${ADVT[k]}.`}; },
+ ad5(){ const t=P(['past','pres','fut']), m=P(MK[t]);
+   return {t:'mc',q:`La pista <b>${m}</b> te dice que la oración está en…`,o:['Pasado','Presente','Futuro'],a:['past','pres','fut'].indexOf(t),keep:true,full:m,
+   why:`${bq(m)} es una pista de ${TNAME[t]}. Pasado: yesterday, last…, ago · Presente: every… · Futuro: tomorrow, next…`}; },
+ ad6(){ const {v,s}=pickVS({noA:1}); const c=comp(v,s), f=pres(v,s.pr), fq=P(FREQ), ok=Math.random()<0.5;
+   const shown=ok?`${subjS(s,true)} ${fq} ${f} ${c}.`:`${subjS(s,true)} ${f} ${fq} ${c}.`;
+   return {t:'tf',q:`¿Está bien el orden?<br><i>${shown}</i>`,a:ok,full:`${subjS(s,true)} ${fq} ${f} ${c}.`,
+   why:`${cap(fq)} va <b>antes del verbo</b>: ${subjS(s,true)} ${fq} ${f} ${c}.`}; },
+
+ /* Presente */
+ ps1(){ const {v,s}=pickVS(); const c=comp(v,s), m=P(MK.pres), f=pres(v,s.pr);
+   return {t:'type',en:1,q:`${subjS(s,true)} ___ (${v.b}) ${c} ${m}.`,accept:[f],show:f,full:sent(s,f,c,m),why:presWhy(v,s)}; },
+ ps2(){ const {v,s}=pickVS(); const c=comp(v,s), m=P(MK.pres), f=pres(v,s.pr), other=isThird(s.pr)?v.b:v.s3;
+   return {t:'mc',q:`${subjS(s,true)} ___ ${c} ${m}.`,o:uniq([f,other,v.pa]),a:0,full:sent(s,f,c,m),why:`La pista ${bq(m)} dice presente. `+presWhy(v,s)}; },
+ ps3(){ const {v,s}=pickVS(); const c=comp(v,s), m=P(MK.pres), f=pres(v,s.pr), ok=Math.random()<0.5, shown=ok?f:(isThird(s.pr)?v.b:v.s3);
+   return {t:'tf',q:`¿Está bien escrita?<br><i>${sent(s,shown,c,m)}</i>`,a:ok,full:sent(s,f,c,m),why:presWhy(v,s)}; },
+ ps4(){ const {v,s}=pickVS(); const c=comp(v,s), m=P(MK.pres), f=pres(v,s.pr);
+   return {t:'order',q:'Ordena la oración:',items:[subjS(s,true),f,c,m],full:sent(s,f,c,m),why:`Primero quién (${s.s}), luego la acción (${f}), luego qué o dónde (${c}) y al final cuándo (${m}).`}; },
+ ps5(){ const v=P(VERBS.filter(x=>wrongS3(x))); const third=Math.random()<0.6; const pr=third?P(THIRD):P(['I','you','we','they']);
+   const f=pres(v,pr); const o=uniq([f,third?v.b:v.s3,wrongS3(v)]);
+   return {t:'mc',q:`En presente, con <b>${pr}</b> el verbo <b>${v.b}</b> queda…`,o,a:0,full:`${cap(pr)} ${f}`,
+   why:third?`Con he, she, it el verbo cambia: ${s3rule(v)}.`:`Con ${pr} el verbo se queda igual: ${bq(v.b)}.`}; },
+
+ /* Pasado */
+ pa1(){ const {v,s}=pickVS(); const c=comp(v,s), m=P(MK.past);
+   return {t:'type',en:1,q:`${subjS(s,true)} ___ (${v.b}) ${c} ${m}.`,accept:[v.pa],show:v.pa,full:sent(s,v.pa,c,m),why:pastWhy(v,m)}; },
+ pa2(){ const {v,s}=pickVS(); const c=comp(v,s), m=P(MK.past); const o=uniq([v.pa,pres(v,s.pr),wrongPast(v)||(isThird(s.pr)?v.b:v.s3)]);
+   return {t:'mc',q:`${subjS(s,true)} ___ ${c} ${m}.`,o,a:0,full:sent(s,v.pa,c,m),why:pastWhy(v,m)}; },
+ pa3(){ const v=P(VERBS); const w=wrongPast(v)||v.b; const claim=Math.random()<0.5?v.pa:w;
+   return {t:'tf',q:`El pasado de <b>${v.b}</b> es <b>${claim}</b>.`,a:claim===v.pa,full:`${v.b}, ${v.pa}`,why:pastRule(v)+'.'}; },
+ pa4(){ const v=P(VERBS); const o=uniq([v.pa,v.s3,wrongPast(v)||v.b+'ing']);
+   return {t:'mc',q:`¿Cuál es el pasado de <b>${v.b}</b>?`,o,a:0,full:`${v.b}, ${v.pa}`,why:pastRule(v)+'.'}; },
+ pa5(){ const {v,s}=pickVS(); const c=comp(v,s), m=P(MK.past);
+   return {t:'order',q:'Ordena la oración:',items:[subjS(s,true),v.pa,c,m],full:sent(s,v.pa,c,m),why:`Quién (${s.s}) + acción en pasado (${v.pa}) + qué o dónde (${c}) + cuándo (${m}).`}; },
+ pa6(){ const {v,s}=pickVS(); const c=comp(v,s), m=P(MK.past), ok=Math.random()<0.5, shown=ok?v.pa:pres(v,s.pr);
+   return {t:'tf',q:`¿Está bien escrita?<br><i>${sent(s,shown,c,m)}</i>`,a:ok,full:sent(s,v.pa,c,m),
+   why:ok?pastWhy(v,m):`La pista ${bq(m)} dice pasado, pero ${shown} está en presente. `+pastRule(v)+'.'}; },
+
+ /* Futuro */
+ fu1(){ const {v,s}=pickVS(); const c=comp(v,s), m=P(MK.fut);
+   return {t:'type',en:1,q:`${subjS(s,true)} ___ (${v.b}) ${c} ${m}.`,accept:['will '+v.b,"'ll "+v.b],show:'will '+v.b,full:sent(s,'will '+v.b,c,m),why:futWhy(v,m)}; },
+ fu2(){ const {v,s}=pickVS(); const c=comp(v,s), m=P(MK.fut); const o=uniq(['will '+v.b,'will '+v.s3,v.pa,'will '+v.pa]).slice(0,4);
+   return {t:'mc',q:`${subjS(s,true)} ___ ${c} ${m}.`,o,a:0,full:sent(s,'will '+v.b,c,m),why:futWhy(v,m)+(isThird(s.pr)?' Aunque sea he, she o it, después de will no va -s.':'')}; },
+ fu3(){ const {v,s}=pickVS(); const c=comp(v,s), m=P(MK.fut);
+   return {t:'order',q:'Ordena la oración:',items:[subjS(s,true),'will',v.b,c,m],full:sent(s,'will '+v.b,c,m),why:`Quién + ${bq('will')} + verbo base + qué o dónde + cuándo: ${sent(s,'will '+v.b,c,m)}`}; },
+ fu4(){ const {v,s}=pickVS({third:true}); const c=comp(v,s), m=P(MK.fut), ok=Math.random()<0.45; const bad=P(['will '+v.s3,'will '+v.pa]);
+   return {t:'tf',q:`¿Está bien escrita?<br><i>${sent(s,ok?'will '+v.b:bad,c,m)}</i>`,a:ok,full:sent(s,'will '+v.b,c,m),
+   why:`Después de will el verbo va <b>sin cambios</b>, aunque sea he, she o it: ${bq('will '+v.b)}.`}; },
+
+ /* Máquina del Tiempo */
+ mq1(){ const {v,s}=pickVS(); const c=comp(v,s), t=P(['past','pres','fut']), m=P(MK[t]); const o=[pres(v,s.pr),v.pa,'will '+v.b];
+   return {t:'mc',q:`${subjS(s,true)} ___ ${c} ${m}.`,o,a:['pres','past','fut'].indexOf(t),full:sent(s,form(v,s.pr,t),c,m),why:tenseWhy(v,s,t,m)}; },
+ mq2(){ const {v,s}=pickVS(); const c=comp(v,s), t=P(['past','pres','fut']), m=P(MK[t]);
+   return {t:'mc',q:`¿En qué tiempo está?<br><i>${sent(s,form(v,s.pr,t),c,m)}</i>`,o:['Pasado','Presente','Futuro'],a:['past','pres','fut'].indexOf(t),keep:true,full:sent(s,form(v,s.pr,t),c,m),
+   why:`Dos pistas: la palabra ${bq(m)} y el verbo ${bq(form(v,s.pr,t))}. Es ${TNAME[t]}.`}; },
+ mq3(){ const {v,s}=pickVS(); const c=comp(v,s); const [ta,tb]=SH(['past','pres','fut']); const ma=P(MK[ta]), mb=P(MK[tb]); const f=form(v,s.pr,tb);
+   return {t:'type',en:1,q:`Cambia la oración:<br><i>${sent(s,form(v,s.pr,ta),c,ma)}</i><br>→ ${subjS(s,true)} ___ ${c} <b>${mb}</b>.`,accept:tb==='fut'?[f,"'ll "+v.b]:[f],show:f,full:sent(s,f,c,mb),
+   why:`Ahora la pista es ${bq(mb)}: ${TNAME[tb]}. `+tenseWhy(v,s,tb,mb).replace(/^La pista <b>[^<]*<\/b> dice [a-z]+\. ?/,'')}; },
+ mq4(){ const {v,s}=pickVS(); const c=comp(v,s), t=P(['past','pres','fut']); const ms={past:P(MK.past),pres:P(MK.pres),fut:P(MK.fut)};
+   return {t:'mc',q:`¿Con qué pista termina la oración?<br><i>${subjS(s,true)} ${form(v,s.pr,t)} ${c} ___.</i>`,o:[ms.past,ms.pres,ms.fut],a:['past','pres','fut'].indexOf(t),full:sent(s,form(v,s.pr,t),c,ms[t]),
+   why:`El verbo ${bq(form(v,s.pr,t))} está en ${TNAME[t]}, así que la pista es ${bq(ms[t])}.`}; },
+
+ /* Auxiliares */
+ ax1(){ const {v,s}=pickVS({q:1}); const c=comp(v,s), t=P(['past','pres','fut']), m=P(MK[t]), ax=auxOf(s.pr,t);
+   return {t:'mc',q:`___ ${s.s} ${v.b} ${c} ${m}?`,o:['Do','Does','Did','Will'],a:['do','does','did','will'].indexOf(ax),keep:true,full:`${cap(ax)} ${s.s} ${v.b} ${c} ${m}?`,
+   why:auxWhy(s,t,m)+` El verbo se queda en su forma base: ${v.b}.`}; },
+ ax2(){ const {v,s}=pickVS(); const c=comp(v,s), t=P(['past','pres','fut']), m=P(MK[t]), ax=auxOf(s.pr,t);
+   return {t:'mc',q:`${subjS(s,true)} ___ not ${v.b} ${c} ${m}.`,o:['do','does','did','will'],a:['do','does','did','will'].indexOf(ax),keep:true,full:sent(s,ax+' not '+v.b,c,m),why:auxWhy(s,t,m)}; },
+ ax3(){ const {v,s}=pickVS(); const c=comp(v,s), t=P(['past','pres','fut']), m=P(MK[t]), ax=auxOf(s.pr,t);
+   return {t:'type',en:1,q:`Escribe la negativa:<br><i>${sent(s,form(v,s.pr,t),c,m)}</i><br>→ ${subjS(s,true)} ___ ${c} ${m}.`,accept:[`${ax} not ${v.b}`,`${NEG[ax]} ${v.b}`],show:`${ax} not ${v.b} (o ${NEG[ax]} ${v.b})`,full:sent(s,ax+' not '+v.b,c,m),
+   why:auxWhy(s,t,m)+(t!=='fut'&&form(v,s.pr,t)!==v.b?` Y ojo: ${form(v,s.pr,t)} regresa a su forma base, ${bq(v.b)}.`:'')}; },
+ ax4(){ const {v,s}=pickVS({q:1}); const c=comp(v,s), t=P(['past','pres','fut']), m=P(MK[t]), ax=auxOf(s.pr,t);
+   return {t:'order',q:'Ordena para hacer una pregunta:',items:[cap(ax),s.s,v.b,c,m+'?'],full:`${cap(ax)} ${s.s} ${v.b} ${c} ${m}?`,why:`El ayudante va primero: ${auxWhy(s,t,m)} Luego quién, y el verbo en forma base.`}; },
+ ax5(){ const s=beSubj({q:1}), c=beComp(s), t=Math.random()<0.6?'pres':'past', be=beOf(s.pr,t), m=t==='past'?' '+P(MK.past):'', dx=t==='past'?'Did':(isThird(s.pr)?'Does':'Do');
+   return {t:'mc',q:`¿Cuál pregunta está bien?`,o:[`${cap(be)} ${s.s} ${c}${m}?`,`${dx} ${s.s} ${c}${m}?`,`${dx} ${s.s} ${be} ${c}${m}?`],a:0,full:`${cap(be)} ${s.s} ${c}${m}?`,
+   why:`La oración trae ${bq(be)} (to be): ese es el ayudante, solo se voltea. No hace falta ${dx.toLowerCase()}.`}; },
+ ax6(){ const {v,s}=pickVS({q:1}); const c=comp(v,s), t=Math.random()<0.5?'past':'pres', m=P(MK[t]), ax=auxOf(s.pr,t); const ok=Math.random()<0.45;
+   const bad=t==='past'?v.pa:v.s3; const shown=ok?v.b:bad;
+   return {t:'tf',q:`¿Está bien escrita?<br><i>${cap(ax)} ${s.s} ${shown} ${c} ${m}?</i>`,a:ok,full:`${cap(ax)} ${s.s} ${v.b} ${c} ${m}?`,
+   why:`Cuando aparece ${bq(ax)}, el verbo regresa a su forma base: ${bq(v.b)} (no ${bad}).`}; },
+
+ /* Contracciones */
+ ct1(){ const [f,c]=P(CT); return {t:'type',en:1,apos:1,q:`Escribe la contracción de <b>${f}</b>:`,accept:[c],show:c,full:c,why:ctWhy(f,c)+' No olvides el apóstrofo (\').'}; },
+ ct2(){ const x=P(CT); const o=[x[0]].concat(SH(CT.filter(y=>y!==x).map(y=>y[0])).slice(0,2));
+   return {t:'mc',q:`¿Qué significa <b>${x[1]}</b>?`,o,a:0,full:x[1],why:`${bq(x[1])} = ${x[0]}. `+ctWhy(x[0],x[1])}; },
+ ct3(){ const {v,s}=pickVS(); const c=comp(v,s), t=P(['past','pres','fut']), m=P(MK[t]), ax=auxOf(s.pr,t);
+   return {t:'mc',q:`Elige la contracción:<br>${subjS(s,true)} ___ ${v.b} ${c} ${m}.`,o:["don't","doesn't","didn't","won't"],a:['do','does','did','will'].indexOf(ax),keep:true,full:sent(s,NEG[ax]+' '+v.b,c,m),
+   why:auxWhy(s,t,m)+` ${ax} not = ${bq(NEG[ax])}.`}; },
+ ct4(){ const [f,c]=P(CT); const ok=Math.random()<0.5; const claim=ok?c:ctWrong(f,c);
+   return {t:'tf',q:`<b>${f}</b> se contrae como <b>${claim}</b>.`,a:ok,full:c,why:ctWhy(f,c)}; },
+ ct5(){ const s=beSubj({noI:1}), c=beComp(s), t=Math.random()<0.5?'pres':'past', be=beOf(s.pr,t), m=t==='past'?' '+P(MK.past):' today';
+   const o=["isn't","aren't","wasn't","weren't"]; const ct={is:"isn't",are:"aren't",was:"wasn't",were:"weren't"}[be];
+   return {t:'mc',q:`Elige la contracción:<br>${subjS(s,true)} ___ ${c}${m}.`,o,a:o.indexOf(ct),keep:true,full:`${subjS(s,true)} ${ct} ${c}${m}.`,
+   why:`${who(s)}${t==='past'?'En pasado':'En presente'} con ${s.pr} va ${be}. ${be} not = ${bq(ct)}.`}; }
+};
+// tb2: la respuesta correcta debe estar en la posición a
+const _tb2=GEN.tb2; GEN.tb2=function(){ const q=_tb2(); q.a=q.o.indexOf(q.fix); return q; };
+
+/* ================= VISUALES ================= */
+const TV=[VERBS[0],VERBS[1],VERBS[6],VERBS[16],VERBS[15],V('have','has','had','tener',0,[])];
+const PRS=['I','you','he','she','it','we','they'];
+const sayAttr=t=>`data-say="${t.replace(/"/g,'')}"`;
+function tablaTiempos(kind){
+  const cols=kind==='all'?['past','pres','fut']:[kind];
+  const head={past:'Pasado <small>(yesterday)</small>',pres:'Presente <small>(every day)</small>',fut:'Futuro <small>(tomorrow)</small>'};
+  const body=v=>PRS.map(pr=>`<tr>${cols.map(t=>{ const f=t==='pres'?pres(v,pr):t==='past'?v.pa:'will '+v.b; const hi=(t==='pres'&&isThird(pr)); const txt=`${cap(pr)} ${f}`;
+     return `<td class="${hi?'hi':''}" ${sayAttr(txt)}>${cap(pr)} <b>${f}</b></td>`; }).join('')}</tr>`).join('');
+  const note={pres:'Las filas amarillas (he, she, it) son las únicas que cambian.',past:'¡Mira! En pasado todas las filas son iguales.',fut:'¡Mira! will + el verbo sin cambios en todas las filas.',all:'Pasado: igual para todos · Presente: solo he, she, it cambian · Futuro: will para todos.'}[kind];
+  return {html:`<p class="small muted">Elige un verbo. Toca una frase para escucharla 🔊</p>
+    <div class="vpick">${TV.map((v,k)=>`<button class="stagebtn" data-v="${k}" aria-pressed="${k===0}">${v.b}<small>${v.es.split(' (')[0]}</small></button>`).join('')}</div>
+    <table class="vtable ttable"><thead><tr>${cols.map(t=>`<th>${head[t]}</th>`).join('')}</tr></thead><tbody>${body(TV[0])}</tbody></table>
+    <p class="note">${note}</p>`,
+   wire(el){ el.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{ el.querySelectorAll('[data-v]').forEach(x=>x.setAttribute('aria-pressed',x===b)); el.querySelector('tbody').innerHTML=body(TV[+b.dataset.v]); }); }};
+}
+const VIS={tpres:()=>tablaTiempos('pres'),tpast:()=>tablaTiempos('past'),tfut:()=>tablaTiempos('fut'),tall:()=>tablaTiempos('all')};
+const sayB=t=>`<button class="say" ${sayAttr(t)} aria-label="Escuchar">🔊</button>`;
+const ex=(t)=>`<span class="exs" ${sayAttr(t)}>${t} 🔊</span>`;
+
+/* ================= ZONAS ================= */
+const T1='Palabras clave', T2='To be y los verbos', T3='Adverbios: las pistas', T4='Tiempos verbales', T5='Preguntas, negativas y contracciones';
+const MISSIONS=[
+{id:'ar',zone:'Playa Artículo',rar:'Poco común',c:'--c1',topic:T1,title:'Artículos: a, an, the',
+ explain:`<p>Los <b>artículos</b> son palabras pequeñitas que van antes de una persona, animal o cosa. En español son "un, una, el, la, los, las". En inglés solo hay tres:</p>`,
+ vis:`<div class="tiles">
+   <div class="tile"><b>a</b><span>un / una, uno cualquiera. Antes de <b>consonante</b>.</span>${ex('a dog')}${ex('a banana')}</div>
+   <div class="tile"><b>an</b><span>un / una, uno cualquiera. Antes de <b>vocal</b> (a, e, i, o, u).</span>${ex('an apple')}${ex('an egg')}</div>
+   <div class="tile" style="grid-column:1/-1"><b>the</b><span>el, la, los, las. Para algo <b>específico</b>: ya sabemos cuál es, o solo hay uno. Sirve para singular y plural.</span>${ex('the sun')}${ex('the door of my room')}</div></div>
+   <div class="flow"><div class="fstep"><span class="emo">🤔</span><span>¿Ya sabemos <b>cuál</b> es, o solo hay uno?</span></div>
+   <div class="down">Sí ↓ <b>the</b> &nbsp;·&nbsp; No ↓</div>
+   <div class="fstep"><span class="emo">🔤</span><span>¿La palabra empieza con <b>vocal</b>? Sí → <b>an</b> · No → <b>a</b></span></div></div>`,
+ after:`<p class="trick"><b>Truco:</b> la primera vez que hablas de algo usas a o an. Cuando lo vuelves a mencionar, ya sabemos cuál es: usas the.</p>`,
+ ex:{q:'I have ___ orange and ___ banana. ___ banana is yellow.',say:'I have an orange and a banana. The banana is yellow.',steps:['<b>orange</b> empieza con vocal (o) y es la primera vez: <b>an</b>.','<b>banana</b> empieza con consonante (b) y es la primera vez: <b>a</b>.','La segunda vez ya sabemos de cuál banana hablamos: <b>The</b>.','Respuesta: I have <b>an</b> orange and <b>a</b> banana. <b>The</b> banana is yellow.']},
+ qs:[{gen:'ar1'},{gen:'ar2'},{gen:'ar3'},{gen:'ar4'},{gen:'ar5'},{gen:'ar1'}]},
+{id:'pr',zone:'Base Pronombre',rar:'Poco común',c:'--c2',topic:T1,title:'Pronombres',
+ explain:`<p>Un <b>pronombre</b> es una palabra que <b>reemplaza el nombre</b> de una persona, animal o cosa, para no repetirlo.</p><p>${ex('Ana is my sister. She is nine.')}</p>`,
+ vis:`<table class="vtable"><thead><tr><th>Pronombre</th><th>Significa</th><th>Lo usas para…</th></tr></thead><tbody>
+  <tr><td ${sayAttr('I')}><b>I</b> 🔊</td><td>yo</td><td>ti mismo. ¡Siempre con mayúscula!</td></tr>
+  <tr><td ${sayAttr('you')}><b>you</b> 🔊</td><td>tú / ustedes</td><td>una persona o varias</td></tr>
+  <tr><td ${sayAttr('he')}><b>he</b> 🔊</td><td>él</td><td>un hombre o un niño</td></tr>
+  <tr><td ${sayAttr('she')}><b>she</b> 🔊</td><td>ella</td><td>una mujer o una niña</td></tr>
+  <tr><td ${sayAttr('it')}><b>it</b> 🔊</td><td>eso</td><td>un animal o una cosa</td></tr>
+  <tr><td ${sayAttr('we')}><b>we</b> 🔊</td><td>nosotros</td><td>yo + otros</td></tr>
+  <tr><td ${sayAttr('they')}><b>they</b> 🔊</td><td>ellos / ellas</td><td>varios (sin mí)</td></tr></tbody></table>`,
+ after:`<p class="trick"><b>Truco del grupo:</b> si en el grupo estás tú (… and I) → <b>we</b>. Si tú no estás → <b>they</b>.</p><p class="note">Los pronombres son lo que más vas a usar en los tiempos verbales: <b>he, she, it</b> son los que hacen cambiar al verbo.</p>`,
+ ex:{q:'Cambia por un pronombre: Ana and I play soccer.',say:'We play soccer.',steps:['¿Quiénes juegan? Ana y yo.','En el grupo estoy yo (I): es <b>we</b>.','Respuesta: <b>We</b> play soccer.']},
+ qs:[{gen:'pr1'},{gen:'pr2'},{gen:'pr3'},{gen:'pr4'},{gen:'pr5'},{gen:'pr1'}]},
+{id:'tb',zone:'Colmena To Be',rar:'Rara',c:'--c3',topic:T2,title:'Verb to be',
+ explain:`<p>El <b>verb to be</b> significa <b>ser</b> o <b>estar</b>. Cambia según el pronombre y el tiempo.</p><p>${ex('I am happy.')} = estoy feliz · ${ex('She is my friend.')} = es mi amiga</p>`,
+ vis:`<table class="vtable"><thead><tr><th>Pronombre</th><th>Presente</th><th>Pasado</th></tr></thead><tbody>
+  <tr><th>I</th><td ${sayAttr('I am')}><b>am</b></td><td ${sayAttr('I was')}><b>was</b></td></tr>
+  <tr><th>you</th><td ${sayAttr('you are')}><b>are</b></td><td ${sayAttr('you were')}><b>were</b></td></tr>
+  <tr><th>he, she, it</th><td class="hi" ${sayAttr('she is')}><b>is</b></td><td ${sayAttr('she was')}><b>was</b></td></tr>
+  <tr><th>we, they</th><td ${sayAttr('they are')}><b>are</b></td><td ${sayAttr('they were')}><b>were</b></td></tr></tbody></table>
+  <p class="small muted">En futuro es <b>will be</b> para todos: ${ex('They will be happy.')}</p>`,
+ after:`<p class="note"><b>Negativa:</b> agrega not después: ${ex('She is not tired.')}<br><b>Pregunta:</b> voltea el orden: ${ex('Is she tired?')}</p><p class="trick"><b>Truco:</b> was va con los mismos que am e is (I, he, she, it). Were va con los mismos que are (you, we, they).</p>`,
+ ex:{q:'My brothers ___ at school yesterday.',say:'My brothers were at school yesterday.',steps:['<b>My brothers</b> son varios: = <b>they</b>.','La pista <b>yesterday</b> dice pasado.','Pasado con they: <b>were</b>.','Respuesta: My brothers <b>were</b> at school yesterday.']},
+ qs:[{gen:'tb1'},{gen:'tb2'},{gen:'tb3'},{gen:'tb4'},{gen:'tb5'},{gen:'tb1'}]},
+{id:'vb',zone:'Pueblo Acción',rar:'Rara',c:'--c4',topic:T2,title:'Verbos',
+ explain:`<p>Un <b>verbo</b> es una <b>acción</b>: lo que alguien hace. Pregúntate: ¿se puede hacer? Correr (run), comer (eat), jugar (play) sí. Mesa (table) o feliz (happy) no.</p>`,
+ vis:`<div class="chiplist">${['play','eat','run','swim','dance','cook','sing','go','study','watch'].map(b=>{const v=VERBS.find(x=>x.b===b);return `<span ${sayAttr(b)}>${b} <small class="muted">${v.es.split(' (')[0]}</small></span>`;}).join('')}</div>
+  <div class="tiles"><div class="tile"><b>Regulares</b><span>En pasado se les agrega <b>-ed</b>.</span>${ex('play → played')}${ex('cook → cooked')}</div>
+  <div class="tile"><b>Irregulares</b><span>En pasado <b>cambian</b>. Se aprenden de memoria.</span>${ex('go → went')}${ex('eat → ate')}</div></div>
+  <p class="small">Practica los irregulares en la <a href="verbos.html">Liga de Verbos</a>.</p>`,
+ after:`<p class="note"><b>La forma base</b> es el verbo "limpio", sin -s y sin -ed: play, eat, go. Es la que va después de <b>will</b>, <b>do</b>, <b>does</b> y <b>did</b>.</p>`,
+ ex:{q:'¿Cuál es el verbo en: My mom cooks dinner every day?',say:'My mom cooks dinner every day.',steps:['<b>My mom</b> es quien lo hace (una persona).','<b>dinner</b> es una cosa: la cena.','<b>every day</b> dice cuándo.','<b>cooks</b> es la acción: ¡se puede hacer! Es el verbo.']},
+ qs:[{gen:'vb1'},{gen:'vb2'},{gen:'vb3'},{gen:'vb4'},{gen:'vb5'},{gen:'vb1'}]},
+{id:'ad',zone:'Pista Adverbio',rar:'Rara',c:'--c3',topic:T3,title:'Adverbios',
+ explain:`<p>Un <b>adverbio</b> le da más información al verbo. Contesta una de estas tres preguntas:</p>`,
+ vis:`<div class="tiles"><div class="tile"><span class="emo">🐢</span><b>¿Cómo?</b><span>modo</span>${ex('slowly')}${ex('quickly')}${ex('well')}</div>
+  <div class="tile"><span class="emo">🔁</span><b>¿Qué tan seguido?</b><span>frecuencia</span>${ex('always')}${ex('sometimes')}${ex('never')}</div>
+  <div class="tile" style="grid-column:1/-1"><span class="emo">📅</span><b>¿Cuándo?</b><span>tiempo</span>${ex('yesterday')}${ex('today')}${ex('tomorrow')}</div></div>
+  <div class="flow"><div class="fstep"><span class="emo">✨</span><span><b>Adjetivo + ly = adverbio de modo</b><br>slow → slowly · careful → carefully<br>happy → happily (la y cambia a i)<br>especial: good → <b>well</b></span></div></div>`,
+ after:`<p class="trick"><b>¿Dónde va la frecuencia?</b> Antes del verbo: ${ex('I always eat breakfast.')} Con to be, después: ${ex('She is always happy.')}</p>
+  <p class="note"><b>Las pistas de tiempo</b> te dicen en qué tiempo está la oración: <b>yesterday</b> → pasado · <b>every day</b> → presente · <b>tomorrow</b> → futuro. Las vas a usar en las siguientes zonas.</p>`,
+ ex:{q:'The turtle walks ___ (slow).',say:'The turtle walks slowly.',steps:['¿Qué falta? <b>Cómo</b> camina la tortuga: es un adverbio de modo.','slow es adjetivo (lento). Adjetivo + ly: <b>slowly</b>.','Respuesta: The turtle walks <b>slowly</b>.']},
+ qs:[{gen:'ad1'},{gen:'ad2'},{gen:'ad3'},{gen:'ad4'},{gen:'ad5'},{gen:'ad6'}]},
+{id:'ps',zone:'Pradera Presente',rar:'Épica',c:'--c5',topic:T4,title:'Presente',
+ explain:`<p>El <b>presente simple</b> dice lo que haces <b>siempre o seguido</b>: tus rutinas y costumbres. Pistas: <b>every day, every morning, always, on weekends</b>.</p>`,
+ vis:'tpres',
+ after:`<div class="tiles"><div class="tile"><b>+s</b><span>la mayoría</span>${ex('plays')}${ex('eats')}</div>
+  <div class="tile"><b>+es</b><span>si termina en s, sh, ch, x, o</span>${ex('watches')}${ex('goes')}</div>
+  <div class="tile"><b>y → ies</b><span>si termina en consonante + y</span>${ex('studies')}${ex('flies')}</div>
+  <div class="tile"><b>especial</b><span>have cambia completo</span>${ex('has')}</div></div>
+  <p class="trick"><b>Regla de oro:</b> solo <b>he, she, it</b> cambian. Con I, you, we, they el verbo se queda igual.</p>`,
+ ex:{q:'My dad ___ (watch) TV every night.',say:'My dad watches TV every night.',steps:['La pista <b>every night</b> dice presente (algo que hace siempre).','<b>My dad</b> = <b>he</b>. ¡Con he el verbo cambia!','watch termina en <b>ch</b>: lleva <b>-es</b>.','Respuesta: My dad <b>watches</b> TV every night.']},
+ qs:[{gen:'ps1'},{gen:'ps2'},{gen:'ps3'},{gen:'ps4'},{gen:'ps5'},{gen:'ps1'}]},
+{id:'pa',zone:'Ruinas del Ayer',rar:'Épica',c:'--c6',topic:T4,title:'Pasado',
+ explain:`<p>El <b>pasado simple</b> dice algo que <b>ya pasó y terminó</b>. Pistas: <b>yesterday, last night, last week, two days ago</b>.</p>`,
+ vis:'tpast',
+ after:`<div class="tiles"><div class="tile"><b>+ed</b><span>regulares</span>${ex('played')}${ex('cooked')}</div>
+  <div class="tile"><b>+d</b><span>si termina en e</span>${ex('danced')}</div>
+  <div class="tile"><b>y → ied</b><span>consonante + y</span>${ex('studied')}${ex('tried')}</div>
+  <div class="tile"><b>irregulares</b><span>cambian completo</span>${ex('go → went')}${ex('eat → ate')}${ex('swim → swam')}</div></div>
+  <p class="trick"><b>¡La gran noticia!</b> En pasado no importa el pronombre: I played, she played, they played. Nunca lleva -s.</p>`,
+ ex:{q:'Yesterday we ___ (go) to the beach.',say:'Yesterday we went to the beach.',steps:['La pista <b>yesterday</b> dice pasado.','<b>go</b> es irregular: no lleva -ed. Su pasado es <b>went</b>.','En pasado es igual para todos, también para we.','Respuesta: Yesterday we <b>went</b> to the beach.']},
+ qs:[{gen:'pa1'},{gen:'pa2'},{gen:'pa3'},{gen:'pa4'},{gen:'pa5'},{gen:'pa6'}]},
+{id:'fu',zone:'Nave Mañana',rar:'Épica',c:'--c5',topic:T4,title:'Futuro',
+ explain:`<p>El <b>futuro</b> dice lo que <b>va a pasar</b>. Pistas: <b>tomorrow, next week, next summer</b>.</p><p class="note" style="text-align:center;font-size:18px"><b>will</b> + verbo base (sin cambios)</p>`,
+ vis:'tfut',
+ after:`<p class="trick"><b>Error de jugador novato:</b> "will plays" o "will played". Después de will el verbo siempre va limpio: ${ex('She will play.')}</p>`,
+ ex:{q:'Tomorrow my sister ___ (visit) the zoo.',say:'Tomorrow my sister will visit the zoo.',steps:['La pista <b>tomorrow</b> dice futuro.','Futuro: <b>will</b> + el verbo sin cambios.','Aunque my sister sea she, después de will <b>no</b> va -s.','Respuesta: Tomorrow my sister <b>will visit</b> the zoo.']},
+ qs:[{gen:'fu1'},{gen:'fu2'},{gen:'fu3'},{gen:'fu4'},{gen:'fu1'},{gen:'fu2'}]},
+{id:'mq',zone:'Máquina del Tiempo',rar:'Épica',c:'--c6',topic:T4,title:'Los tres tiempos juntos',
+ explain:`<p>Ya conoces los tres tiempos. Ahora júntalos: con <b>el mismo verbo</b> y <b>el mismo pronombre</b>, mira cómo cambia en pasado, presente y futuro.</p>`,
+ vis:'tall',
+ after:`<div class="flow"><div class="fstep"><span class="emo">🔎</span><span><b>1. Busca la pista:</b> yesterday, every day, tomorrow…</span></div><div class="down">↓</div>
+  <div class="fstep"><span class="emo">🙋</span><span><b>2. ¿Quién lo hace?</b> Cámbialo por su pronombre.</span></div><div class="down">↓</div>
+  <div class="fstep"><span class="emo">🎯</span><span><b>3. Elige la forma:</b> played · plays / play · will play</span></div></div>`,
+ ex:{q:'She plays tennis every day. Cámbiala a yesterday y a tomorrow.',say:'She played tennis yesterday. She will play tennis tomorrow.',steps:['<b>every day</b> → presente: She <b>plays</b> (she lleva -s).','<b>yesterday</b> → pasado: She <b>played</b> tennis yesterday.','<b>tomorrow</b> → futuro: She <b>will play</b> tennis tomorrow.','El pronombre no cambió. Solo cambió el verbo, según la pista.']},
+ qs:[{gen:'mq1'},{gen:'mq2'},{gen:'mq3'},{gen:'mq4'},{gen:'mq1'},{gen:'mq3'}]},
+{id:'ax',zone:'Taller Auxiliar',rar:'Épica',c:'--c5',topic:T5,title:'Auxiliares',
+ explain:`<p>Los <b>auxiliares</b> son verbos <b>ayudantes</b>. Los necesitas para hacer <b>preguntas</b> y <b>negativas</b>. La regla del ayudante:</p>`,
+ vis:`<div class="flow"><div class="fstep"><span class="emo">🔧</span><span>¿La oración trae <b>am, is, are, was, were</b> o <b>will</b>?</span></div>
+  <div class="down">Sí ↓</div><div class="fstep"><span class="emo">✅</span><span>¡Ese es tu ayudante! Voltéalo para preguntar o ponle <b>not</b>.</span></div>
+  <div class="down">No ↓</div><div class="fstep"><span class="emo">📣</span><span>Llama a <b>do</b>, <b>does</b> o <b>did</b>.</span></div></div>
+  <table class="vtable"><thead><tr><th>Tiempo</th><th>Ayudante</th><th>Ejemplo</th></tr></thead><tbody>
+  <tr><td>Presente (I, you, we, they)</td><td><b>do</b></td><td ${sayAttr('Do you play? I do not play.')}>Do you play?<br>I do not play.</td></tr>
+  <tr><td>Presente (he, she, it)</td><td class="hi"><b>does</b></td><td ${sayAttr('Does she play? She does not play.')}>Does she play?<br>She does not play.</td></tr>
+  <tr><td>Pasado (todos)</td><td><b>did</b></td><td ${sayAttr('Did they play? He did not play.')}>Did they play?<br>He did not play.</td></tr>
+  <tr><td>Futuro (todos)</td><td><b>will</b></td><td ${sayAttr('Will you play? We will not play.')}>Will you play?<br>We will not play.</td></tr>
+  <tr><td>To be</td><td><b>am, is, are, was, were</b></td><td ${sayAttr('Is she happy? She is not happy.')}>Is she happy?<br>She is not happy.</td></tr></tbody></table>`,
+ after:`<p class="trick"><b>¡Ojo!</b> Cuando aparece <b>does</b> o <b>did</b>, el verbo regresa a su forma base:<br>She plays → ${ex('Does she play?')}<br>He went → ${ex('Did he go?')}</p>`,
+ ex:{q:'Pasa a negativa: My dad cooks dinner every day.',say:'My dad does not cook dinner every day.',steps:['¿Trae am, is, are o will? No. Hay que llamar a un ayudante.','La pista <b>every day</b> dice presente y <b>my dad</b> = he: el ayudante es <b>does</b>.','Pon not después: <b>does not</b>.','cooks regresa a su forma base: <b>cook</b>.','Respuesta: My dad <b>does not cook</b> dinner every day.']},
+ qs:[{gen:'ax1'},{gen:'ax2'},{gen:'ax3'},{gen:'ax4'},{gen:'ax5'},{gen:'ax6'}]},
+{id:'ct',zone:'Puente Atajo',rar:'Legendaria',c:'--c7',topic:T5,title:'Contracciones',
+ explain:`<p>Una <b>contracción</b> junta dos palabras en una más corta. El <b>apóstrofo (')</b> ocupa el lugar de las letras que se quitan.</p>`,
+ vis:`<div class="flow"><div class="fstep"><span class="emo">✂️</span><span>is n<b>o</b>t → se quita la <b>o</b> → <b>isn't</b></span></div></div>
+  <table class="vtable"><thead><tr><th>Grupo</th><th>Contracciones</th></tr></thead><tbody>
+  <tr><td>To be</td><td ${sayAttr("I'm, you're, he's, she's, it's, we're, they're")}>I'm · you're · he's · she's · it's · we're · they're 🔊</td></tr>
+  <tr><td>To be + not</td><td ${sayAttr("isn't, aren't, wasn't, weren't")}>isn't · aren't · wasn't · weren't 🔊</td></tr>
+  <tr><td>Auxiliares + not</td><td ${sayAttr("don't, doesn't, didn't")}>don't · doesn't · didn't 🔊</td></tr>
+  <tr><td>Futuro</td><td ${sayAttr("I'll, you'll, she'll, we'll, they'll, won't")}>I'll · you'll · she'll · we'll · they'll · won't 🔊</td></tr></tbody></table>`,
+ after:`<p class="trick"><b>Dos trampas:</b><br>will not → <b>won't</b> (no "willn't")<br>I am not → <b>I'm not</b> (no "amn't")</p><p class="note">Pon el apóstrofo justo donde estaba la letra que quitaste: does<b>n't</b>, no "does'nt".</p>`,
+ ex:{q:'Contrae: They are not ready.',say:"They aren't ready.",steps:['Busca las dos palabras que se pueden juntar: <b>are not</b>.','Quita la <b>o</b> de not y pon el apóstrofo: <b>aren\'t</b>.','Respuesta: They <b>aren\'t</b> ready. (También vale: They\'re not ready.)']},
+ qs:[{gen:'ct1'},{gen:'ct2'},{gen:'ct3'},{gen:'ct4'},{gen:'ct5'},{gen:'ct1'}]}
+];
+const SPIRITS={
+ ar:{n:'Chispa',el:'las palabras pequeñas',col:'#9BE38A',col2:'#3E9E3A',sym:'🔤',tip:'Chispa te recuerda: <b>a</b> antes de consonante (a dog), <b>an</b> antes de vocal (an apple) y <b>the</b> cuando ya sabes cuál es (the sun).'},
+ pr:{n:'Eco',el:'los pronombres',col:'#B8F0A0',col2:'#4FAE3A',sym:'🗣️',tip:'Eco te recuerda: I, you, he (él), she (ella), it (animal o cosa), we (yo + otros), they (ellos). Tom and I = we · Tom and Leo = they.'},
+ tb:{n:'Bee',el:'el verbo to be',col:'#FFE27A',col2:'#2F6FD6',sym:'🐝',tip:'Bee te recuerda: I <b>am</b> · he, she, it <b>is</b> · you, we, they <b>are</b>. Pasado: I, he, she, it <b>was</b> · you, we, they <b>were</b>.'},
+ vb:{n:'Turbo',el:'la acción',col:'#7FD6FF',col2:'#2A86C7',sym:'⚡',tip:'Turbo te recuerda: el verbo es la acción (play, eat, run). Regulares en pasado +ed; irregulares cambian (go → went).'},
+ ad:{n:'Flash',el:'los adverbios',col:'#8CC4FF',col2:'#2F6FD6',sym:'💨',tip:'Flash te recuerda: adjetivo + ly = modo (slow → slowly, good → well). La frecuencia (always, never) va antes del verbo. yesterday, every day y tomorrow son pistas del tiempo.'},
+ ps:{n:'Sol',el:'el presente',col:'#D9A6FF',col2:'#8E3FD6',sym:'☀️',tip:'Sol te recuerda: en presente solo cambian he, she, it: -s (plays), -es (watches, goes), -ies (studies). have → has.'},
+ pa:{n:'Tic',el:'el pasado',col:'#E7B8FF',col2:'#8E3FD6',sym:'⏳',tip:'Tic te recuerda: pistas yesterday, last, ago. Regular +ed (played, studied); irregular cambia (went, ate). ¡Igual para todos los pronombres!'},
+ fu:{n:'Cometa',el:'el futuro',col:'#C9B3FF',col2:'#6B3FD6',sym:'☄️',tip:'Cometa te recuerda: will + verbo sin cambios, para todos: will play, nunca will plays. Pistas: tomorrow, next.'},
+ mq:{n:'Crono',el:'el tiempo',col:'#FFB3E0',col2:'#8E3FD6',sym:'🌀',tip:'Crono te recuerda: 1) busca la pista de tiempo, 2) mira quién lo hace, 3) elige la forma: played · plays · will play.'},
+ ax:{n:'Llave',el:'los ayudantes',col:'#B3C7FF',col2:'#5A3FD6',sym:'🔧',tip:'Llave te recuerda: si la oración trae am, is, are, was, were o will, ese es el ayudante. Si no, usa do, does o did… ¡y el verbo regresa a su forma base!'},
+ ct:{n:'Zip',el:'los atajos',col:'#FFD86B',col2:'#D98A00',sym:'🤐',tip:'Zip te recuerda: el apóstrofo va donde quitas letras: is not → isn\'t, do not → don\'t. Trampas: will not → won\'t · I am not → I\'m not.',leg:true}
+};
+const SIM=[
+ {m:'ar',pool:[{gen:'ar1'},{gen:'ar2'},{gen:'ar3'},{gen:'ar5'}]},
+ {m:'pr',pool:[{gen:'pr1'},{gen:'pr2'},{gen:'vb1',mz:'vb'},{gen:'vb2',mz:'vb'},{gen:'vb5',mz:'vb'}]},
+ {m:'tb',pool:[{gen:'tb1'},{gen:'tb2'},{gen:'tb3'},{gen:'tb4'}]},
+ {m:'ad',pool:[{gen:'ad1'},{gen:'ad2'},{gen:'ad3'},{gen:'ad4'}]},
+ {m:'ps',pool:[{gen:'ps1'},{gen:'ps2'},{gen:'ps3'},{gen:'ps4'}]},
+ {m:'pa',pool:[{gen:'pa1'},{gen:'pa2'},{gen:'pa4'},{gen:'pa5'}]},
+ {m:'fu',pool:[{gen:'fu1'},{gen:'fu2'},{gen:'fu3'}]},
+ {m:'mq',pool:[{gen:'mq1'},{gen:'mq2'},{gen:'mq3'},{gen:'mq4'}]},
+ {m:'ax',pool:[{gen:'ax1'},{gen:'ax2'},{gen:'ax3'},{gen:'ax4'},{gen:'ax5'}]},
+ {m:'ct',pool:[{gen:'ct1'},{gen:'ct2'},{gen:'ct3'},{gen:'ct5'}]}
+];
+return {KEY:'guia-ingles-p1',MISSIONS,SPIRITS,SIM,VIS,GEN,genNote:'las oraciones se arman al azar con pronombres, verbos y tiempos distintos, así que tienes que pensarlas'};
+})();
+</script>
+
+<script>
+/* ================= MOTOR COMÚN DE LAS GUÍAS ================= */
+const {MISSIONS,SPIRITS,SIM,KEY}=D; const VIS=D.VIS||{}; const GEN=D.GEN||{};
+const MBY=Object.fromEntries(MISSIONS.map(m=>[m.id,m]));
+const XPQ=100, XPL=1000;
+
+/* ---------- Estado guardado ---------- */
+let S;
+function freshState(){ return {done:{},weak:{},xp:0,lastSim:[],sims:0,best:null,lastScore:null,lastFail:{}}; }
+S=freshState();
+try{ const v=JSON.parse(localStorage.getItem(KEY)||'null'); if(v&&typeof v==='object') S=Object.assign(freshState(),v); }catch(e){}
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} updBadge(); }
+const lvl=()=>Math.floor(S.xp/XPL)+1;
+const weakList=()=>MISSIONS.filter(m=>S.weak[m.id]);
+function updBadge(){ const b=document.getElementById('badge'); const n=weakList().length; b.textContent=n; b.hidden=!n; }
+function markFail(q){ S.weak[q.m]=true; const a=S.lastFail[q.m]||[]; if(q.id&&!q.id.startsWith('gen:')&&!a.includes(q.id)) a.push(q.id); S.lastFail[q.m]=a.slice(-6); }
+
+/* ---------- Utilidades ---------- */
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const norm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+function lev(a,b){const m=a.length,n=b.length;const d=Array.from({length:m+1},(_,i)=>[i]);for(let j=1;j<=n;j++)d[0][j]=j;for(let i=1;i<=m;i++)for(let j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+function enCanon(s,apos){ s=String(s).toLowerCase().replace(/[’‘`´]/g,"'").replace(/[.,!?¿¡;:"()]/g,' '); if(!apos) s=s.replace(/'/g,''); return s.replace(/\s+/g,' ').trim(); }
+function enOk(q,ans){ const a=enCanon(ans,q.apos); const keys=q.accept.map(k=>enCanon(k,q.apos)); if(q.full) keys.push(enCanon(q.full,q.apos)); if(keys.includes(a)) return true; if(q.tol) return keys.some(k=>k.length>=7&&lev(a,k)<=1); return false; }
+function typeOk(q,ans){ if(q.en) return enOk(q,ans); const n=norm(ans), words=n.split(' ').filter(Boolean);
+  return q.accept.some(k=>{ const kk=norm(k); if(kk.includes(' ')) return n.includes(kk)||lev(n,kk)<=2; const tol=kk.length>=9?2:kk.length>=5?1:0; return words.some(w=>w===kk||(tol&&lev(w,kk)<=tol)); }); }
+const fmtN=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+const money=n=>'$'+String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function answerText(q){ if(q.t==='mc') return q.o[q.a]; if(q.t==='tf') return q.a?'Verdadero':'Falso'; if(q.t==='type') return q.show; if(q.t==='order') return q.items.join(' → '); if(q.t==='num') return q.money?money(q.a):fmtN(q.a); }
+function escapeHtml(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+let genN=0;
+function realize(q,m){ const r=q.gen?Object.assign({},GEN[q.gen](),{id:'gen:'+q.gen+':'+(genN++)}):Object.assign({},q); r.m=q.mz||m; return r; }
+function topicPool(m){ const arr=MBY[m].qs.slice(); SIM.forEach(s=>s.pool.forEach(q=>{ if((q.mz||s.m)===m) arr.push(q); })); return arr; }
+function pickN(pool,n,exclude){
+  let p=pool.filter(q=>q.gen||!exclude.includes(q.id));
+  const hasGen=p.some(q=>q.gen); if(!hasGen&&p.length<n) p=pool;
+  const statics=shuffle(p.filter(q=>!q.gen)), gens=p.filter(q=>q.gen), out=[];
+  while(out.length<n&&(statics.length||gens.length)){
+    if(gens.length&&(!statics.length||Math.random()<0.5)) out.push(pick(gens)); else out.push(statics.pop());
+  }
+  return out;
+}
+
+/* ---------- Espíritus ---------- */
+function spiritSVG(id,locked,size){
+  const s=SPIRITS[id], g='g'+id+(locked?'l':'')+Math.random().toString(36).slice(2,6);
+  const c1=locked?'#9AA3B8':s.col, c2=locked?'#6B7389':s.col2; size=size||64;
+  return `<svg viewBox="0 0 100 110" width="${size}" height="${size*1.1}" aria-hidden="true" class="spirit${locked?' locked':''}">
+   <defs><radialGradient id="${g}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".35" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></radialGradient></defs>
+   ${locked?'':`<circle cx="50" cy="56" r="44" fill="${c1}" opacity=".25"/>`}
+   <path d="M50 8 C58 22 80 34 80 62 C80 82 66 96 50 96 C34 96 20 82 20 62 C20 46 30 40 36 30 C38 38 42 42 46 42 C44 30 46 18 50 8 Z" fill="url(#${g})" stroke="${c2}" stroke-width="2"/>
+   ${locked?`<text x="50" y="76" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="sans-serif">?</text>`:`
+   <ellipse cx="40" cy="64" rx="6" ry="8" fill="#1B1640"/><ellipse cx="60" cy="64" rx="6" ry="8" fill="#1B1640"/>
+   <circle cx="42" cy="61" r="2.2" fill="#fff"/><circle cx="62" cy="61" r="2.2" fill="#fff"/>
+   <path d="M44 77 Q50 82 56 77" stroke="#1B1640" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+   <circle cx="33" cy="74" r="4" fill="#FF7FA8" opacity=".55"/><circle cx="67" cy="74" r="4" fill="#FF7FA8" opacity=".55"/>
+   <text x="80" y="26" font-size="18" text-anchor="middle">${s.sym}</text>
+   ${s.leg?'<text x="20" y="24" font-size="16" text-anchor="middle">✨</text>':''}`}
+  </svg>`;
+}
+const unlocked=id=>{const d=S.done[id];return d&&d.r>=Math.ceil(d.n*0.7);};
+
+/* ---------- Motor de preguntas ----------
+   mode 'practice': retro inmediata. 'sim': sin retro hasta el final. 'repaso': retro inmediata. */
+function runQuiz(el, qs, opts){
+  let i=0, right=0; const results=[];
+  function render(){
+    if(i>=qs.length){ opts.onDone(right,results); return; }
+    const q=qs[i]; const col=opts.color||(MBY[q.m]?MBY[q.m].c:'--blue');
+    el.style.setProperty('--mc',`var(${opts.mixed?MBY[q.m].c:col})`);
+    let body='';
+    if(q.t==='mc'){ const order=q.keep?q.o.map((t,k)=>k):shuffle(q.o.map((t,k)=>k)); const cls=q.cols?` cols${q.cols}`:''; body=`<div class="opts${cls}">${order.map(k=>`<button class="opt" data-k="${k}">${q.o[k]}</button>`).join('')}</div>`; }
+    else if(q.t==='tf'){ body=`<div class="tfrow"><button class="opt" data-k="1">Verdadero</button><button class="opt" data-k="0">Falso</button></div>`; }
+    else if(q.t==='type'){ body=`<form class="typein"><input autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí" aria-label="Tu respuesta"><button class="btn mc">Revisar</button></form>`; }
+    else if(q.t==='num'){ body=`<form class="typein">${q.money?'<span style="font-family:var(--display);font-size:28px;align-self:center">$</span>':''}<input inputmode="numeric" autocomplete="off" placeholder="Escribe el número" aria-label="Tu respuesta"><button class="btn mc">Revisar</button></form>`; }
+    else if(q.t==='order'){ body=`<div class="ordline">${q.items.map((_,k)=>`<div class="ordslot" data-k="${k}"><i>${k+1}</i><span></span></div>`).join('')}</div>
+      <p class="small muted">Toca en orden.</p><div class="ordpool">${shuffle(q.items).map(t=>`<button data-t="${escapeHtml(t)}">${t}</button>`).join('')}</div>
+      <div class="row"><button class="btn ghost small" id="oclr">Borrar</button></div>`; }
+    const qtext=q.q.replace('___','<span class="blank"></span>');
+    el.innerHTML=`<div class="qcard"><div class="count">${opts.label||'Pregunta'} ${i+1} de ${qs.length}</div>
+      ${q.t==='tf'?'<p class="small muted" style="margin-bottom:-8px">¿Verdadero o falso?</p>':''}
+      <p class="qt">${qtext}</p>${q.img?`<div class="qimgwrap">${q.img}</div>`:''}${body}<div id="fbx"></div></div>`;
+    const done=(ok,given)=>{
+      results.push({q,ok,given}); if(ok) right++;
+      if(opts.mode!=='sim'){ if(ok) S.xp+=XPQ; else markFail(q); save(); }
+      const fbx=el.querySelector('#fbx');
+      if(opts.mode!=='sim'){
+        fbx.innerHTML=`<div class="fb ${ok?'ok':'no'}"><span class="ft ${ok?'jump':''}">${ok?'¡Correcto! +'+XPQ+' XP':'¡Casi! Reaparece y sigue 💪'}</span>
+          ${ok?(q.t==='type'?`<span>Se escribe: <b>${q.show}</b></span>`:''):`<span>La respuesta es: <b>${answerText(q)}</b></span>`}
+          <div>${q.why}</div>${q.full?`<div class="row" style="margin-top:6px"><button class="btn ghost small" data-say="${escapeHtml(q.full)}">🔊 Escuchar en inglés</button></div>`:''}</div>`;
+      }
+      fbx.insertAdjacentHTML('beforeend',`<div class="row" style="margin-top:12px"><button class="btn mc" id="nx">${i===qs.length-1?(opts.mode==='sim'?'Ver resultados':'Terminar'):'Siguiente →'}</button></div>`);
+      const nx=fbx.querySelector('#nx'); nx.onclick=()=>{i++;render();window.scrollTo({top:Math.max(0,el.offsetTop-80),behavior:'smooth'});}; try{nx.focus({preventScroll:true})}catch(e){}
+    };
+    if(q.t==='mc'||q.t==='tf'){
+      el.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{
+        if(el.dataset.lock) return; el.dataset.lock='1';
+        const k=+b.dataset.k, correct=q.t==='mc'?q.a:(q.a?1:0), ok=k===correct;
+        if(opts.mode!=='sim'){ el.querySelectorAll('.opt').forEach(x=>{ if(+x.dataset.k===correct) x.classList.add('ok'); }); if(!ok) b.classList.add('no'); }
+        else b.classList.add('sel');
+        done(ok, b.textContent);
+      }));
+    } else if(q.t==='type'||q.t==='num'){
+      const f=el.querySelector('form'), inp=f.querySelector('input');
+      f.addEventListener('submit',e=>{ e.preventDefault(); if(el.dataset.lock||!inp.value.trim()) return;
+        let ok; if(q.t==='num'){ const v=inp.value.replace(/[^0-9]/g,''); if(!v) return; ok=+v===q.a; } else ok=typeOk(q,inp.value);
+        el.dataset.lock='1'; inp.disabled=true; f.querySelector('button').disabled=true; done(ok, inp.value.trim()); });
+      setTimeout(()=>{try{inp.focus({preventScroll:true})}catch(e){}},60);
+    } else if(q.t==='order'){
+      let seq=[]; const slots=el.querySelectorAll('.ordslot');
+      const paint=()=>{ slots.forEach((s,k)=>{ s.querySelector('span').textContent=seq[k]||''; s.classList.toggle('fill',!!seq[k]); });
+        el.querySelectorAll('.ordpool button').forEach(b=>b.hidden=seq.includes(b.dataset.t)); };
+      el.querySelectorAll('.ordpool button').forEach(b=>b.addEventListener('click',()=>{
+        if(el.dataset.lock) return; seq.push(b.dataset.t); paint();
+        if(seq.length===q.items.length){ el.dataset.lock='1'; const ok=seq.every((t,k)=>t===q.items[k]);
+          el.querySelector('#oclr').disabled=true;
+          if(opts.mode!=='sim') slots.forEach((s,k)=>s.classList.add(seq[k]===q.items[k]?'ok':'no'));
+          done(ok, seq.join(' → ')); }
+      }));
+      el.querySelector('#oclr').onclick=()=>{ if(el.dataset.lock) return; seq=[]; paint(); };
+    }
+    delete el.dataset.lock;
+  }
+  render();
+}
+
+/* ---------- Mapa de zonas ---------- */
+const tabM=document.getElementById('tab-misiones');
+function renderMap(){
+  tabM.style.removeProperty('--mc');
+  const total=MISSIONS.length, doneN=MISSIONS.filter(m=>S.done[m.id]).length, nU=MISSIONS.filter(m=>unlocked(m.id)).length;
+  let html=`<div class="progressall"><div class="xpbar"><div class="lvl"><small>Nivel</small><b>${lvl()}</b></div>
+    <div style="flex:1;display:flex;flex-direction:column;gap:6px"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:15px"><span>${S.xp} XP</span><span>${doneN} de ${total} zonas</span></div>
+    <div class="progress"><i style="width:${(S.xp%XPL)/XPL*100}%"></i></div></div></div>
+    <p class="small muted">${doneN===total?'¡Conquistaste toda la isla! Ahora juega el <b>Simulacro</b>. 👑':'Cada respuesta correcta da '+XPQ+' XP. Cada zona tiene: explicación, una jugada resuelta y práctica.'}</p></div>`;
+  html+=`<div class="coll"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Tus espíritus</span><span>${nU} de ${total}</span></div>
+    <div class="collgrid" style="grid-template-columns:repeat(${Math.min(total,6)},1fr)">${MISSIONS.map(m=>`<div>${spiritSVG(m.id,!unlocked(m.id),48)}${unlocked(m.id)?SPIRITS[m.id].n:'???'}</div>`).join('')}</div>
+    <p class="small muted">Gana una zona (con 7 de cada 10 aciertos o más) para desbloquear a su espíritu. ${nU===total?'¡Los tienes todos! 👑':'El de la última zona es legendario. ✨'}</p></div>`;
+  let lastTopic='';
+  MISSIONS.forEach((m,k)=>{
+    if(m.topic!==lastTopic){ html+=`<p class="topic">${m.topic}</p>`; lastTopic=m.topic; }
+    const d=S.done[m.id];
+    html+=`<button class="mcard" data-m="${m.id}" style="--mc:var(${m.c})"><span class="num">${k+1}</span><span class="mt"><span class="rar">${m.rar}</span><h3>${m.title}</h3><p class="zone">📍 ${m.zone}</p></span>
+      <span class="st ${d?'done':''}">${d?`⭐ ${d.r}/${d.n}`:'Aterrizar'}</span></button>`;
+  });
+  tabM.innerHTML=html;
+  tabM.querySelectorAll('.mcard').forEach(b=>b.addEventListener('click',()=>openMission(b.dataset.m)));
+}
+function openMission(id, fromRepaso){
+  if(fromRepaso){ document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab==='misiones')); ['misiones','simulacro','repaso'].forEach(t=>document.getElementById('tab-'+t).hidden=t!=='misiones'); }
+  const k=MISSIONS.findIndex(m=>m.id===id), m=MISSIONS[k], v=typeof m.vis==='string'&&VIS[m.vis]?VIS[m.vis]():{html:m.vis||''};
+  const sp=SPIRITS[m.id];
+  tabM.style.setProperty('--mc',`var(${m.c})`);
+  tabM.innerHTML=`<div class="row"><button class="btn ghost small" id="back">← Mapa</button></div>
+   <div class="mhead"><span class="kicker">📍 ${m.zone} · Zona ${k+1} de ${MISSIONS.length} · ${m.rar}</span><h2>${m.title}</h2><p class="muted small">${m.topic}</p>
+     <div class="guide">${spiritSVG(m.id,false,56)}<p><b>${sp.n}</b>, espíritu ${sp.leg?'legendario ':''}${/^el /.test(sp.el)?'del '+sp.el.slice(3):'de '+sp.el}, es tu guía en esta zona. ${unlocked(m.id)?'¡Ya es parte de tu colección!':'Gana la partida para desbloquearlo.'}</p></div></div>
+   <div class="sec"><span class="pill">1 · Explora</span>${m.explain}<div id="vis">${v.html}</div>${m.after||''}</div>
+   <div class="sec"><span class="pill">2 · Mira la jugada</span><div class="wqrow"><p class="wq" style="flex:1">${m.ex.q}</p>${m.ex.say?`<button class="say" data-say="${escapeHtml(m.ex.say)}" aria-label="Escuchar">🔊</button>`:""}</div><ol class="wsteps" id="ws"></ol>
+     <div class="row"><button class="btn mc" id="wsn">Ver el primer paso</button></div></div>
+   <div class="sec"><span class="pill">3 · ¡A jugar!</span><p>Contesta ${m.qs.length} preguntas. Después de cada una te digo si está bien y por qué. Cada acierto: +${XPQ} XP.${m.qs.some(q=>q.gen)?' Las oraciones cambian cada vez que juegas.':''}</p>
+     <div class="row"><button class="btn mc" id="go">Empezar partida</button></div></div>
+   <div id="quizM"></div>`;
+  window.scrollTo(0,0);
+  if(v.wire) v.wire(tabM.querySelector('#vis'));
+  tabM.querySelector('#back').onclick=renderMap;
+  let w=0; const ws=tabM.querySelector('#ws'), wsn=tabM.querySelector('#wsn');
+  wsn.onclick=()=>{ if(w>=m.ex.steps.length) return; const last=w===m.ex.steps.length-1;
+    ws.insertAdjacentHTML('beforeend',`<li class="${last?'final':''}"><i>${last?'✓':w+1}</i><span>${m.ex.steps[w]}</span></li>`); w++;
+    if(w>=m.ex.steps.length) wsn.hidden=true; else wsn.textContent='Siguiente paso'; };
+  tabM.querySelector('#go').onclick=function(){
+    this.closest('.sec').hidden=true;
+    const qz=tabM.querySelector('#quizM');
+    const qs=shuffle(m.qs).map(q=>realize(q,m.id));
+    runQuiz(qz, qs, {mode:'practice', color:m.c, onDone:(r)=>{
+      const was=unlocked(m.id); const prev=S.done[m.id]; if(!prev||r>=prev.r) S.done[m.id]={r,n:qs.length}; save();
+      const newly=!was&&unlocked(m.id);
+      const perfect=r===qs.length, good=r>=Math.ceil(qs.length*0.7); const nextM=MISSIONS[k+1];
+      qz.innerHTML=`<div class="endcard"><div class="medal">${perfect?'👑':good?'🥈':'💪'}</div><h2>${perfect?'¡VICTORIA!':good?'¡Top 3!':'¡Buena partida!'}</h2>
+        <p>Acertaste <b>${r} de ${qs.length}</b> · <b>+${r*XPQ} XP</b> · Nivel ${lvl()}</p>
+        ${newly?`<div class="guide" style="text-align:left">${spiritSVG(m.id,false,72)}<p><b>¡Desbloqueaste a ${sp.n}!</b><br>${sp.tip}</p></div>`:(unlocked(m.id)?'':`<p class="small muted">Necesitas ${Math.ceil(qs.length*0.7)} aciertos para desbloquear a ${sp.n}.</p>`)}
+        <p class="muted">${perfect?'Conquistaste esta zona. ¡Aterriza en la siguiente!':good?'Vas muy bien. Lo que fallaste quedó en Repaso.':'Vuelve a leer la explicación y juega otra vez. ¡Cada partida te hace mejor!'}</p>
+        <div class="row"><button class="btn ghost" id="rep">Jugar otra vez</button>${nextM?`<button class="btn mc" id="nxt">Siguiente zona →</button>`:`<button class="btn mc" id="sim">Ir al simulacro →</button>`}</div></div>`;
+      qz.querySelector('#rep').onclick=()=>openMission(m.id);
+      const nb=qz.querySelector('#nxt'); if(nb) nb.onclick=()=>openMission(nextM.id);
+      const sb=qz.querySelector('#sim'); if(sb) sb.onclick=()=>goTab('simulacro');
+    }});
+    qz.scrollIntoView({behavior:'smooth',block:'start'});
+  };
+}
+
+/* ---------- Ciclo simulacro → repaso → simulacro ---------- */
+function cycleHTML(step){ return `<div class="cycle"><span class="${step==='sim'?'on':''}">1 Simulacro</span>→<span class="${step==='rep'?'on':''}">2 Repaso de lo que fallaste</span>→<span class="${step==='again'?'on':''}">3 Otro simulacro</span>→<span>¡10 de 10! 👑</span></div>`; }
+
+/* ---------- Simulacro ---------- */
+const tabS=document.getElementById('tab-simulacro');
+function renderSimIntro(){
+  tabS.style.removeProperty('--mc');
+  const w=weakList().length;
+  tabS.innerHTML=`<div class="endcard" style="--mc:var(--storm)"><div class="medal">⚡</div><h2>Partida final</h2>
+   <p>${SIM.length} preguntas de todos los temas, como en tu examen.</p>
+   <p class="muted">Aquí no te digo si vas bien hasta el final. Cada simulacro trae preguntas distintas${D.genNote?', y '+D.genNote:''}.</p>
+   ${S.sims?`<p class="small"><b>Simulacros jugados:</b> ${S.sims} · <b>Último:</b> ${S.lastScore}/${SIM.length} · <b>Mejor:</b> ${S.best}/${SIM.length}</p>`:''}
+   ${w?`<p class="note">Tienes <b>${w} tema${w===1?'':'s'}</b> en Repaso. Lo mejor es repasarlo${w===1?'':'s'} antes de volver a jugar.</p>`:''}
+   <div class="row">${w?'<button class="btn coral" id="torep">Ir a Repaso</button>':''}<button class="btn" id="simgo" style="background:var(--storm)">¡A jugar!</button></div>
+   ${cycleHTML(S.sims&&!w?'again':'sim')}</div>`;
+  tabS.querySelector('#simgo').onclick=startSim;
+  const tr=tabS.querySelector('#torep'); if(tr) tr.onclick=()=>goTab('repaso');
+}
+function buildSim(){
+  const last=new Set(S.lastSim);
+  const qs=SIM.map(s=>{ let cand=s.pool.filter(q=>q.gen||!last.has(q.id)); if(!cand.length) cand=s.pool; return realize(pick(cand),s.m); });
+  S.lastSim=qs.filter(q=>!q.id.startsWith('gen:')).map(q=>q.id); save();
+  return shuffle(qs);
+}
+function startSim(){
+  const qs=buildSim(); const box=document.createElement('div'); tabS.innerHTML=''; tabS.appendChild(box);
+  runQuiz(box, qs, {mode:'sim', color:'--storm', onDone:(r,res)=>{
+    const n=qs.length; res.forEach(x=>{ if(!x.ok) markFail(x.q); });
+    S.sims++; S.lastScore=r; S.best=Math.max(S.best||0,r); save();
+    const failedTopics=[...new Set(res.filter(x=>!x.ok).map(x=>x.q.m))];
+    const msg=r===n?'¡Victoria magistral! Estás lista para el examen. 👑':r>=n-2?'¡Excelente! Repasa lo que fallaste y vuelve por el 10.':r>=n*0.6?'¡Vas bien! Ve a Repaso a estudiar lo que fallaste.':'Ve a Repaso: estudia los temas que fallaste y vuelve a intentar. ¡Tú puedes!';
+    tabS.style.setProperty('--mc','var(--storm)');
+    tabS.innerHTML=`<div class="endcard"><div class="medal">${r===n?'👑':r>=n-2?'🏆':r>=n*0.6?'🥈':'💪'}</div><h2>${r===n?'¡VICTORIA! ':''}${r} de ${n}</h2><p>${msg}</p>
+      ${failedTopics.length?`<p class="note" style="text-align:left">Temas para repasar: <b>${failedTopics.map(t=>MBY[t].title).join(', ')}</b>.<br>En Repaso estudias el tema con preguntas nuevas, no las mismas.</p>`:''}
+      <div class="row">${failedTopics.length?'<button class="btn coral" id="torep">Ir a Repaso →</button>':''}<button class="btn ${failedTopics.length?'ghost':''}" id="again" ${failedTopics.length?'':'style="background:var(--storm)"'}>Otro simulacro</button></div>
+      ${r===n?'':cycleHTML('rep')}
+      <div class="review">${res.map((x,k)=>`<div class="ritem ${x.ok?'ok':'no'}"><span class="rq">${k+1}. ${x.q.q.replace('___','____')}</span>
+        <span class="ra ${x.ok?'ok':'no'}">${x.ok?'✓ Correcto':'✗ Tu respuesta: '+escapeHtml(x.given)}</span>
+        ${x.ok?'':`<span>Respuesta correcta: <b>${answerText(x.q)}</b></span><div class="muted">${x.q.why}</div>`}</div>`).join('')}</div></div>`;
+    tabS.querySelector('#again').onclick=startSim;
+    const tr=tabS.querySelector('#torep'); if(tr) tr.onclick=()=>goTab('repaso');
+    window.scrollTo(0,0);
+  }});
+}
+
+/* ---------- Repaso por tema ---------- */
+const tabR=document.getElementById('tab-repaso');
+function renderRepaso(){
+  tabR.style.removeProperty('--mc');
+  const list=weakList();
+  if(!list.length){
+    tabR.innerHTML=`<div class="empty"><div style="font-size:48px">🎯</div><h2>Nada que repasar</h2>
+      <p class="muted">Cuando falles algo en una zona o en el simulacro, el <b>tema</b> aparece aquí. Lo estudias con preguntas nuevas y vuelves al simulacro.</p>
+      ${S.sims&&S.lastScore<SIM.length?'<p><b>¡Ya repasaste todo!</b> Es momento de otro simulacro.</p><button class="btn" id="tosim" style="background:var(--storm)">Hacer otro simulacro →</button>':''}
+      ${cycleHTML(S.sims&&S.lastScore<SIM.length?'again':'')}</div>`;
+    const ts=tabR.querySelector('#tosim'); if(ts) ts.onclick=()=>{goTab('simulacro');};
+    return;
+  }
+  tabR.innerHTML=`<p class="muted">Estos son los temas donde fallaste. Para sacar un tema de la lista: lee el recordatorio y contesta bien las <b>4 preguntas nuevas</b> sobre él.</p>
+    ${cycleHTML('rep')}
+    ${list.map(m=>{ const sp=SPIRITS[m.id]; return `<div class="weak" style="--mc:var(${m.c})"><div class="wh">${spiritSVG(m.id,false,52)}<div><span class="rar">${m.zone}</span><h3>${m.title}</h3></div></div>
+      <p class="trick">${sp.tip}</p>
+      <div class="row"><button class="btn ghost small" data-ex="${m.id}">Ver explicación</button><button class="btn mc" data-go="${m.id}">Repasar tema</button></div></div>`; }).join('')}
+    <div id="rq"></div>`;
+  tabR.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>openMission(b.dataset.ex,true));
+  tabR.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>repasarTema(b.dataset.go));
+}
+function repasarTema(mid){
+  const m=MBY[mid]; const qs=pickN(topicPool(mid),4,S.lastFail[mid]||[]).map(q=>realize(q,mid));
+  tabR.innerHTML=`<div class="row"><button class="btn ghost small" id="rback">← Repaso</button></div><div id="rq"></div>`;
+  tabR.querySelector('#rback').onclick=renderRepaso;
+  const box=tabR.querySelector('#rq'); window.scrollTo(0,0);
+  runQuiz(box, qs, {mode:'repaso', color:m.c, label:'Repaso', onDone:(r)=>{
+    const all=r===qs.length;
+    if(all){ delete S.weak[mid]; S.lastFail[mid]=[]; } save();
+    const left=weakList().length;
+    box.innerHTML=`<div class="endcard" style="--mc:var(${m.c})"><div class="medal">${all?'🌟':'💪'}</div><h2>${r} de ${qs.length}</h2>
+      <p>${all?`¡Dominaste <b>${m.title}</b>! Salió de tu lista.`:'Todavía no. Lee otra vez la explicación y vuelve a intentarlo: las preguntas cambian.'}</p>
+      ${all&&!left?'<p><b>¡Repasaste todos tus temas!</b> Ahora, otro simulacro.</p>':''}
+      <div class="row">${all?'':`<button class="btn ghost" id="rex">Ver explicación</button><button class="btn mc" id="rre">Intentar otra vez</button>`}
+      ${all&&!left?'<button class="btn" id="tosim" style="background:var(--storm)">Hacer otro simulacro →</button>':`<button class="btn ${all?'mc':'ghost'}" id="rr">Volver a Repaso</button>`}</div></div>`;
+    const g=(id,f)=>{const b=box.querySelector(id); if(b) b.onclick=f;};
+    g('#rex',()=>openMission(mid,true)); g('#rre',()=>repasarTema(mid)); g('#rr',renderRepaso); g('#tosim',()=>goTab('simulacro'));
+  }});
+}
+
+/* ---------- Pestañas ---------- */
+document.querySelectorAll('nav.tabs button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('nav.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['misiones','simulacro','repaso'].forEach(t=>document.getElementById('tab-'+t).hidden=t!==b.dataset.tab);
+  if(b.dataset.tab==='misiones') renderMap();
+  if(b.dataset.tab==='simulacro') renderSimIntro();
+  if(b.dataset.tab==='repaso') renderRepaso();
+}));
+function goTab(t){ document.querySelector(`nav.tabs button[data-tab="${t}"]`).click(); window.scrollTo(0,0); }
+
+/* ---------- Temporizador ---------- */
+const TM={left:600,running:false,brk:false,id:null};
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function beep(){ try{ const A=window.AudioContext||window.webkitAudioContext; const c=new A(), o=c.createOscillator(), g=c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value=880; g.gain.value=.15; o.start(); o.stop(c.currentTime+.4);}catch(e){} }
+function drawTimer(){
+  document.getElementById('clock').textContent=fmt(TM.left);
+  document.getElementById('timer').classList.toggle('break',TM.brk);
+  document.getElementById('timerLbl').textContent=TM.brk?'¡Descanso en el lobby! Toma agua, estírate y haz tu baile de victoria.':(TM.running?'Concéntrate solo en esta partida. ¡Tú puedes!':'Partida de estudio de 10 minutos. Al terminar, 3 de descanso.');
+  document.getElementById('timerBtn').textContent=TM.running?'Pausar':(TM.brk?'Empezar descanso':(TM.left<600?'Seguir':'Empezar partida'));
+}
+document.getElementById('timerBtn').onclick=()=>{
+  if(TM.running){ clearInterval(TM.id); TM.running=false; drawTimer(); return; }
+  TM.running=true;
+  TM.id=setInterval(()=>{ TM.left--;
+    if(TM.left<=0){ clearInterval(TM.id); TM.running=false; beep();
+      if(TM.brk){ TM.brk=false; TM.left=600; } else { TM.brk=true; TM.left=180; } }
+    drawTimer(); },1000);
+  drawTimer();
+};
+
+/* ---------- Reiniciar ---------- */
+const rb=document.getElementById('resetAll'); let rbT=null;
+rb.onclick=()=>{
+  if(!rb.dataset.c){ rb.dataset.c='1'; rb.textContent='¿Seguro? Toca otra vez'; rb.classList.add('danger'); rbT=setTimeout(()=>{delete rb.dataset.c; rb.textContent='Reiniciar todo'; rb.classList.remove('danger');},4000); return; }
+  clearTimeout(rbT); delete rb.dataset.c; rb.textContent='Reiniciar todo'; rb.classList.remove('danger');
+  S=freshState(); save();
+  clearInterval(TM.id); TM.running=false; TM.brk=false; TM.left=600; drawTimer();
+  goTab('misiones');
+};
+
+/* ---------- Voz en inglés ---------- */
+const synth=('speechSynthesis' in window)?window.speechSynthesis:null; let enVoice=null;
+function pickVoice(){ try{ const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang)); const pref=[/natural/i,/google us english/i,/samantha/i,/aria|jenny|ava|allison|zira/i,/enhanced|premium/i,/google/i];
+  enVoice=null; for(const r of pref){ const f=vs.find(v=>r.test(v.name)&&/en[-_]US/i.test(v.lang))||vs.find(v=>r.test(v.name)); if(f){enVoice=f;break;} }
+  if(!enVoice) enVoice=vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null; }catch(e){} }
+if(synth){ pickVoice(); try{ synth.onvoiceschanged=pickVoice; }catch(e){} }
+function say(t){ if(!synth) return; try{ synth.cancel(); const u=new SpeechSynthesisUtterance(String(t).replace(/→/g,', ').replace(/___/g,' ')); u.lang='en-US'; u.rate=0.8; if(enVoice) u.voice=enVoice; synth.speak(u); }catch(e){} }
+document.addEventListener('click',e=>{ const b=e.target.closest('[data-say]'); if(b){ e.preventDefault(); say(b.dataset.say); } });
+
+renderMap(); updBadge(); drawTimer();
+
+</script>
+</body>
+</html>
