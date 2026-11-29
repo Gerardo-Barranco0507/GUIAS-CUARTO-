@@ -415,7 +415,7 @@ const artWhy=n=>artOf(n)==='an'?`${n} empieza con vocal (<b>${n[0]}</b>): va ${b
 const anyN=()=>Math.random()<0.5?P(NV):P(NC);
 const THE=[
  ['Look at ___ moon! It is beautiful.','Look at the moon! It is beautiful.','Solo hay una luna: ya sabemos cuál es.'],
- ['___ sun is very hot today.','The sun is very hot today.','Solo hay un sol: ya sabemos cuál es. Al inicio de la oración va con mayúscula: The.'],
+ ['___ sun is very hot today.','The sun is very hot today.','Solo existe un sol, así que siempre sabemos cuál es. Al inicio de la oración va con mayúscula: The.'],
  ['Please close ___ door of this room.','Please close the door of this room.','Es una puerta específica: la de este cuarto.'],
  ['My mom is in ___ kitchen.','My mom is in the kitchen.','Es la cocina de su casa: ya sabemos cuál.'],
  ['Can you pass me ___ salt, please?','Can you pass me the salt, please?','Es la sal que está en la mesa: una específica.'],
@@ -461,11 +461,11 @@ function ctWrong(f,c){ if(f==='will not') return P(["willn't","wo'nt"]); if(/n't
 const GEN={
  /* Artículos */
  ar1(){ const n=anyN(), a=artOf(n); return {t:'mc',q:`What is it? It is ___ ${n}.`,o:['a','an','the'],a:a==='a'?0:1,keep:true,full:`It is ${a} ${n}.`,
-   why:artWhy(n)+' Es la primera vez que hablamos de él y es uno cualquiera, por eso no va the.'}; },
+   why:'Es la primera vez que lo mencionas: la otra persona todavía no sabe cuál es, así que no va the. '+artWhy(n)}; },
  ar2(){ const n=anyN(), a=artOf(n), o=a==='a'?'an':'a', adj=P(['big','small','beautiful','new']);
    const opts=uniq([`${a} … The`,`${o} … The`,`the … ${cap(a)}`]);
    return {t:'mc',q:`I see ${BL} ${n}. ${BL} ${n} is ${adj}.`,o:opts,a:0,full:`I see ${a} ${n}. The ${n} is ${adj}.`,
-   why:`La primera vez es uno cualquiera: ${artWhy(n)} La segunda vez ya sabemos cuál es, por eso va ${bq('The')}.`}; },
+   why:`La primera vez la otra persona no sabe cuál es: ${artWhy(n)} La segunda vez ya sabe cuál, porque ya lo dijiste: ${bq('The')}.`}; },
  ar3(){ const x=P(THE); return {t:'mc',q:x[0],o:['a','an','the'],a:2,keep:true,full:x[1],why:x[2]+' Por eso va '+bq('the')+'.'}; },
  ar4(){ const n=anyN(), a=artOf(n), claim=Math.random()<0.5?a:(a==='a'?'an':'a');
    return {t:'tf',q:`Se dice "${claim} ${n}".`,a:claim===a,full:`${a} ${n}`,why:artWhy(n)+` Se dice ${bq(a+' '+n)}.`}; },
@@ -660,16 +660,22 @@ const ex=(t)=>`<span class="exs" ${sayAttr(t)}>${t} 🔊</span>`;
 const T1='Palabras clave', T2='To be y los verbos', T3='Adverbios: las pistas', T4='Tiempos verbales', T5='Preguntas, negativas y contracciones';
 const MISSIONS=[
 {id:'ar',zone:'Playa Artículo',rar:'Poco común',c:'--c1',topic:T1,title:'Artículos: a, an, the',
- explain:`<p>Los <b>artículos</b> son palabras pequeñitas que van antes de una persona, animal o cosa. En español son "un, una, el, la, los, las". En inglés solo hay tres:</p>`,
+ explain:`<p>Los <b>artículos</b> son palabras pequeñitas que van antes de una persona, animal o cosa. En inglés hay tres: <b>a</b>, <b>an</b> y <b>the</b>.</p>
+  <p class="note" style="font-size:17px">Para elegir, hazte una sola pregunta:<br><b>¿La otra persona sabe exactamente de cuál hablo?</b></p>`,
  vis:`<div class="tiles">
-   <div class="tile"><b>a</b><span>un / una, uno cualquiera. Antes de <b>consonante</b>.</span>${ex('a dog')}${ex('a banana')}</div>
-   <div class="tile"><b>an</b><span>un / una, uno cualquiera. Antes de <b>vocal</b> (a, e, i, o, u).</span>${ex('an apple')}${ex('an egg')}</div>
-   <div class="tile" style="grid-column:1/-1"><b>the</b><span>el, la, los, las. Para algo <b>específico</b>: ya sabemos cuál es, o solo hay uno. Sirve para singular y plural.</span>${ex('the sun')}${ex('the door of my room')}</div></div>
-   <div class="flow"><div class="fstep"><span class="emo">🤔</span><span>¿Ya sabemos <b>cuál</b> es, o solo hay uno?</span></div>
-   <div class="down">Sí ↓ <b>the</b> &nbsp;·&nbsp; No ↓</div>
-   <div class="fstep"><span class="emo">🔤</span><span>¿La palabra empieza con <b>vocal</b>? Sí → <b>an</b> · No → <b>a</b></span></div></div>`,
- after:`<p class="trick"><b>Truco:</b> la primera vez que hablas de algo usas a o an. Cuando lo vuelves a mencionar, ya sabemos cuál es: usas the.</p>`,
- ex:{q:'I have ___ orange and ___ banana. ___ banana is yellow.',say:'I have an orange and a banana. The banana is yellow.',steps:['<b>orange</b> empieza con vocal (o) y es la primera vez: <b>an</b>.','<b>banana</b> empieza con consonante (b) y es la primera vez: <b>a</b>.','La segunda vez ya sabemos de cuál banana hablamos: <b>The</b>.','Respuesta: I have <b>an</b> orange and <b>a</b> banana. <b>The</b> banana is yellow.']},
+   <div class="tile"><span class="emo">🙅</span><b>No sabe cuál</b><span>Es uno cualquiera, o lo dices por primera vez.<br>Usa <b>a</b> o <b>an</b> (un, una).</span>${ex('I want a cookie.')}<span class="small">Cualquier galleta, la que sea.</span></div>
+   <div class="tile"><span class="emo">👉</span><b>Sí sabe cuál</b><span>Es uno en especial.<br>Usa <b>the</b> (el, la, los, las).</span>${ex('I want the cookie.')}<span class="small">Esa galleta, la que está en la mesa.</span></div></div>
+  <p><b>¿Cómo sabe cuál?</b> Por una de estas tres razones:</p>
+  <div class="tiles">
+   <div class="tile"><span class="emo">🔁</span><b>Ya lo dijiste antes</b>${ex('I have a dog. The dog is brown.')}<span class="small">La 1ª vez: a dog. La 2ª vez ya sabe cuál: the dog.</span></div>
+   <div class="tile"><span class="emo">📍</span><b>Dices cuál es</b>${ex('the door of my room')}<span class="small">No cualquier puerta: la de mi cuarto.</span></div>
+   <div class="tile" style="grid-column:1/-1"><span class="emo">☀️</span><b>Solo existe uno</b>${ex('the sun')}${ex('the moon')}<span class="small">Solo hay un sol, así que siempre sabemos cuál.</span></div></div>
+  <p><b>¿Y cuál de los dos, a o an?</b> Fíjate en la letra con la que empieza la palabra que sigue:</p>
+  <div class="tiles">
+   <div class="tile"><b>a</b><span>empieza con <b>consonante</b></span>${ex('a dog')}${ex('a banana')}</div>
+   <div class="tile"><b>an</b><span>empieza con <b>vocal</b> (a, e, i, o, u)</span>${ex('an apple')}${ex('an egg')}</div></div>`,
+ after:`<p class="trick"><b>En resumen:</b> ¿sabe cuál? → <b>the</b>. ¿No sabe cuál? → <b>a</b> o <b>an</b> (an si empieza con vocal).</p>`,
+ ex:{q:'I have ___ orange and ___ banana. ___ banana is yellow.',say:'I have an orange and a banana. The banana is yellow.',steps:['Primera vez que dices <b>orange</b>: la otra persona no sabe cuál → a o an. Empieza con vocal (o): <b>an</b>.','Primera vez que dices <b>banana</b>: no sabe cuál → a o an. Empieza con consonante (b): <b>a</b>.','La segunda vez ya sabe de cuál banana hablas, porque ya la dijiste: <b>The</b>.','Respuesta: I have <b>an</b> orange and <b>a</b> banana. <b>The</b> banana is yellow.']},
  qs:[{gen:'ar1'},{gen:'ar2'},{gen:'ar3'},{gen:'ar4'},{gen:'ar5'},{gen:'ar1'}]},
 {id:'pr',zone:'Base Pronombre',rar:'Poco común',c:'--c2',topic:T1,title:'Pronombres',
  explain:`<p>Un <b>pronombre</b> es una palabra que <b>reemplaza el nombre</b> de una persona, animal o cosa, para no repetirlo.</p><p>${ex('Ana is my sister. She is nine.')}</p>`,
@@ -750,9 +756,10 @@ const MISSIONS=[
  qs:[{gen:'mq1'},{gen:'mq2'},{gen:'mq3'},{gen:'mq4'},{gen:'mq1'},{gen:'mq3'}]},
 {id:'ax',zone:'Taller Auxiliar',rar:'Épica',c:'--c5',topic:T5,title:'Auxiliares',
  explain:`<p>Los <b>auxiliares</b> son verbos <b>ayudantes</b>. Los necesitas para hacer <b>preguntas</b> y <b>negativas</b>. La regla del ayudante:</p>`,
- vis:`<div class="flow"><div class="fstep"><span class="emo">🔧</span><span>¿La oración trae <b>am, is, are, was, were</b> o <b>will</b>?</span></div>
-  <div class="down">Sí ↓</div><div class="fstep"><span class="emo">✅</span><span>¡Ese es tu ayudante! Voltéalo para preguntar o ponle <b>not</b>.</span></div>
-  <div class="down">No ↓</div><div class="fstep"><span class="emo">📣</span><span>Llama a <b>do</b>, <b>does</b> o <b>did</b>.</span></div></div>
+ vis:`<p class="note" style="font-size:17px">Pregúntate: <b>¿la oración ya trae am, is, are, was, were o will?</b></p>
+  <div class="tiles">
+   <div class="tile"><span class="emo">✅</span><b>Sí lo trae</b><span>¡Ese es tu ayudante! Ponlo al principio para preguntar, o ponle <b>not</b> para negar.</span>${ex('She is happy.')}${ex('Is she happy?')}</div>
+   <div class="tile"><span class="emo">📣</span><b>No lo trae</b><span>Llama a un ayudante: <b>do</b>, <b>does</b> o <b>did</b>.</span>${ex('She plays.')}${ex('Does she play?')}</div></div>
   <table class="vtable"><thead><tr><th>Tiempo</th><th>Ayudante</th><th>Ejemplo</th></tr></thead><tbody>
   <tr><td>Presente (I, you, we, they)</td><td><b>do</b></td><td ${sayAttr('Do you play? I do not play.')}>Do you play?<br>I do not play.</td></tr>
   <tr><td>Presente (he, she, it)</td><td class="hi"><b>does</b></td><td ${sayAttr('Does she play? She does not play.')}>Does she play?<br>She does not play.</td></tr>
@@ -775,7 +782,7 @@ const MISSIONS=[
  qs:[{gen:'ct1'},{gen:'ct2'},{gen:'ct3'},{gen:'ct4'},{gen:'ct5'},{gen:'ct1'}]}
 ];
 const SPIRITS={
- ar:{n:'Chispa',el:'las palabras pequeñas',col:'#9BE38A',col2:'#3E9E3A',sym:'🔤',tip:'Chispa te recuerda: <b>a</b> antes de consonante (a dog), <b>an</b> antes de vocal (an apple) y <b>the</b> cuando ya sabes cuál es (the sun).'},
+ ar:{n:'Chispa',el:'las palabras pequeñas',col:'#9BE38A',col2:'#3E9E3A',sym:'🔤',tip:'Chispa te recuerda: pregúntate ¿la otra persona sabe cuál? Sí → <b>the</b> (the sun, the dog que ya mencionaste). No → <b>a</b> (a dog) o <b>an</b> si empieza con vocal (an apple).'},
  pr:{n:'Eco',el:'los pronombres',col:'#B8F0A0',col2:'#4FAE3A',sym:'🗣️',tip:'Eco te recuerda: I, you, he (él), she (ella), it (animal o cosa), we (yo + otros), they (ellos). Tom and I = we · Tom and Leo = they.'},
  tb:{n:'Bee',el:'el verbo to be',col:'#FFE27A',col2:'#2F6FD6',sym:'🐝',tip:'Bee te recuerda: I <b>am</b> · he, she, it <b>is</b> · you, we, they <b>are</b>. Pasado: I, he, she, it <b>was</b> · you, we, they <b>were</b>.'},
  vb:{n:'Turbo',el:'la acción',col:'#7FD6FF',col2:'#2A86C7',sym:'⚡',tip:'Turbo te recuerda: el verbo es la acción (play, eat, run). Regulares en pasado +ed; irregulares cambian (go → went).'},
